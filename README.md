@@ -10,12 +10,21 @@
 
 ## M4 sauce
 
-- [x] Thread list on the right
-- [x] Portable Windows build
-- [x] No telemetry by default
-- [x] Thread detail panel off
+- [x] Custom m4code branding and icon
+- [x] Configurable thread list position (right by default, with a left option)
+- [x] Configurable thread details panel visibility (closed by default)
 
 ## Windows portable edition
+
+- [x] Portable Windows build with a local `data` directory
+- [x] Telemetry and analytics disabled
+- [x] Automatic updates disabled
+- [x] OpenCode-only provider support
+- [x] Loopback-only application networking
+- [x] Remote connections and sharing disabled
+- [x] Embedded browser with local-only previews
+- [x] Agent browser access disabled by default
+- [x] No separate Chromium download
 
 Extract the entire x64 ZIP to a writable private folder. Launch `m4code.exe`. The app keeps settings, chats, logs, caches and its Electron profile in `data` beside the executable. Close the app before moving the folder. When upgrading, keep the existing `data` directory.
 
