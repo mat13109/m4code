@@ -1,4 +1,4 @@
-import { EnvironmentId, ForwardCompatibleUnionArray } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaGetter from "effect/SchemaGetter";
@@ -26,7 +26,20 @@ export type StoredLastConnectedRoute = typeof StoredLastConnectedRoute.Type;
 
 export const ConnectionCatalogDocument = Schema.Struct({
   schemaVersion: Schema.Literal(1),
-  targets: ForwardCompatibleUnionArray(PersistedConnectionTarget.members, "_tag"),
+  // Only discard the retired target. Unknown future formats must still trigger a backup.
+  targets: Schema.Array(
+    Schema.Union([
+      PersistedConnectionTarget,
+      Schema.Struct({ _tag: Schema.Literal("RelayConnectionTarget") }),
+    ]),
+  ).pipe(
+    Schema.decodeTo(Schema.Array(Schema.toType(PersistedConnectionTarget)), {
+      decode: SchemaGetter.transform((targets) =>
+        targets.filter((target) => target._tag !== "RelayConnectionTarget"),
+      ),
+      encode: SchemaGetter.passthroughSubtype(),
+    }),
+  ),
   profiles: Schema.Array(ConnectionProfile),
   credentials: Schema.Array(StoredConnectionCredential),
   // Pull request routing grants. The field name predates the rename and stays, so older and
@@ -117,7 +130,7 @@ function removeRouteMetadata(
   };
 }
 
-export function catalogRoutes(
+function catalogRoutes(
   document: ConnectionCatalogDocument,
   environmentId: EnvironmentId,
 ): ReadonlyArray<PersistedConnectionTarget> {

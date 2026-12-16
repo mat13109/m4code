@@ -58,7 +58,7 @@ describe("ConnectionCatalogDocument", () => {
     const decoded = decodeCatalogDocument({
       ...EMPTY_CONNECTION_CATALOG_DOCUMENT,
       targets: [
-        { _tag: "RetiredConnectionTarget", environmentId: ENVIRONMENT_ID },
+        { _tag: "RelayConnectionTarget", environmentId: ENVIRONMENT_ID },
         { ...BEARER_TARGET, connectionId },
         BEARER_TARGET,
       ],
