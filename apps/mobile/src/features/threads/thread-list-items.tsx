@@ -1805,16 +1805,16 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
         : []),
     ];
     const handOffActions: MenuAction[] = canContinueElsewhere
-        ? [
-            {
-              id: "continue-elsewhere",
-              title: gt`Continue on another machine`,
-              image: "arrow.up.right",
-              // The server refuses a move while a turn runs.
-              attributes: { disabled: !threadCanArchive(thread.runtime) },
-            } satisfies MenuAction,
-          ]
-        : [];
+      ? [
+          {
+            id: "continue-elsewhere",
+            title: gt`Continue on another machine`,
+            image: "arrow.up.right",
+            // The server refuses a move while a turn runs.
+            attributes: { disabled: !threadCanArchive(thread.runtime) },
+          } satisfies MenuAction,
+        ]
+      : [];
     const copyActions: MenuAction[] = [
       { id: "copy-thread", title: gt`Copy thread`, image: "text.bubble" },
       { id: "copy-thread-id", title: gt`Copy thread ID`, image: "doc.on.doc" },

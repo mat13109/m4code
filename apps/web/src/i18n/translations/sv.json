@@ -2858,7 +2858,6 @@
   "3cfa4620b84de811": "Klienten stöds inte",
   "783fe8721ae775b4": ["Anslutningen misslyckades. Orsak: ", ["error"]],
   "9dbe8b76006179c9": "Anslutningen misslyckades",
-  "d6cc08524015978e": "Väntar på godkännande",
   "1519e7e4a83d00bb": "Det gick inte att ansluta. Återansluter...",
   "279a88b41264b2ee": "Inställningar för routning av pull requests är inte tillgängliga i den här klienten.",
   "6321741d2a855181": "Den här miljön har ingen sparad anslutningsslutpunkt.",
@@ -6128,8 +6127,6 @@
   "a707480bc6b4d1ff": "Kunde inte importera den privata DPoP-nyckeln.",
   "71ef516a6e88d519": "Kunde inte läsa in DPoP-bevisnyckeln.",
   "3f9563182b529c14": "Kunde inte signera DPoP-beviset.",
-  "070330891adff2ed": [["message"], ": ", ["detail"]],
-  "8644905e6409f91f": [["url"], " misslyckades"],
   "2ca15ba9ec14d00b": "Kopiera spårnings-ID",
   "4dab407e4b5bb516": "Välj en mapp på den andra datorn.",
   "36ece9a6a959f73c": "Kunde inte starta kloningen.",
@@ -6594,8 +6591,6 @@
   "32fc3d65c651252d": "Bekräfta åtgärd",
   "ba27d9c3929e12cb": "Den här åtgärden kräver din bekräftelse.",
   "e74139c17fab1fa1": "Bekräfta",
-  "941b1f45b9de79b4": "Granska",
-  "24cb27df6ff1c9fc": "Godkänn",
   "1b724aa461039271": "Neka",
   "e1406cb6c1428090": "Välj ett giltigt datum och en giltig tid i framtiden.",
   "578d93cf12c118e9": "Ange en positiv varaktighet.",
@@ -7095,10 +7090,8 @@
   "6df5a5badc04a75a": "Den här datorn är avstängd",
   "ae659281075cedc6": "Ingen dator ansluten",
   "3ad17519c118edf8": "Slå på den igen eller anslut en annan dator.",
-  "1fa714c0c7855545": "Dina agenter körs på din dator.",
   "cf22e2cbbce1eb6e": "Dina agenter körs på din dator. Starta m4code där först.",
   "0e2f68b7c6915c72": "Öppna Miljöer",
-  "6b4bbecf3df324fa": "Försök logga in igen",
   "83be7aade7ff6360": "Inloggad",
   "ec21b232e0eacd4a": "Logga in",
   "c65de112b48a66ed": "Lägg till parkopplingslänk",
@@ -8967,7 +8960,6 @@
   "49413c094f376c9d": "Den här miljön kunde inte rapportera användning.",
   "78a3c5c5e2ef4710": "Den här anslutningen kan inte ändra trådar eller projekt.",
   "6299380f954608f7": "Kunde inte nå den här miljön. Försök igen.",
-  "f3232d0fa98c4014": "Stäng den här sidan och starta inloggningen igen från din agent.",
   "8083855caa76e0e9": "Agentinloggning",
   "cbb0ab0547a749c5": "Endast läsning",
   "9240bd2df689ab30": "Läs projekt och trådar. Kan inte starta, skicka meddelanden eller ändra något.",
@@ -9590,9 +9582,9 @@
       }
     ]
   ],
-  "f6d06308dde2a062": "Kopiera",
   "ec5e89ce54bc1048": "Skapa länk",
   "e2b5f170e6809236": [["guestName"], " är gäst"],
+  "012e3236dca5e881": "Gästlänken är aktiv",
   "46215f972e430c49": "Gäst",
   "360366a33f235a20": [
     [
@@ -9606,9 +9598,8 @@
   ],
   "ff14af278ec777a8": ["Avvisa meddelande från ", ["guestName"]],
   "8f08cbfce09b2162": ["Skicka meddelande från ", ["guestName"]],
-  "356ec2ce33231586": "Gästen ser tråden som du gör, inklusive kommandoutdata och agentens resonemang. Varje meddelande gästen skickar väntar på dig.",
-  "abd89e9eefedf11b": "Klar",
   "18d166056c1ab6ff": "Sluta dela",
+  "7a2d510eac9e4587": "Gästlänken har gått ut",
   "a43197fc01c3931b": "Tråden kunde inte flyttas.",
   "f8aff030f772cdeb": "Dator att fortsätta på",
   "95aa1ee493ef0d9d": "Frågar länkade maskiner…",
@@ -11435,37 +11426,12 @@
   "fdf333d770d205eb": "Det gick inte att forka det här svaret.",
   "9c6f5ea8d239c0b5": "Forken skapades, men dess tråddata nådde inte den här klienten. Återanslut och försök öppna den från sidofältet.",
   "073385b60f0e5c2c": "Användningsgränser är inte tillgängliga för den här leverantören",
-  "4640f697bfdc6447": "godkännanden",
-  "ff97ee611373f57a": "slutföranden",
-  "637fd187f565bc6f": "fel",
-  "330a7924408d8b10": ["Uppdaterad ", ["date"]],
-  "ee856ecaee625d1e": [["label"], ": På"],
-  "beda20172c27fcda": [["label"], ": Av"],
-  "9bcc27e193d36027": [
-    "Ta bort ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " från den här enheten?"
-  ],
-  "e4881cc289fa945c": "Det här glömmer dess parkoppling, autentiseringsuppgifter och cachade trådar här.",
-  "3bd17825c03a079e": "Ta bort från den här enheten",
-  "924e0352121dc0b3": "Ta bort länk",
-  "94faa9bf76c95da8": ["Länkad ", ["date"]],
   "3f8d665962f5a2a4": "Inte tillagd",
   "2972f2817ea47c52": "Ansluter…",
-  "8ac7383058617d75": "Tillgänglig",
   "26f1c8878ff5e122": "Lägger till…",
   "b7839c9072cf0aa7": "Lägg till rutt",
-  "b807c0ec8ad11835": "Lägg till",
-  "c246e33dafd359cc": "Lägg till",
-  "b3a5fbbe45a4bf16": "Publicera",
   "087be4f220cd9c0d": "Aktiverar…",
-  "caaf2ca5395728f5": "Visa inte det här igen",
   "fb4516dffeebe159": "Klar",
-  "10380e725279d57a": "Verifierar nedladdningen",
-  "6ea64dac7a097177": [["step"], " av ", ["total"]],
   "923433741e1c10a2": "Ansluten",
   "54749e4dbf685fcb": "Återansluter…",
   "98d972592024c01a": "Kunde inte öppna länken",
@@ -12227,15 +12193,6 @@
   "889dc706634b035f": "Det gick inte att läsa in mappen.",
   "5b1c5de444b1e917": "Det gick inte att ladda ned filen",
   "0f6d03b1323bca27": "Något gick fel. Försök igen.",
-  "7227c80299491e90": "Skickat",
-  "f6edcb17e2af24fe": "Ditt namn",
-  "f5506b73a24c8877": "Du",
-  "9133aab202ae40be": ["Modell: ", ["model"]],
-  "ef4769c41092fcfd": "Meddelande",
-  "da213f610a6cea88": "Skicka",
-  "5ff008032f77bf33": "Gå med",
-  "adbd941b0bcc0657": [["hours"], " h kvar"],
-  "ef237bd6b17dbad7": [["minutes"], " min kvar"],
   "bbb158c9f8808458": "Kommentaren kunde inte publiceras",
   "c0a2d58ea50122a3": "Ärendehanteraren nekade.",
   "687d9e0b04e5d23e": "Lägg till en kommentar",
@@ -12404,10 +12361,6 @@
     "."
   ],
   "cf4ca2ac7999d102": ["Den här enheten kan inte bevilja det här på ", ["environment"], "."],
-  "0433d09e488ada99": ["Anslut till ", ["environment"], " först."],
-  "0e57f931e482876c": ["Uppdatera m4code på ", ["environment"]],
-  "a9698336bd4db2c3": ["Åtgärd: ", ["fix"]],
-  "e0ba31a8b02bd1a8": "Aktivera",
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "Meddelande",
   "0ecdc77e7853ea0b": ["Hjälp för ", ["app"]],
@@ -12427,14 +12380,6 @@
   "a25aa3b0fd78e5ae": ["Kopiera ", ["label"]],
   "af036929f69c9eca": ["Länkade: ", ["environments"]],
   "9ec433045537acfc": "Kontrollera igen",
-  "35e2f5d49b395106": [
-    "Starta om m4code på ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "."
-  ],
   "82b53d699f86a160": "Vilken app?",
   "9df5ffc1581d2291": "Något annat…",
   "075d29f5f2849178": "Appar som kräver ett eget klient-ID kan inte ansluta.",
@@ -12670,7 +12615,6 @@
     ]
   ],
   "7f07dbeb56cf7789": ["Kunde inte kontrollera projekten igen. ", ["error"]],
-  "37594e7aadec2c39": "Telefon",
   "cbd74fb932556cd7": "Granska kommandot och tryck sedan på Enter för att köra det.",
   "e0d076c5eb27f9e9": "Kunde inte öppna konfigurationsterminalen.",
   "3bc215a0bf819a72": "Förbereder kommando...",
@@ -15152,6 +15096,7 @@
   "05c20e07375e8110": "Rutten lades till",
   "ecf6d25bd856417f": "Miljön ansluten",
   "3b10ff2dab001152": [["environment"], " kan nu nås via SSH ", ["host"], "."],
+  "21dd63edce4ce9e5": [["host"], " är redo via en SSH-hanterad tunnel."],
   "1ccb63be368ad475": [["environment"], " har nu ytterligare ett sätt att ansluta."],
   "51b74d20061e5f02": "PARKOPPLINGSKOD",
   "151bdbc3fd1566aa": "Lägg till miljö",
@@ -15869,27 +15814,6 @@
   "c4e68ca143d1cb28": "Byt konto",
   "d356add77d113720": "Koppla från",
   "ad6392ce4488c5dc": "Använd befintligt CLI",
-  "9cadf972da80c2d7": ["Återkalla ", ["name"], "?"],
-  "485d8d60c22f0aaa": [
-    "Väntar på godkännande ·",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "03bb02ededb84783": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Godkänn bara om enheten framför dig visar den här koden."
-  ],
-  "7c5eb60743d53f71": "Neka",
   "4de11659532e840c": "Misslyckades",
   "1bd6cbce8aeaade3": "Inte kontrollerad",
   "7c40c7c6662797ee": "Urklipps-API:t är inte tillgängligt vid kopiering av anslutningsdiagnostiken.",
@@ -15945,7 +15869,6 @@
   "bcc6fe6a75afe4c6": "Enheter på ditt privata nätverk",
   "ceeec3aac269c31b": "Kan nås från var som helst",
   "318e47cb88f2b022": "Klienter på den här datorn",
-  "4e8cd5d0917d4178": "den här enheten",
   "b09a0f4fc8e2dfd5": "Det gick inte att uppdatera nätverksexponeringen.",
   "423906ca882e2e7a": "Kunde inte uppdatera nätverksåtkomsten",
   "b676c03278242d7b": "Det gick inte att konfigurera Tailscale HTTPS.",
@@ -19250,7 +19173,6 @@
   "2cc1ee6977e4b43a": "Godkänn appen på GitHub för att slutföra inloggningen.",
   "7979a498bb621ce5": "En mycket högre gräns för GitHub API än en personlig token eller gh login.",
   "f3884f4e29e50718": "Logga in med GitHub",
-  "0bf62ec4a057e34d": "Det gick inte att logga in",
   "c97e21dd6897fa79": [
     "Inloggad som",
     {
@@ -22293,15 +22215,6 @@
   "6d7f7e9d1c304fbf": "Granskningsguiden misslyckades",
   "3c0251c48f1b09b1": "Öppna guiden",
   "f105ebba00bd4f07": "Kunde inte starta en granskningsguide",
-  "d87189f4efe88d9a": "Försök igen om en stund.",
-  "b8993e80e33c44b6": [
-    "Begärd ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b8cdfff5c128f754": "Avvisa",
   "90dc1a10c5f91071": ["Kunde inte lista fästa mål: ", ["cause"]],
   "a76c815f75905b7c": ["Kunde inte ändra fäststatus för anslutningen: ", ["cause"]],
   "2738331b829934c0": "Kunde inte fästa miljön",

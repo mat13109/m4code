@@ -371,12 +371,11 @@ const makeWithOptions = Effect.fn("RemoteEnvironmentAuthorization.make")(functio
         yield* Effect.sleep(
           Math.max(floor, expiresAtEpochMs - DPOP_ACCESS_TOKEN_REFRESH_SKEW_MS - now),
         );
-        const renewed = yield* directDpopToken(direct)
-          .pipe(
-            Effect.map((credential) => credential.expiresAtEpochMs),
-            Effect.withSpan("environment.authorization.renewSocket"),
-            Effect.catchTags({ ConnectionTransientError: () => Effect.succeed(expiresAtEpochMs) }),
-          );
+        const renewed = yield* directDpopToken(direct).pipe(
+          Effect.map((credential) => credential.expiresAtEpochMs),
+          Effect.withSpan("environment.authorization.renewSocket"),
+          Effect.catchTags({ ConnectionTransientError: () => Effect.succeed(expiresAtEpochMs) }),
+        );
         expiresAtEpochMs = Math.max(expiresAtEpochMs, renewed);
         now = yield* Clock.currentTimeMillis;
       }

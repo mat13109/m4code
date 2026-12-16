@@ -2868,7 +2868,6 @@
   "3cfa4620b84de811": "Client nicht unterstützt",
   "783fe8721ae775b4": ["Verbindung fehlgeschlagen. Grund: ", ["error"]],
   "9dbe8b76006179c9": "Verbindung fehlgeschlagen",
-  "d6cc08524015978e": "Wartet auf Genehmigung",
   "1519e7e4a83d00bb": "Verbindung fehlgeschlagen. Verbinde neu...",
   "279a88b41264b2ee": "Einstellungen für das Pull-Request-Routing sind auf diesem Client nicht verfügbar.",
   "6321741d2a855181": "Diese Umgebung hat keinen gespeicherten Verbindungsendpunkt.",
@@ -6215,8 +6214,6 @@
   "a707480bc6b4d1ff": "Der private DPoP-Schlüssel konnte nicht importiert werden.",
   "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
   "3f9563182b529c14": "Der DPoP-Nachweis konnte nicht signiert werden.",
-  "070330891adff2ed": [["message"], ": ", ["detail"]],
-  "8644905e6409f91f": [["url"], " fehlgeschlagen"],
   "2ca15ba9ec14d00b": "Trace-ID kopieren",
   "4dab407e4b5bb516": "Wähle einen Ordner auf dem anderen Rechner.",
   "36ece9a6a959f73c": "Das Klonen konnte nicht gestartet werden.",
@@ -6689,8 +6686,6 @@
   "32fc3d65c651252d": "Aktion bestätigen",
   "ba27d9c3929e12cb": "Diese Aktion erfordert deine Bestätigung.",
   "e74139c17fab1fa1": "Bestätigen",
-  "941b1f45b9de79b4": "Prüfen",
-  "24cb27df6ff1c9fc": "Genehmigen",
   "1b724aa461039271": "Ablehnen",
   "e1406cb6c1428090": "Wähle ein gültiges Datum und eine Uhrzeit in der Zukunft.",
   "578d93cf12c118e9": "Gib eine positive Dauer ein.",
@@ -7184,10 +7179,8 @@
   "6df5a5badc04a75a": "Dieser Computer ist aus",
   "ae659281075cedc6": "Kein Computer verbunden",
   "3ad17519c118edf8": "Schalte ihn wieder ein oder verbinde einen anderen Computer.",
-  "1fa714c0c7855545": "Deine Agenten laufen auf deinem Computer.",
   "cf22e2cbbce1eb6e": "Deine Agenten laufen auf deinem Computer. Starte dort zuerst m4code.",
   "0e2f68b7c6915c72": "Umgebungen öffnen",
-  "6b4bbecf3df324fa": "Anmeldung wiederholen",
   "83be7aade7ff6360": "Angemeldet",
   "ec21b232e0eacd4a": "Anmelden",
   "c65de112b48a66ed": "Kopplungslink hinzufügen",
@@ -9056,7 +9049,6 @@
   "49413c094f376c9d": "Diese Umgebung konnte keine Nutzung melden.",
   "78a3c5c5e2ef4710": "Diese Verbindung kann keine Threads oder Projekte ändern.",
   "6299380f954608f7": "Diese Umgebung ist nicht erreichbar. Versuche es erneut.",
-  "f3232d0fa98c4014": "Schließe diese Seite und starte die Anmeldung erneut über deinen Agenten.",
   "8083855caa76e0e9": "Agenten-Anmeldung",
   "cbb0ab0547a749c5": "Nur lesen",
   "9240bd2df689ab30": "Projekte und Threads lesen. Kann nichts starten, keine Nachrichten senden und nichts ändern.",
@@ -9684,9 +9676,9 @@
       }
     ]
   ],
-  "f6d06308dde2a062": "Kopieren",
   "ec5e89ce54bc1048": "Link erstellen",
   "e2b5f170e6809236": [["guestName"], " ist Gast"],
+  "012e3236dca5e881": "Gastlink aktiv",
   "46215f972e430c49": "Gast",
   "360366a33f235a20": [
     [
@@ -9700,9 +9692,8 @@
   ],
   "ff14af278ec777a8": ["Nachricht von ", ["guestName"], " verwerfen"],
   "8f08cbfce09b2162": ["Nachricht von ", ["guestName"], " senden"],
-  "356ec2ce33231586": "Der Gast sieht den Thread wie du, einschließlich Befehlsausgabe und Überlegungen des Agenten. Jede Nachricht, die er sendet, wartet auf dich.",
-  "abd89e9eefedf11b": "Fertig",
   "18d166056c1ab6ff": "Freigabe beenden",
+  "7a2d510eac9e4587": "Gastlink abgelaufen",
   "a43197fc01c3931b": "Der Thread konnte nicht verschoben werden.",
   "f8aff030f772cdeb": "Rechner, auf dem fortgesetzt wird",
   "95aa1ee493ef0d9d": "Verknüpfte Rechner werden abgefragt…",
@@ -11567,36 +11558,12 @@
   "fdf333d770d205eb": "Diese Antwort konnte nicht geforkt werden.",
   "9c6f5ea8d239c0b5": "Der Fork wurde erstellt, aber seine Thread-Daten haben diesen Client nicht erreicht. Verbinde dich neu und versuche, ihn über die Seitenleiste zu öffnen.",
   "073385b60f0e5c2c": "Nutzungslimits sind für diesen Anbieter nicht verfügbar",
-  "4640f697bfdc6447": "Genehmigungen",
-  "ff97ee611373f57a": "Abschlüsse",
-  "637fd187f565bc6f": "Fehler",
-  "330a7924408d8b10": ["Aktualisiert ", ["date"]],
-  "ee856ecaee625d1e": [["label"], ": An"],
-  "beda20172c27fcda": [["label"], ": Aus"],
-  "9bcc27e193d36027": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " von diesem Gerät entfernen?"
-  ],
-  "e4881cc289fa945c": "Dadurch werden Kopplung, Anmeldedaten und zwischengespeicherte Threads hier vergessen.",
-  "3bd17825c03a079e": "Von diesem Gerät entfernen",
-  "924e0352121dc0b3": "Verknüpfung lösen",
-  "94faa9bf76c95da8": ["Verknüpft ", ["date"]],
   "3f8d665962f5a2a4": "Nicht hinzugefügt",
   "2972f2817ea47c52": "Verbinde…",
-  "8ac7383058617d75": "Verfügbar",
   "26f1c8878ff5e122": "Wird hinzugefügt…",
   "b7839c9072cf0aa7": "Route hinzufügen",
-  "b807c0ec8ad11835": "Hinzufügen",
-  "c246e33dafd359cc": "Hinzufügen",
-  "b3a5fbbe45a4bf16": "Veröffentlichen",
   "087be4f220cd9c0d": "Wird aktiviert…",
-  "caaf2ca5395728f5": "Nicht mehr anzeigen",
   "fb4516dffeebe159": "Fertig",
-  "10380e725279d57a": "Download wird überprüft",
-  "6ea64dac7a097177": [["step"], " von ", ["total"]],
   "923433741e1c10a2": "Verbunden",
   "54749e4dbf685fcb": "Verbinde neu…",
   "98d972592024c01a": "Der Link konnte nicht geöffnet werden",
@@ -12363,15 +12330,6 @@
   "889dc706634b035f": "Ordner kann nicht geladen werden.",
   "5b1c5de444b1e917": "Datei konnte nicht heruntergeladen werden",
   "0f6d03b1323bca27": "Etwas ist schiefgelaufen. Versuche es erneut.",
-  "7227c80299491e90": "Gesendet",
-  "f6edcb17e2af24fe": "Dein Name",
-  "f5506b73a24c8877": "Du",
-  "9133aab202ae40be": ["Modell: ", ["model"]],
-  "ef4769c41092fcfd": "Nachricht",
-  "da213f610a6cea88": "Senden",
-  "5ff008032f77bf33": "Beitreten",
-  "adbd941b0bcc0657": ["Noch ", ["hours"], " Std."],
-  "ef237bd6b17dbad7": ["Noch ", ["minutes"], " Min."],
   "bbb158c9f8808458": "Der Kommentar konnte nicht gepostet werden",
   "c0a2d58ea50122a3": "Der Tracker hat es abgelehnt.",
   "687d9e0b04e5d23e": "Kommentar hinzufügen",
@@ -12540,10 +12498,6 @@
     "."
   ],
   "cf4ca2ac7999d102": ["Dieses Gerät kann dies auf ", ["environment"], " nicht erteilen."],
-  "0433d09e488ada99": ["Verbinde dich zuerst mit ", ["environment"], "."],
-  "0e57f931e482876c": ["m4code auf ", ["environment"], " aktualisieren"],
-  "a9698336bd4db2c3": ["Lösung: ", ["fix"]],
-  "e0ba31a8b02bd1a8": "Aktivieren",
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "Nachricht",
   "0ecdc77e7853ea0b": ["Hilfe zu ", ["app"]],
@@ -12567,14 +12521,6 @@
   "a25aa3b0fd78e5ae": [["label"], " kopieren"],
   "af036929f69c9eca": ["Verknüpft: ", ["environments"]],
   "9ec433045537acfc": "Erneut prüfen",
-  "35e2f5d49b395106": [
-    "Starte m4code auf ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " neu."
-  ],
   "82b53d699f86a160": "Welche App?",
   "9df5ffc1581d2291": "Etwas anderes…",
   "075d29f5f2849178": "Apps, die eine eigene Client-ID verlangen, können sich nicht verbinden.",
@@ -12818,7 +12764,6 @@
     ]
   ],
   "7f07dbeb56cf7789": ["Projekte konnten nicht erneut geprüft werden. ", ["error"]],
-  "37594e7aadec2c39": "Smartphone",
   "cbd74fb932556cd7": "Prüfe den Befehl und drücke dann Enter, um ihn auszuführen.",
   "e0d076c5eb27f9e9": "Das Einrichtungsterminal konnte nicht geöffnet werden.",
   "3bc215a0bf819a72": "Befehl wird vorbereitet...",
@@ -15241,6 +15186,7 @@
   "05c20e07375e8110": "Route hinzugefügt",
   "ecf6d25bd856417f": "Umgebung verbunden",
   "3b10ff2dab001152": [["environment"], " ist jetzt über SSH ", ["host"], " erreichbar."],
+  "21dd63edce4ce9e5": [["host"], " ist über einen SSH-verwalteten Tunnel bereit."],
   "1ccb63be368ad475": [["environment"], " hat jetzt eine weitere Verbindungsmöglichkeit."],
   "51b74d20061e5f02": "KOPPLUNGSCODE",
   "151bdbc3fd1566aa": "Umgebung hinzufügen",
@@ -15972,27 +15918,6 @@
   "c4e68ca143d1cb28": "Konto wechseln",
   "d356add77d113720": "Trennen",
   "ad6392ce4488c5dc": "Vorhandene CLI verwenden",
-  "9cadf972da80c2d7": [["name"], " widerrufen?"],
-  "485d8d60c22f0aaa": [
-    "Wartet auf Genehmigung ·",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "03bb02ededb84783": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Genehmige nur, wenn das Gerät vor dir diesen Code anzeigt."
-  ],
-  "7c5eb60743d53f71": "Ablehnen",
   "4de11659532e840c": "Fehlgeschlagen",
   "1bd6cbce8aeaade3": "Nicht geprüft",
   "7c40c7c6662797ee": "Die Zwischenablage-API ist beim Kopieren der Verbindungsdiagnose nicht verfügbar.",
@@ -16048,7 +15973,6 @@
   "bcc6fe6a75afe4c6": "Geräte in deinem privaten Netzwerk",
   "ceeec3aac269c31b": "Von überall erreichbar",
   "318e47cb88f2b022": "Clients auf diesem Rechner",
-  "4e8cd5d0917d4178": "dieses Gerät",
   "b09a0f4fc8e2dfd5": "Die Netzwerkfreigabe konnte nicht aktualisiert werden.",
   "423906ca882e2e7a": "Netzwerkzugriff konnte nicht aktualisiert werden",
   "b676c03278242d7b": "Tailscale HTTPS konnte nicht konfiguriert werden.",
@@ -19373,7 +19297,6 @@
   "2cc1ee6977e4b43a": "Genehmige die App auf GitHub, um die Anmeldung abzuschließen.",
   "7979a498bb621ce5": "Ein deutlich höheres GitHub-API-Ratenlimit als ein persönliches Token oder gh login.",
   "f3884f4e29e50718": "Mit GitHub anmelden",
-  "0bf62ec4a057e34d": "Anmeldung fehlgeschlagen",
   "c97e21dd6897fa79": [
     "Angemeldet als",
     {
@@ -22467,15 +22390,6 @@
   "6d7f7e9d1c304fbf": "Review-Leitfaden fehlgeschlagen",
   "3c0251c48f1b09b1": "Leitfaden öffnen",
   "f105ebba00bd4f07": "Review-Leitfaden konnte nicht gestartet werden",
-  "d87189f4efe88d9a": "Versuche es gleich noch einmal.",
-  "b8993e80e33c44b6": [
-    "Angefragt ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b8cdfff5c128f754": "Ablehnen",
   "90dc1a10c5f91071": ["Angeheftete Ziele konnten nicht aufgelistet werden: ", ["cause"]],
   "a76c815f75905b7c": ["Anheftstatus der Verbindung konnte nicht festgelegt werden: ", ["cause"]],
   "2738331b829934c0": "Umgebung konnte nicht angeheftet werden",

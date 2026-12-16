@@ -137,10 +137,6 @@
   "231ebd12f91c2ba1": "Ponów teraz",
   "10da7d087cc8511f": "Zamknij",
   "90affb45e8855742": ["Otwórz na ", ["host"]],
-  "8f29268b15b0a3c9": "Nieudane",
-  "23690dc2752c51ab": "Dokończone",
-  "12e4510bcfeef6b2": "Zatwierdzenie",
-  "7d9704d50fa99df2": "Wkład",
   "63765670d612e2c0": [
     [
       "count",
@@ -153,18 +149,6 @@
       }
     ]
   ],
-  "7ab883f5e0a44930": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " aktywne"],
-        "many": [["count"], " aktywnych"],
-        "one": [["count"], " aktywny"],
-        "other": [["count"], " aktywnych"]
-      }
-    ]
-  ],
   "6d57d44e56da252c": [
     [
       "count",
@@ -174,18 +158,6 @@
         "many": [["count"], " wymaga uwagi"],
         "one": [["count"], " wymaga uwagi"],
         "other": [["count"], " wymaga uwagi"]
-      }
-    ]
-  ],
-  "eb61a3b5f74c6a29": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " potrzebują Ciebie"],
-        "many": [["count"], " potrzebuje Ciebie"],
-        "one": [["count"], " potrzebuje Ciebie"],
-        "other": [["count"], " potrzebuje Ciebie"]
       }
     ]
   ],
@@ -329,9 +301,6 @@
   "70ea96f13745580c": "Skopiuj",
   "79be67c8885af022": "Połącz ponownie",
   "d3525873a1d4f72a": "Nowa karta",
-  "1b724aa461039271": "Odmów",
-  "24cb27df6ff1c9fc": "Zatwierdź",
-  "97ed055d2ecca1c8": [["browser"], " na ", ["os"]],
   "e7a37653f2b87ef6": "Nie udało się wyłączyć urządzenia",
   "dcf0f00c5d2ac4a2": "Urządzenia",
   "18457433acb0b0d5": ["Ponów ", ["host"]],
@@ -1048,10 +1017,7 @@
   "8731715f1dd2fde8": "Detached HEAD",
   "4c90a3a03d1720a2": "To działanie jest niedostępne.",
   "40676cb9dd979252": "Więcej",
-  "8d24ceefd60e376d": [["url"], " failed: ", ["detail"]],
-  "8644905e6409f91f": [["url"], " failed"],
   "80f2e896f90df81a": "Środowisko nie jest połączone.",
-  "9d9c18268cdf1faf": "Łączenie",
   "ea5758af01cd62b9": "Uruchom albo połącz ponownie środowisko przed dodaniem projektu.",
   "5fc39e81d8249875": "Środowiska",
   "feb51d2aa0bc4416": "Nowy projekt",
@@ -2236,7 +2202,6 @@
   "67fd501fd7aa6a46": "Zeskanowany kod QR nie został rozpoznany.",
   "43f4881f5172b3f8": "Dotknij, aby zeskanować",
   "c7cdc09400dfe9c4": ["Witamy w ", ["product"]],
-  "099277a4acd415fa": "Sparuj za pomocą kodu QR lub adresu",
   "f98291ef4a631feb": [
     "Na komputerze otwórz Udostępnianie i dostęp lub uruchom ",
     ["command"],
@@ -2247,7 +2212,6 @@
   "0c883e0c85fa0dc2": "Kod",
   "1beaf4a85c14844b": "Kod parowania",
   "db241d2806290873": "Dla maszyn w Twojej sieci lokalnej lub tailnecie. Maszyna zachowuje własne dane uwierzytelniające dostawcy.",
-  "52e33943213027a8": ["Zaloguj się do ", ["product"]],
   "80015361e96c9fa9": "System",
   "16f6b88e3730bacf": "Jasny",
   "72fcf8a60ce58eb4": "Ciemny",
@@ -2333,12 +2297,6 @@
   "4453bd64f3953ed4": ["Folder konfiguracji, np. ", ["path"]],
   "200b118f02777c45": "Dodaj",
   "819a868b666b7c22": "Usunąć z tego urządzenia?",
-  "76f6f402837b10f8": [
-    "Zapomnij ",
-    ["name"],
-    " i jego wątki zapisane w pamięci podręcznej na tym urządzeniu."
-  ],
-  "c90db88f9421b5ae": ["Otwórz ", ["account"]],
   "27e712cc626ee211": [
     "Zapomnij ",
     ["name"],
@@ -2354,8 +2312,6 @@
   "cd6d6c0e481568bc": "Nie udało się zaktualizować środowiska.",
   "4d740e0fd35a516f": ["Ponawianie · próba ", ["attempt"]],
   "2ca15ba9ec14d00b": "Skopiuj identyfikator trace'a",
-  "a41805151a6b0023": "Could not connect",
-  "db714e2e3e4ef7a4": ["Nie udało się wczytać środowisk ", ["product"]],
   "334e3eabe5154891": "To środowisko nie jest już zapisane na tym urządzeniu.",
   "7f5cfe1a85fac4f2": "Połącz to środowisko, aby nim zarządzać.",
   "3506f333d9e42368": "To połączenie nie ma uprawnienia do zarządzania środowiskiem.",
@@ -2767,18 +2723,12 @@
   "6422aaf10e826a7a": "Powstrzymuj komputer przed usypianiem, gdy pracują agenci. Zamknięcie pokrywy laptopa nadal go usypia.",
   "b35682794f0edef1": "Połączenia",
   "d29aa6295b2ed960": "zaloguj się",
-  "15368ca423bc9cd5": "wyloguj się",
   "d84e696bb1658803": "logowanie",
-  "ae8f72ec28f47d7e": "połącz",
   "f31a9409e10172ef": "serwery",
   "2dbf1c7e4745f022": "połączenia",
   "9689e15f797be904": "paruj",
   "e1bd85c4f298dc02": "dodaj środowisko",
   "b7fb5519c4fee282": "zdalny",
-  "09c824c2dfe2fb8c": "Powiadomienia",
-  "5de16c52eebfced6": "push",
-  "5cd5f0f321150acb": "alerty",
-  "804a644038174687": "aktywność agenta",
   "236a3358c0e50ed0": "Ogólne",
   "b7508c3a0ad5f520": "język",
   "5fe640082d58acf3": "lokalizacja",
@@ -2893,7 +2843,6 @@
   "298e2b4f7b736140": "zarchiwizowane",
   "7ad97e99a67c320a": "przywróć",
   "dbe4d4294fc7cffa": "odarchiwizuj",
-  "851798a4c85015c2": "Sprawdzanie",
   "776b57ff6b80a04d": "Szukaj ustawień",
   "a2e7c3bdcb180f43": ["Żadne ustawienia nie pasują do “", ["query"], "”."],
   "92d06a062c5b5236": "Dodaj środowisko",
@@ -2904,7 +2853,6 @@
   "7fb67bd2033ffe8f": "Zaplanowane zadanie",
   "91f39260b17d267c": "Nota licencyjna",
   "49cdf81a7cacba8c": "Informacje prawne",
-  "7ab6ee084822c3f4": ["Skonfiguruj ", ["product"]],
   "4167f1bf8f061fad": "Nie udało się zapisać ustawień.",
   "3de25d9875977472": "Dostawcy kontroli wersji",
   "fafcf022ae34940d": "Skanuj ponownie",
@@ -2980,8 +2928,6 @@
     ["tracker"],
     " dla każdego projektu. Ich zgłoszenia wyświetlają się obok zgłoszeń samego repozytorium, a agenci zakładają nowe zgłoszenia w pierwszym z nich, chyba że poprosisz o inny."
   ],
-  "94faa9bf76c95da8": ["Połączono ", ["date"]],
-  "6f56ff5d7cff7b06": [["message"], "\n\nIdentyfikator trace'a: ", ["traceId"]],
   "5bd53cc3c8ecec50": "Wczytywanie środowisk",
   "a7a73f7a39f6790a": "One line",
   "68a4c492229c25be": "Wrap to two lines",
@@ -3630,6 +3576,8 @@
   "cbd275d81dc7eb35": "Gość straci dostęp, a link przestanie działać.",
   "cf022fee5e77cd2f": "Przestań udostępniać",
   "850ba6fd38377f70": "Nie udało się przestać udostępniać",
+  "a9dd431339f45fa6": "Link gościa wygasł",
+  "012e3236dca5e881": "Link gościa aktywny",
   "e2b5f170e6809236": [["guestName"], " to gość"],
   "b3aad2dbbbd74823": "Nie udało się wysłać wiadomości gościa",
   "3bb3bdfb5d4897f5": "Nie udało się odrzucić wiadomości gościa",
@@ -3637,7 +3585,6 @@
   "07e1ec06abd2c4fd": "Wyślij",
   "54346cbaeca965aa": "Kopiuj",
   "4ed77e52e0fef492": "Ten wątek został usunięty.",
-  "ec5e89ce54bc1048": "Utwórz link",
   "f98692d4248cd7c5": "Nie udało się zmienić go w zwykły wątek",
   "54636ba8f7b5d514": "Ten wątek został tu przeniesiony przez ograniczone powiązanie",
   "e12d120334726a46": [
@@ -7887,6 +7834,7 @@
   "92e9afbfdc86045e": "Host tego serwera blokuje sandbox, w którym działa jego przeglądarka. Uruchom to raz na hoście, a potem spróbuj ponownie:",
   "edb75d060a9d1e01": "Hostowi tego serwera brakuje bibliotek, których potrzebuje jego przeglądarka. Uruchom to raz na hoście, a potem spróbuj ponownie:",
   "324e032b346e5dd0": "URL DPoP jest nieprawidłowy.",
+  "71ef516a6e88d519": "Nie udało się wczytać klucza dowodu DPoP.",
   "bebb7714dd6b1312": "Podpowiedź: sprawdź, że na obu urządzeniach włączono automatyczną datę i godzinę, a potem spróbuj ponownie.",
   "a0d101eb315155fe": "Podpowiedź: spróbuj ponownie. Jeśli nadal się nie uda, przyczyną może być rozjechany zegar; sprawdź, że na obu urządzeniach włączono automatyczną datę i godzinę.",
   "60cda93de4503e9b": "Podpowiedź: spróbuj ponownie. Jeśli problem będzie się powtarzał, skopiuj identyfikator trace'a.",
@@ -11727,21 +11675,6 @@
       "t": "s"
     }
   },
-  "303f9e0e53a6ce33": ["Akcje dla ", ["environment"]],
-  "380ac33a4ff9f22e": "Wczytywanie środowisk",
-  "b5875c7ea9458719": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [
-          "Nie udało się zachować lokalnych szkiców dla ",
-          ["count"],
-          " środowisk chmurowych przed wylogowaniem."
-        ]
-      }
-    ]
-  ],
   "8895876176426e1e": "Współrzędna klucza DPoP nie składa się z 32 bajtów kanonicznych.",
   "f45d8b49e274c62e": "Wygenerowany klucz publiczny DPoP nie jest nieskompresowanym punktem P-256.",
   "ca1fe70966326619": "Nie udało się wygenerować pary kluczy DPoP.",
@@ -11753,7 +11686,6 @@
   "a707480bc6b4d1ff": "Nie udało się zaimportować klucza prywatnego DPoP.",
   "3f9563182b529c14": "Nie udało się podpisać dowodu DPoP.",
   "4bd35765a78a3771": ["Zarządzaj ", ["environment"]],
-  "35d3aee0a3844ea9": ["Usuń ", ["environment"], " z tego urządzenia"],
   "607d719bf7cd6933": ["Włącz ", ["environment"]],
   "30da3cd3e5597bc9": "Co spróbować",
   "561f8e3097bf9636": ["Zwiń szczegóły ", ["environment"]],
@@ -11881,7 +11813,6 @@
   "7464b878a45eda77": "Zapisy awarii przy uruchamianiu są przechowywane tylko w wersjach ze sklepu i TestFlight.",
   "93eb8ae0bf209025": "Odczytywanie dziennika awarii…",
   "4429ccae147b2b2f": "Wklej raport do zgłoszenia na GitHubie. Zawiera wersję aplikacji, komunikat błędu JavaScript i stos komponentów. Komunikaty błędów mogą cytować wartości z aplikacji, więc przeczytaj go przed udostępnieniem.",
-  "925a9ae2d5b50a04": "Gdy aplikacja ulega awarii albo napotyka błąd, wysyła komunikat błędu, ślad stosu, wersję aplikacji oraz model urządzenia i wersję systemu operacyjnego do zespołu m4code. Każde uruchomienie wysyła też czasy startu. Raporty zawierają losowy identyfikator tej instalacji.",
   "1dd993097b000338": "Nie udało się wyświetlić diffu",
   "9f5803fbf9c4c9f2": "Spróbuj ponownie wczytać widok diffu.",
   "6303d25312581389": "Ponów diff",
@@ -14215,8 +14146,6 @@
   "b81bb062c27f461b": "haptyka podczas strumieniowania",
   "a1c25237e923958d": "wibracje",
   "0a118e17be80ac33": "wibrować",
-  "ae12614ead202764": ["Żądanie ", ["time"]],
-  "f574e91662aef3a8": "Odrzuć",
   "305873990baf4738": "Grupuj wątki panelu bocznego w foldery projektów. Przypięte wątki zostają na górze, a Uśpione i Dokończone pod folderami.",
   "36cb362e5532a52c": "Wyłącz nieciekawy panel boczny",
   "2538540e3b2f58ed": "Włącz nieciekawy panel boczny",
@@ -14794,7 +14723,6 @@
   "375a5129f8602c27": [["target"], " jest wyłączone w tej aplikacji."],
   "99cddd640ca89e9f": "Włącz je, aby połączyć bez kodu parowania.",
   "36f90da0385c22bf": ["Łączenie z ", ["target"], "…"],
-  "a225a064cdcfc41a": ["Urządzenie nie zostało jeszcze zatwierdzone na ", ["target"], "."],
   "9a0dec0467a9d35e": ["Nie udało się połączyć z ", ["target"], "."],
   "50a46a2db4c4432b": [["target"], " nie jest online w m4code."],
   "3c3fcfd872a84db6": "Uruchom tam m4code, a następnie połącz się ponownie, aby połączyć bez kodu parowania.",

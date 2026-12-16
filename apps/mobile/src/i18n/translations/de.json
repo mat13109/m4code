@@ -144,10 +144,6 @@
   "231ebd12f91c2ba1": "Jetzt erneut versuchen",
   "10da7d087cc8511f": "Schließen",
   "90affb45e8855742": ["Auf ", ["host"], " öffnen"],
-  "8f29268b15b0a3c9": "Fehlgeschlagen",
-  "23690dc2752c51ab": "Fertig",
-  "12e4510bcfeef6b2": "Genehmigung",
-  "7d9704d50fa99df2": "Eingabe",
   "63765670d612e2c0": [
     [
       "count",
@@ -158,16 +154,6 @@
       }
     ]
   ],
-  "7ab883f5e0a44930": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " aktiv"],
-        "other": [["count"], " aktiv"]
-      }
-    ]
-  ],
   "6d57d44e56da252c": [
     [
       "count",
@@ -175,16 +161,6 @@
       {
         "one": [["count"], " braucht Aufmerksamkeit"],
         "other": [["count"], " brauchen Aufmerksamkeit"]
-      }
-    ]
-  ],
-  "eb61a3b5f74c6a29": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " braucht dich"],
-        "other": [["count"], " brauchen dich"]
       }
     ]
   ],
@@ -328,9 +304,6 @@
   "70ea96f13745580c": "Kopieren",
   "79be67c8885af022": "Neu verbinden",
   "d3525873a1d4f72a": "Neuer Tab",
-  "1b724aa461039271": "Ablehnen",
-  "24cb27df6ff1c9fc": "Genehmigen",
-  "97ed055d2ecca1c8": [["browser"], " unter ", ["os"]],
   "e7a37653f2b87ef6": "Gerät konnte nicht heruntergefahren werden",
   "dcf0f00c5d2ac4a2": "Geräte",
   "18457433acb0b0d5": [["host"], " erneut versuchen"],
@@ -988,10 +961,7 @@
   "8731715f1dd2fde8": "Detached HEAD",
   "4c90a3a03d1720a2": "Diese Aktion ist nicht verfügbar.",
   "40676cb9dd979252": "Mehr",
-  "8d24ceefd60e376d": [["url"], " fehlgeschlagen: ", ["detail"]],
-  "8644905e6409f91f": [["url"], " fehlgeschlagen"],
   "80f2e896f90df81a": "Die Umgebung ist nicht verbunden.",
-  "9d9c18268cdf1faf": "Verbindet",
   "ea5758af01cd62b9": "Starte eine Umgebung oder verbinde sie erneut, bevor du ein Projekt hinzufügst.",
   "5fc39e81d8249875": "Umgebungen",
   "feb51d2aa0bc4416": "Neues Projekt",
@@ -2095,14 +2065,12 @@
   "67fd501fd7aa6a46": "Der gescannte QR-Code wurde nicht erkannt.",
   "43f4881f5172b3f8": "Zum Scannen tippen",
   "c7cdc09400dfe9c4": ["Willkommen bei ", ["product"]],
-  "099277a4acd415fa": "Mit QR-Code oder Adresse koppeln",
   "f98291ef4a631feb": ["Öffne am Computer „Freigabe & Zugriff“ oder führe ", ["command"], " aus."],
   "be83fe1c42b81898": "Oder gib Adresse und Code ein",
   "85a52700c61c0ced": "Adresse",
   "0c883e0c85fa0dc2": "Code",
   "1beaf4a85c14844b": "Kopplungscode",
   "db241d2806290873": "Für Rechner in deinem lokalen Netzwerk oder Tailnet. Der Rechner behält seine eigenen Anbieter-Anmeldedaten.",
-  "52e33943213027a8": ["Bei ", ["product"], " anmelden"],
   "80015361e96c9fa9": "System",
   "16f6b88e3730bacf": "Hell",
   "72fcf8a60ce58eb4": "Dunkel",
@@ -2188,11 +2156,6 @@
   "4453bd64f3953ed4": ["Konfigurationsordner, z. B. ", ["path"]],
   "200b118f02777c45": "Hinzufügen",
   "819a868b666b7c22": "Von diesem Gerät entfernen?",
-  "76f6f402837b10f8": [
-    ["name"],
-    " und seine zwischengespeicherten Threads auf diesem Gerät vergessen."
-  ],
-  "c90db88f9421b5ae": [["account"], " öffnen"],
   "27e712cc626ee211": [
     ["name"],
     " und seine zwischengespeicherten Threads auf diesem Gerät vergessen. Schalte es stattdessen aus, um es gespeichert zu lassen."
@@ -2207,8 +2170,6 @@
   "cd6d6c0e481568bc": "Die Umgebung konnte nicht aktualisiert werden.",
   "4d740e0fd35a516f": ["Neuer Versuch · Versuch ", ["attempt"]],
   "2ca15ba9ec14d00b": "Trace-ID kopieren",
-  "a41805151a6b0023": "Verbindung fehlgeschlagen",
-  "db714e2e3e4ef7a4": [["product"], "-Umgebungen konnten nicht geladen werden"],
   "334e3eabe5154891": "Diese Umgebung ist auf diesem Gerät nicht mehr gespeichert.",
   "7f5cfe1a85fac4f2": "Verbinde diese Umgebung, um sie zu verwalten.",
   "3506f333d9e42368": "Diese Verbindung hat keine Berechtigung, die Umgebung zu verwalten.",
@@ -2634,18 +2595,12 @@
   "6422aaf10e826a7a": "Verhindern, dass der Computer in den Ruhezustand wechselt, während Agenten arbeiten. Das Zuklappen eines Laptops versetzt ihn trotzdem in den Ruhezustand.",
   "b35682794f0edef1": "Verbindungen",
   "d29aa6295b2ed960": "anmelden",
-  "15368ca423bc9cd5": "abmelden",
   "d84e696bb1658803": "login",
-  "ae8f72ec28f47d7e": "verbinden",
   "f31a9409e10172ef": "server",
   "2dbf1c7e4745f022": "verbindungen",
   "9689e15f797be904": "koppeln",
   "e1bd85c4f298dc02": "umgebung hinzufügen",
   "b7fb5519c4fee282": "remote",
-  "09c824c2dfe2fb8c": "Benachrichtigungen",
-  "5de16c52eebfced6": "push",
-  "5cd5f0f321150acb": "benachrichtigungen",
-  "804a644038174687": "agentenaktivität",
   "236a3358c0e50ed0": "Allgemein",
   "b7508c3a0ad5f520": "sprache",
   "5fe640082d58acf3": "gebietsschema",
@@ -2760,7 +2715,6 @@
   "298e2b4f7b736140": "archiviert",
   "7ad97e99a67c320a": "wiederherstellen",
   "dbe4d4294fc7cffa": "aus archiv holen",
-  "851798a4c85015c2": "Wird geprüft",
   "776b57ff6b80a04d": "Einstellungen durchsuchen",
   "a2e7c3bdcb180f43": ["Keine Einstellungen für „", ["query"], "“ gefunden."],
   "92d06a062c5b5236": "Umgebung hinzufügen",
@@ -2771,7 +2725,6 @@
   "7fb67bd2033ffe8f": "Geplante Aufgabe",
   "91f39260b17d267c": "Lizenzhinweis",
   "49cdf81a7cacba8c": "Rechtliches",
-  "7ab6ee084822c3f4": [["product"], " einrichten"],
   "4167f1bf8f061fad": "Die Einstellungen konnten nicht gespeichert werden.",
   "3de25d9875977472": "Versionskontrollanbieter",
   "fafcf022ae34940d": "Erneut scannen",
@@ -2847,8 +2800,6 @@
     ["tracker"],
     ". Ihre Issues erscheinen neben denen des Repositorys, und Agenten legen neue Issues im ersten an, sofern kein anderes verlangt wird."
   ],
-  "94faa9bf76c95da8": ["Verknüpft ", ["date"]],
-  "6f56ff5d7cff7b06": [["message"], "\n\nTrace-ID: ", ["traceId"]],
   "5bd53cc3c8ecec50": "Umgebungen werden geladen",
   "a7a73f7a39f6790a": "One line",
   "68a4c492229c25be": "Wrap to two lines",
@@ -3483,6 +3434,8 @@
   "cbd275d81dc7eb35": "Der Gast verliert den Zugriff und der Link funktioniert nicht mehr.",
   "cf022fee5e77cd2f": "Freigabe beenden",
   "850ba6fd38377f70": "Freigabe konnte nicht beendet werden",
+  "a9dd431339f45fa6": "Gastlink abgelaufen",
+  "012e3236dca5e881": "Gastlink aktiv",
   "e2b5f170e6809236": [["guestName"], " ist Gast"],
   "b3aad2dbbbd74823": "Gastnachricht konnte nicht gesendet werden",
   "3bb3bdfb5d4897f5": "Gastnachricht konnte nicht geschlossen werden",
@@ -3490,7 +3443,6 @@
   "07e1ec06abd2c4fd": "Senden",
   "54346cbaeca965aa": "Kopieren",
   "4ed77e52e0fef492": "Dieser Thread wurde gelöscht.",
-  "ec5e89ce54bc1048": "Link erstellen",
   "f98692d4248cd7c5": "Der Thread konnte nicht zu einem normalen Thread gemacht werden",
   "54636ba8f7b5d514": "Dieser Thread wurde über eine eingeschränkte Verknüpfung hierher verschoben",
   "e12d120334726a46": [
@@ -7138,6 +7090,7 @@
   "92e9afbfdc86045e": "Der Host dieses Servers blockiert die Sandbox, in der sein Browser läuft. Führe dies einmal auf dem Host aus und versuche es dann erneut:",
   "edb75d060a9d1e01": "Auf dem Host dieses Servers fehlen Bibliotheken, die sein Browser braucht. Führe dies einmal auf dem Host aus und versuche es dann erneut:",
   "324e032b346e5dd0": "Die DPoP-URL ist ungültig.",
+  "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
   "bebb7714dd6b1312": "Tipp: Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist, und versuche es dann erneut.",
   "a0d101eb315155fe": "Tipp: Versuche es erneut. Wenn es weiter fehlschlägt, kann eine abweichende Uhrzeit die Ursache sein. Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist.",
   "60cda93de4503e9b": "Tipp: Versuche es erneut. Wenn das Problem bestehen bleibt, kopiere die Trace-ID.",
@@ -10746,26 +10699,6 @@
       "t": "s"
     }
   },
-  "303f9e0e53a6ce33": ["Aktionen für ", ["environment"]],
-  "380ac33a4ff9f22e": "Umgebungen werden geladen",
-  "b5875c7ea9458719": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Lokale Entwürfe für ",
-          ["count"],
-          " Cloud-Umgebung konnten vor dem Abmelden nicht gesichert werden."
-        ],
-        "other": [
-          "Lokale Entwürfe für ",
-          ["count"],
-          " Cloud-Umgebungen konnten vor dem Abmelden nicht gesichert werden."
-        ]
-      }
-    ]
-  ],
   "8895876176426e1e": "DPoP-Schlüsselkoordinate besteht nicht aus 32 kanonischen Bytes.",
   "f45d8b49e274c62e": "Der generierte öffentliche DPoP-Schlüssel ist kein unkomprimierter P-256-Punkt.",
   "ca1fe70966326619": "Das DPoP-Schlüsselpaar konnte nicht generiert werden.",
@@ -10777,7 +10710,6 @@
   "a707480bc6b4d1ff": "Der private DPoP-Schlüssel konnte nicht importiert werden.",
   "3f9563182b529c14": "Der DPoP-Nachweis konnte nicht signiert werden.",
   "4bd35765a78a3771": [["environment"], " verwalten"],
-  "35d3aee0a3844ea9": [["environment"], " von diesem Gerät entfernen"],
   "607d719bf7cd6933": [["environment"], " aktivieren"],
   "30da3cd3e5597bc9": "Was du versuchen kannst",
   "561f8e3097bf9636": ["Details für ", ["environment"], " einklappen"],
@@ -10900,7 +10832,6 @@
   "7464b878a45eda77": "Aufzeichnungen über Abstürze beim Start werden nur in Store- und TestFlight-Builds gespeichert.",
   "93eb8ae0bf209025": "Absturzprotokoll wird gelesen…",
   "4429ccae147b2b2f": "Füge den Bericht in ein GitHub-Issue ein. Er enthält die App-Version, die JavaScript-Fehlermeldung und den Komponenten-Stack. Fehlermeldungen können Werte aus der App zitieren, also lies ihn vor dem Teilen durch.",
-  "925a9ae2d5b50a04": "Wenn die App abstürzt oder auf einen Fehler stößt, sendet sie die Fehlermeldung, den Stacktrace, die App-Version sowie Gerätemodell und Betriebssystemversion an das m4code-Team. Jeder Start sendet außerdem Startzeiten. Berichte tragen eine zufällige ID für diese Installation.",
   "1dd993097b000338": "Diff konnte nicht angezeigt werden",
   "9f5803fbf9c4c9f2": "Versuch, die Diff-Ansicht erneut zu laden.",
   "6303d25312581389": "Diff erneut laden",
@@ -13161,8 +13092,6 @@
   "b81bb062c27f461b": "Haptik beim Streaming",
   "a1c25237e923958d": "Vibration",
   "0a118e17be80ac33": "vibrieren",
-  "ae12614ead202764": ["Angefragt ", ["time"]],
-  "f574e91662aef3a8": "Ablehnen",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
   "36cb362e5532a52c": "Schlichte Seitenleiste ausschalten",
   "2538540e3b2f58ed": "Schlichte Seitenleiste einschalten",
@@ -13700,7 +13629,6 @@
   "375a5129f8602c27": [["target"], " ist in dieser App ausgeschaltet."],
   "99cddd640ca89e9f": "Einschalten, um ohne Kopplungscode zu verknüpfen.",
   "36f90da0385c22bf": ["Verbindung zu ", ["target"], " wird hergestellt…"],
-  "a225a064cdcfc41a": [["target"], " hat dieses Gerät noch nicht genehmigt."],
   "9a0dec0467a9d35e": ["Verbindung zu ", ["target"], " konnte nicht hergestellt werden."],
   "50a46a2db4c4432b": [["target"], " ist in m4code nicht online."],
   "3c3fcfd872a84db6": "Starte m4code dort und verbinde dich neu, um ohne Kopplungscode zu verknüpfen.",

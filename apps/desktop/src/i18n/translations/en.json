@@ -1,21 +1,6 @@
 {
   "cd9faaa8cbf502e8": "m4code failed to start",
   "a184c9385f48fc2d": "This m4code home is unavailable",
-  "a296e790f9a214aa": ["Switch to ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Switching will close ",
-    ["runningApp"],
-    ". Commands in local terminals will stop, and running agents may be interrupted."
-  ],
-  "ca6445ddae9080f7": ["Switch to ", ["requestedApp"]],
-  "a1f25b9eb19f653d": ["Can't switch to ", ["requestedApp"]],
-  "e596d72661bcd5cc": "Check that the app is still installed and you have permission to open it.",
-  "bc6141a0927f0417": [
-    ["runningApp"],
-    " will close after this message. Open ",
-    ["requestedApp"],
-    " yourself to continue."
-  ],
   "c4c980e2e7bcbbdd": "Enter the root URL of a running m4code development server on this device, your LAN or your tailnet.",
   "be9c862bf6362cf6": "Enter the full path to a build folder containing index.html.",
   "2fcf62b16083c240": "Could not save the frontend preference",

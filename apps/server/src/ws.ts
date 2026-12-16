@@ -2904,7 +2904,9 @@ export const layerAuthAccessWsRpc = (currentSessionId: AuthSessionId) =>
                 Stream.fromQueue(liveBuffer).pipe(
                   Stream.mapEffect((change) =>
                     Ref.updateAndGet(revisionRef, (revision) => revision + 1).pipe(
-                      Effect.map((revision) => toAuthAccessStreamEvent(change, revision, currentSessionId)),
+                      Effect.map((revision) =>
+                        toAuthAccessStreamEvent(change, revision, currentSessionId),
+                      ),
                     ),
                   ),
                 );

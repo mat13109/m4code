@@ -439,15 +439,15 @@ export function buildSidebarThreadMenuItems(
       : []),
   ];
   const handOff: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = state.canContinueElsewhere
-      ? [
-          {
-            id: "continue-elsewhere" as const,
-            label: resolve(msg("Continue on another machine…")),
-            // A move waits for nothing: the server refuses one while a turn runs.
-            disabled: state.isRunning,
-          },
-        ]
-      : [];
+    ? [
+        {
+          id: "continue-elsewhere" as const,
+          label: resolve(msg("Continue on another machine…")),
+          // A move waits for nothing: the server refuses one while a turn runs.
+          disabled: state.isRunning,
+        },
+      ]
+    : [];
   const groupedItems = joinMenuGroups([
     status,
     [

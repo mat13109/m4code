@@ -2813,7 +2813,6 @@
   "3cfa4620b84de811": "Client not supported",
   "783fe8721ae775b4": ["Connection failed. Reason: ", ["error"]],
   "9dbe8b76006179c9": "Connection failed",
-  "d6cc08524015978e": "Waiting for approval",
   "1519e7e4a83d00bb": "Failed to connect. Reconnecting...",
   "279a88b41264b2ee": "Pull request routing preferences are unavailable on this client.",
   "6321741d2a855181": "This environment does not have a saved connection endpoint.",
@@ -6065,8 +6064,6 @@
   "a707480bc6b4d1ff": "Could not import DPoP private key.",
   "71ef516a6e88d519": "Could not load DPoP proof key.",
   "3f9563182b529c14": "Could not sign DPoP proof.",
-  "070330891adff2ed": [["message"], ": ", ["detail"]],
-  "8644905e6409f91f": [["url"], " failed"],
   "2ca15ba9ec14d00b": "Copy trace ID",
   "4dab407e4b5bb516": "Choose a folder on the other machine.",
   "36ece9a6a959f73c": "Could not start the clone.",
@@ -6531,8 +6528,6 @@
   "32fc3d65c651252d": "Confirm action",
   "ba27d9c3929e12cb": "This action requires your confirmation.",
   "e74139c17fab1fa1": "Confirm",
-  "941b1f45b9de79b4": "Review",
-  "24cb27df6ff1c9fc": "Approve",
   "1b724aa461039271": "Deny",
   "e1406cb6c1428090": "Choose a valid date and time in the future.",
   "578d93cf12c118e9": "Enter a positive duration.",
@@ -7032,10 +7027,8 @@
   "6df5a5badc04a75a": "This computer is off",
   "ae659281075cedc6": "No computer connected",
   "3ad17519c118edf8": "Turn it back on, or connect a different computer.",
-  "1fa714c0c7855545": "Your agents run on your computer.",
   "cf22e2cbbce1eb6e": "Your agents run on your computer. Start m4code there first.",
   "0e2f68b7c6915c72": "Open Environments",
-  "6b4bbecf3df324fa": "Retry sign-in",
   "83be7aade7ff6360": "Signed in",
   "ec21b232e0eacd4a": "Sign in",
   "c65de112b48a66ed": "Add pairing link",
@@ -8878,7 +8871,6 @@
   "49413c094f376c9d": "This environment could not report usage.",
   "78a3c5c5e2ef4710": "This connection cannot change threads or projects.",
   "6299380f954608f7": "Could not reach this environment. Try again.",
-  "f3232d0fa98c4014": "Close this page and start the sign-in again from your agent.",
   "8083855caa76e0e9": "Agent sign-in",
   "cbb0ab0547a749c5": "Read only",
   "9240bd2df689ab30": "Read projects and threads. Cannot start, message or change anything.",
@@ -9489,9 +9481,9 @@
       }
     ]
   ],
-  "f6d06308dde2a062": "Copy",
   "ec5e89ce54bc1048": "Create link",
   "e2b5f170e6809236": [["guestName"], " is a guest"],
+  "012e3236dca5e881": "Guest link active",
   "46215f972e430c49": "Guest",
   "360366a33f235a20": [
     [
@@ -9505,9 +9497,8 @@
   ],
   "ff14af278ec777a8": ["Dismiss message from ", ["guestName"]],
   "8f08cbfce09b2162": ["Send message from ", ["guestName"]],
-  "356ec2ce33231586": "The guest sees the thread as you do, including command output and the agent's reasoning. Each message they send waits for you.",
-  "abd89e9eefedf11b": "Done",
   "18d166056c1ab6ff": "Stop sharing",
+  "7a2d510eac9e4587": "Guest link expired",
   "a43197fc01c3931b": "The thread could not be moved.",
   "f8aff030f772cdeb": "Machine to continue on",
   "95aa1ee493ef0d9d": "Asking linked machines…",
@@ -11307,37 +11298,12 @@
   "fdf333d770d205eb": "Failed to fork this response.",
   "9c6f5ea8d239c0b5": "The fork was created, but its thread data did not reach this client. Reconnect and try opening it from the sidebar.",
   "073385b60f0e5c2c": "Usage limits are unavailable for this provider",
-  "4640f697bfdc6447": "approvals",
-  "ff97ee611373f57a": "completions",
-  "637fd187f565bc6f": "failures",
-  "330a7924408d8b10": ["Updated ", ["date"]],
-  "ee856ecaee625d1e": [["label"], ": On"],
-  "beda20172c27fcda": [["label"], ": Off"],
-  "9bcc27e193d36027": [
-    "Remove ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " from this device?"
-  ],
-  "e4881cc289fa945c": "This forgets its pairing, credentials, and cached threads here.",
-  "3bd17825c03a079e": "Remove from this device",
-  "924e0352121dc0b3": "Unlink",
-  "94faa9bf76c95da8": ["Linked ", ["date"]],
   "3f8d665962f5a2a4": "Not added",
   "2972f2817ea47c52": "Connecting…",
-  "8ac7383058617d75": "Available",
   "26f1c8878ff5e122": "Adding…",
   "b7839c9072cf0aa7": "Add route",
-  "b807c0ec8ad11835": "Add",
-  "c246e33dafd359cc": "Add",
-  "b3a5fbbe45a4bf16": "Publish",
   "087be4f220cd9c0d": "Enabling…",
-  "caaf2ca5395728f5": "Don't show this again",
   "fb4516dffeebe159": "Done",
-  "10380e725279d57a": "Verifying download",
-  "6ea64dac7a097177": [["step"], " of ", ["total"]],
   "923433741e1c10a2": "Connected",
   "54749e4dbf685fcb": "Reconnecting…",
   "98d972592024c01a": "Could not open the link",
@@ -12090,15 +12056,6 @@
   "889dc706634b035f": "Unable to load folder.",
   "5b1c5de444b1e917": "Could not download file",
   "0f6d03b1323bca27": "Something went wrong. Try again.",
-  "7227c80299491e90": "Sent",
-  "f6edcb17e2af24fe": "Your name",
-  "f5506b73a24c8877": "You",
-  "9133aab202ae40be": ["Model: ", ["model"]],
-  "ef4769c41092fcfd": "Message",
-  "da213f610a6cea88": "Send",
-  "5ff008032f77bf33": "Join",
-  "adbd941b0bcc0657": [["hours"], "h left"],
-  "ef237bd6b17dbad7": [["minutes"], "m left"],
   "bbb158c9f8808458": "The comment could not be posted",
   "c0a2d58ea50122a3": "The tracker refused it.",
   "687d9e0b04e5d23e": "Add a comment",
@@ -12263,10 +12220,6 @@
   "d3be0244005cb3ff": "Runs commands and edits files without asking",
   "832bf164aa82a72b": ["This device needs the Manage access permission on ", ["environment"], "."],
   "cf4ca2ac7999d102": ["This device cannot grant this on ", ["environment"], "."],
-  "0433d09e488ada99": ["Connect to ", ["environment"], " first."],
-  "0e57f931e482876c": ["Update m4code on ", ["environment"]],
-  "a9698336bd4db2c3": ["Fix: ", ["fix"]],
-  "e0ba31a8b02bd1a8": "Turn on",
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "Message",
   "0ecdc77e7853ea0b": [["app"], " help"],
@@ -12286,14 +12239,6 @@
   "a25aa3b0fd78e5ae": ["Copy ", ["label"]],
   "af036929f69c9eca": ["Linked: ", ["environments"]],
   "9ec433045537acfc": "Check again",
-  "35e2f5d49b395106": [
-    "Restart m4code on ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "."
-  ],
   "82b53d699f86a160": "Which app?",
   "9df5ffc1581d2291": "Something else…",
   "075d29f5f2849178": "Apps that require their own client ID cannot connect.",
@@ -12529,7 +12474,6 @@
     ]
   ],
   "7f07dbeb56cf7789": ["Could not check projects again. ", ["error"]],
-  "37594e7aadec2c39": "Phone",
   "cbd74fb932556cd7": "Review the command, then press Enter to run it.",
   "e0d076c5eb27f9e9": "Could not open the setup terminal.",
   "3bc215a0bf819a72": "Preparing command...",
@@ -15046,6 +14990,7 @@
   "05c20e07375e8110": "Route added",
   "ecf6d25bd856417f": "Environment connected",
   "3b10ff2dab001152": [["environment"], " can now be reached over SSH ", ["host"], "."],
+  "21dd63edce4ce9e5": [["host"], " is ready over an SSH-managed tunnel."],
   "1ccb63be368ad475": [["environment"], " now has another way to connect."],
   "51b74d20061e5f02": "PAIRCODE",
   "151bdbc3fd1566aa": "Add environment",
@@ -15764,27 +15709,6 @@
   "c4e68ca143d1cb28": "Change account",
   "d356add77d113720": "Disconnect",
   "ad6392ce4488c5dc": "Use existing CLI",
-  "9cadf972da80c2d7": ["Revoke ", ["name"], "?"],
-  "485d8d60c22f0aaa": [
-    "Waiting for approval ·",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "03bb02ededb84783": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Approve only if the device in front of you shows this code."
-  ],
-  "7c5eb60743d53f71": "Deny",
   "4de11659532e840c": "Failed",
   "1bd6cbce8aeaade3": "Not checked",
   "7c40c7c6662797ee": "Clipboard API is unavailable while copying connection diagnostics.",
@@ -15840,7 +15764,6 @@
   "bcc6fe6a75afe4c6": "Devices on your private network",
   "ceeec3aac269c31b": "Reachable from anywhere",
   "318e47cb88f2b022": "Clients on this machine",
-  "4e8cd5d0917d4178": "this device",
   "b09a0f4fc8e2dfd5": "Failed to update network exposure.",
   "423906ca882e2e7a": "Could not update network access",
   "b676c03278242d7b": "Failed to configure Tailscale HTTPS.",
@@ -19146,7 +19069,6 @@
   "2cc1ee6977e4b43a": "Approve the app on GitHub to finish signing in.",
   "7979a498bb621ce5": "A far higher GitHub API rate limit than a personal token or gh login.",
   "f3884f4e29e50718": "Sign in with GitHub",
-  "0bf62ec4a057e34d": "Could not sign in",
   "c97e21dd6897fa79": [
     "Signed in as",
     {
@@ -22163,15 +22085,6 @@
   "6d7f7e9d1c304fbf": "Review guide failed",
   "3c0251c48f1b09b1": "Open guide",
   "f105ebba00bd4f07": "Could not start a review guide",
-  "d87189f4efe88d9a": "Try again in a moment.",
-  "b8993e80e33c44b6": [
-    "Requested ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b8cdfff5c128f754": "Reject",
   "90dc1a10c5f91071": ["Could not list pinned targets: ", ["cause"]],
   "a76c815f75905b7c": ["Could not set connection pinned: ", ["cause"]],
   "2738331b829934c0": "Could not pin environment",

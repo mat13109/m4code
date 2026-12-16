@@ -3511,7 +3511,6 @@
   "3cfa4620b84de811": "Klient nieobsługiwany",
   "783fe8721ae775b4": ["Połączenie nie powiodło się. Powód: ", ["error"]],
   "9dbe8b76006179c9": "Połączenie nie powiodło się",
-  "d6cc08524015978e": "Oczekiwanie na zatwierdzenie",
   "1519e7e4a83d00bb": "Nie udało się połączyć. Ponowne łączenie...",
   "279a88b41264b2ee": "Preferencje routingu pull requestów są niedostępne w tym kliencie.",
   "6321741d2a855181": "To środowisko nie ma zapisanego punktu końcowego połączenia.",
@@ -6899,8 +6898,6 @@
   "a707480bc6b4d1ff": "Nie udało się zaimportować klucza prywatnego DPoP.",
   "71ef516a6e88d519": "Nie udało się wczytać klucza dowodu DPoP.",
   "3f9563182b529c14": "Nie udało się podpisać dowodu DPoP.",
-  "070330891adff2ed": [["message"], ": ", ["detail"]],
-  "8644905e6409f91f": [["url"], ": niepowodzenie"],
   "2ca15ba9ec14d00b": "Skopiuj Trace ID",
   "4dab407e4b5bb516": "Wybierz folder na drugim komputerze.",
   "36ece9a6a959f73c": "Nie udało się rozpocząć klonowania.",
@@ -7393,8 +7390,6 @@
   "32fc3d65c651252d": "Potwierdź działanie",
   "ba27d9c3929e12cb": "To działanie wymaga Twojego potwierdzenia.",
   "e74139c17fab1fa1": "Potwierdź",
-  "941b1f45b9de79b4": "Przegląd",
-  "24cb27df6ff1c9fc": "Zatwierdź",
   "1b724aa461039271": "Odrzuć",
   "e1406cb6c1428090": "Wybierz prawidłową datę i godzinę w przyszłości.",
   "578d93cf12c118e9": "Podaj dodatni czas trwania.",
@@ -7900,10 +7895,8 @@
   "6df5a5badc04a75a": "Ten komputer jest wyłączony",
   "ae659281075cedc6": "Brak podłączonego komputera",
   "3ad17519c118edf8": "Włącz go ponownie lub podłącz inny komputer.",
-  "1fa714c0c7855545": "Twoi agenci działają na Twoim komputerze.",
   "cf22e2cbbce1eb6e": "Twoi agenci działają na Twoim komputerze. Najpierw uruchom m4code tam.",
   "0e2f68b7c6915c72": "Otwórz Środowiska",
-  "6b4bbecf3df324fa": "Ponów logowanie",
   "83be7aade7ff6360": "Zalogowano",
   "ec21b232e0eacd4a": "Zaloguj się",
   "c65de112b48a66ed": "Dodaj link parowania",
@@ -9990,7 +9983,6 @@
   "49413c094f376c9d": "To środowisko nie mogło zgłosić użycia.",
   "78a3c5c5e2ef4710": "To połączenie nie może zmieniać wątków ani projektów.",
   "6299380f954608f7": "Nie udało się dotrzeć do tego środowiska. Spróbuj ponownie.",
-  "f3232d0fa98c4014": "Zamknij tę stronę i rozpocznij logowanie ponownie ze swojego agenta.",
   "8083855caa76e0e9": "Logowanie agenta",
   "cbb0ab0547a749c5": "Tylko odczyt",
   "9240bd2df689ab30": "Odczytuje projekty i wątki. Nie może uruchamiać, wysyłać wiadomości ani niczego zmieniać.",
@@ -10635,9 +10627,9 @@
       }
     ]
   ],
-  "f6d06308dde2a062": "Kopiuj",
   "ec5e89ce54bc1048": "Utwórz link",
   "e2b5f170e6809236": [["guestName"], " jest gościem"],
+  "012e3236dca5e881": "Link gościa aktywny",
   "46215f972e430c49": "Gość",
   "360366a33f235a20": [
     [
@@ -10653,9 +10645,8 @@
   ],
   "ff14af278ec777a8": ["Zamknij wiadomość od ", ["guestName"]],
   "8f08cbfce09b2162": ["Wyślij wiadomość od ", ["guestName"]],
-  "356ec2ce33231586": "Gość widzi wątek tak jak Ty, łącznie z wynikami poleceń i rozumowaniem agenta. Każda wiadomość od niego czeka na Ciebie.",
-  "abd89e9eefedf11b": "Gotowe",
   "18d166056c1ab6ff": "Przestań udostępniać",
+  "7a2d510eac9e4587": "Link gościa wygasł",
   "a43197fc01c3931b": "Nie udało się przenieść wątku.",
   "f8aff030f772cdeb": "Komputer, na którym kontynuować",
   "95aa1ee493ef0d9d": "Odpytywanie powiązanych komputerów…",
@@ -12558,37 +12549,12 @@
   "fdf333d770d205eb": "Nie udało się sforkować tej odpowiedzi.",
   "9c6f5ea8d239c0b5": "Fork został utworzony, ale jego dane wątku nie dotarły do tego klienta. Połącz się ponownie i spróbuj otworzyć go z paska bocznego.",
   "073385b60f0e5c2c": "Limity użycia są niedostępne dla tego dostawcy",
-  "4640f697bfdc6447": "zatwierdzenia",
-  "ff97ee611373f57a": "uzupełnienia",
-  "637fd187f565bc6f": "niepowodzenia",
-  "330a7924408d8b10": ["Zaktualizowano ", ["date"]],
-  "ee856ecaee625d1e": [["label"], ": Wł."],
-  "beda20172c27fcda": [["label"], ": Wył."],
-  "9bcc27e193d36027": [
-    "Usunąć ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " z tego urządzenia?"
-  ],
-  "e4881cc289fa945c": "To usuwa tutaj jego parowanie, poświadczenia i zbuforowane wątki.",
-  "3bd17825c03a079e": "Usuń z tego urządzenia",
-  "924e0352121dc0b3": "Odwiąż",
-  "94faa9bf76c95da8": ["Powiązano ", ["date"]],
   "3f8d665962f5a2a4": "Nie dodano",
   "2972f2817ea47c52": "Łączenie…",
-  "8ac7383058617d75": "Dostępne",
   "26f1c8878ff5e122": "Dodawanie…",
   "b7839c9072cf0aa7": "Dodaj trasę",
-  "b807c0ec8ad11835": "Dodaj",
-  "c246e33dafd359cc": "Dodaj",
-  "b3a5fbbe45a4bf16": "Publikuj",
   "087be4f220cd9c0d": "Włączanie…",
-  "caaf2ca5395728f5": "Nie pokazuj tego ponownie",
   "fb4516dffeebe159": "Gotowe",
-  "10380e725279d57a": "Weryfikowanie pobrania",
-  "6ea64dac7a097177": [["step"], " z ", ["total"]],
   "923433741e1c10a2": "Połączono",
   "54749e4dbf685fcb": "Ponowne łączenie…",
   "98d972592024c01a": "Nie udało się otworzyć linku",
@@ -13381,15 +13347,6 @@
   "889dc706634b035f": "Nie udało się wczytać folderu.",
   "5b1c5de444b1e917": "Nie udało się pobrać pliku",
   "0f6d03b1323bca27": "Coś poszło nie tak. Spróbuj ponownie.",
-  "7227c80299491e90": "Wysłano",
-  "f6edcb17e2af24fe": "Twoje imię",
-  "f5506b73a24c8877": "Ty",
-  "9133aab202ae40be": ["Model: ", ["model"]],
-  "ef4769c41092fcfd": "Wiadomość",
-  "da213f610a6cea88": "Wyślij",
-  "5ff008032f77bf33": "Dołącz",
-  "adbd941b0bcc0657": ["Pozostało ", ["hours"], " h"],
-  "ef237bd6b17dbad7": ["Pozostało ", ["minutes"], " min"],
   "bbb158c9f8808458": "Nie udało się opublikować komentarza",
   "c0a2d58ea50122a3": "Tracker go odrzucił.",
   "687d9e0b04e5d23e": "Dodaj komentarz",
@@ -13564,10 +13521,6 @@
     "."
   ],
   "cf4ca2ac7999d102": ["To urządzenie nie może tego przyznać w ", ["environment"], "."],
-  "0433d09e488ada99": ["Najpierw połącz się z ", ["environment"], "."],
-  "0e57f931e482876c": ["Zaktualizuj m4code w ", ["environment"]],
-  "a9698336bd4db2c3": ["Poprawka: ", ["fix"]],
-  "e0ba31a8b02bd1a8": "Włącz",
   "c9891dc3d7c338f5": "Adres URL",
   "1f2cb8dd96ddd135": "Wiadomość",
   "0ecdc77e7853ea0b": ["Pomoc aplikacji ", ["app"]],
@@ -13587,14 +13540,6 @@
   "a25aa3b0fd78e5ae": ["Kopiuj ", ["label"]],
   "af036929f69c9eca": ["Powiązane: ", ["environments"]],
   "9ec433045537acfc": "Sprawdź ponownie",
-  "35e2f5d49b395106": [
-    "Zrestartuj m4code w ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "."
-  ],
   "82b53d699f86a160": "Która aplikacja?",
   "9df5ffc1581d2291": "Coś innego…",
   "075d29f5f2849178": "Aplikacje, które wymagają własnego identyfikatora klienta, nie mogą się połączyć.",
@@ -13846,7 +13791,6 @@
     ]
   ],
   "7f07dbeb56cf7789": ["Nie udało się ponownie sprawdzić projektów. ", ["error"]],
-  "37594e7aadec2c39": "Telefon",
   "cbd74fb932556cd7": "Sprawdź polecenie, a następnie naciśnij Enter, aby je uruchomić.",
   "e0d076c5eb27f9e9": "Nie udało się otworzyć terminala konfiguracji.",
   "3bc215a0bf819a72": "Przygotowywanie polecenia...",
@@ -16596,6 +16540,7 @@
     ["host"],
     "."
   ],
+  "21dd63edce4ce9e5": [["host"], " jest gotowy przez zarządzany tunel SSH."],
   "1ccb63be368ad475": ["Środowisko ", ["environment"], " ma teraz inny sposób połączenia."],
   "51b74d20061e5f02": "PAIRCODE",
   "151bdbc3fd1566aa": "Dodaj środowisko",
@@ -17353,27 +17298,6 @@
   "c4e68ca143d1cb28": "Zmień konto",
   "d356add77d113720": "Rozłącz",
   "ad6392ce4488c5dc": "Użyj istniejącego CLI",
-  "9cadf972da80c2d7": ["Unieważnić ", ["name"], "?"],
-  "485d8d60c22f0aaa": [
-    "Oczekiwanie na zatwierdzenie ·",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "03bb02ededb84783": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Zatwierdź tylko wtedy, gdy urządzenie przed Tobą pokazuje ten kod."
-  ],
-  "7c5eb60743d53f71": "Odrzuć",
   "4de11659532e840c": "Niepowodzenie",
   "1bd6cbce8aeaade3": "Nie sprawdzono",
   "7c40c7c6662797ee": "API schowka jest niedostępne podczas kopiowania diagnostyki połączenia.",
@@ -17433,7 +17357,6 @@
   "bcc6fe6a75afe4c6": "Urządzenia w Twojej sieci prywatnej",
   "ceeec3aac269c31b": "Osiągalne z dowolnego miejsca",
   "318e47cb88f2b022": "Klienci na tym komputerze",
-  "4e8cd5d0917d4178": "to urządzenie",
   "b09a0f4fc8e2dfd5": "Nie udało się zaktualizować ekspozycji sieciowej.",
   "423906ca882e2e7a": "Nie udało się zaktualizować dostępu do sieci",
   "b676c03278242d7b": "Nie udało się skonfigurować Tailscale HTTPS.",
@@ -20832,7 +20755,6 @@
   "2cc1ee6977e4b43a": "Zatwierdź aplikację na GitHubie, aby dokończyć logowanie.",
   "7979a498bb621ce5": "Znacznie wyższy limit zapytań API GitHuba niż token osobisty lub login gh.",
   "f3884f4e29e50718": "Zaloguj się przez GitHub",
-  "0bf62ec4a057e34d": "Nie udało się zalogować",
   "c97e21dd6897fa79": [
     "Zalogowano jako",
     {
@@ -24114,15 +24036,6 @@
   "6d7f7e9d1c304fbf": "Przewodnik przeglądu nie powiódł się",
   "3c0251c48f1b09b1": "Otwórz przewodnik",
   "f105ebba00bd4f07": "Nie udało się rozpocząć przewodnika przeglądu",
-  "d87189f4efe88d9a": "Spróbuj ponownie za chwilę.",
-  "b8993e80e33c44b6": [
-    "Żądanie ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b8cdfff5c128f754": "Odrzuć",
   "90dc1a10c5f91071": ["Nie udało się wylistować przypiętych celów: ", ["cause"]],
   "a76c815f75905b7c": ["Nie udało się zmienić stanu przypięcia połączenia: ", ["cause"]],
   "2738331b829934c0": "Nie udało się przypiąć środowiska",

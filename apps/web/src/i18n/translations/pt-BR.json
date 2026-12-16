@@ -2847,7 +2847,6 @@
   "3cfa4620b84de811": "Cliente não compatível",
   "783fe8721ae775b4": ["Falha na conexão. Motivo: ", ["error"]],
   "9dbe8b76006179c9": "Falha na conexão",
-  "d6cc08524015978e": "Aguardando aprovação",
   "1519e7e4a83d00bb": "Falha ao conectar. Reconectando...",
   "279a88b41264b2ee": "As preferências de roteamento de pull requests não estão disponíveis neste cliente.",
   "6321741d2a855181": "Este ambiente não tem um endpoint de conexão salvo.",
@@ -6171,8 +6170,6 @@
   "a707480bc6b4d1ff": "Não foi possível importar a chave privada DPoP.",
   "71ef516a6e88d519": "Não foi possível carregar a chave de prova DPoP.",
   "3f9563182b529c14": "Não foi possível assinar a prova DPoP.",
-  "070330891adff2ed": [["message"], ": ", ["detail"]],
-  "8644905e6409f91f": [["url"], " falhou"],
   "2ca15ba9ec14d00b": "Copiar ID de rastreamento",
   "4dab407e4b5bb516": "Escolha uma pasta na outra máquina.",
   "36ece9a6a959f73c": "Não foi possível iniciar o clone.",
@@ -6647,8 +6644,6 @@
   "32fc3d65c651252d": "Confirmar ação",
   "ba27d9c3929e12cb": "Esta ação exige sua confirmação.",
   "e74139c17fab1fa1": "Confirmar",
-  "941b1f45b9de79b4": "Revisar",
-  "24cb27df6ff1c9fc": "Aprovar",
   "1b724aa461039271": "Negar",
   "e1406cb6c1428090": "Escolha uma data e hora válidas no futuro.",
   "578d93cf12c118e9": "Informe uma duração positiva.",
@@ -7146,10 +7141,8 @@
   "6df5a5badc04a75a": "Este computador está desligado",
   "ae659281075cedc6": "Nenhum computador conectado",
   "3ad17519c118edf8": "Ligue-o novamente ou conecte outro computador.",
-  "1fa714c0c7855545": "Seus agentes rodam no seu computador.",
   "cf22e2cbbce1eb6e": "Seus agentes rodam no seu computador. Inicie o m4code nele primeiro.",
   "0e2f68b7c6915c72": "Abrir Ambientes",
-  "6b4bbecf3df324fa": "Tentar entrar novamente",
   "83be7aade7ff6360": "Conectado",
   "ec21b232e0eacd4a": "Entrar",
   "c65de112b48a66ed": "Adicionar link de pareamento",
@@ -9041,7 +9034,6 @@
   "49413c094f376c9d": "Este ambiente não conseguiu informar o uso.",
   "78a3c5c5e2ef4710": "Esta conexão não pode alterar threads nem projetos.",
   "6299380f954608f7": "Não foi possível acessar este ambiente. Tente novamente.",
-  "f3232d0fa98c4014": "Feche esta página e inicie o login novamente pelo seu agente.",
   "8083855caa76e0e9": "Login do agente",
   "cbb0ab0547a749c5": "Somente leitura",
   "9240bd2df689ab30": "Lê projetos e threads. Não pode iniciar, enviar mensagens nem alterar nada.",
@@ -9664,9 +9656,9 @@
       }
     ]
   ],
-  "f6d06308dde2a062": "Copiar",
   "ec5e89ce54bc1048": "Criar link",
   "e2b5f170e6809236": [["guestName"], " é convidado"],
+  "012e3236dca5e881": "Link de convidado ativo",
   "46215f972e430c49": "Convidado",
   "360366a33f235a20": [
     [
@@ -9680,9 +9672,8 @@
   ],
   "ff14af278ec777a8": ["Dispensar a mensagem de ", ["guestName"]],
   "8f08cbfce09b2162": ["Enviar a mensagem de ", ["guestName"]],
-  "356ec2ce33231586": "O convidado vê a thread como você, incluindo a saída dos comandos e o raciocínio do agente. Cada mensagem enviada por ele aguarda você.",
-  "abd89e9eefedf11b": "Concluído",
   "18d166056c1ab6ff": "Parar de compartilhar",
+  "7a2d510eac9e4587": "Link de convidado expirado",
   "a43197fc01c3931b": "Não foi possível mover a conversa.",
   "f8aff030f772cdeb": "Máquina na qual continuar",
   "95aa1ee493ef0d9d": "Consultando as máquinas vinculadas…",
@@ -11509,37 +11500,12 @@
   "fdf333d770d205eb": "Falha ao criar um fork desta resposta.",
   "9c6f5ea8d239c0b5": "O fork foi criado, mas os dados da thread não chegaram a este cliente. Reconecte e tente abri-la pela barra lateral.",
   "073385b60f0e5c2c": "Os limites de uso não estão disponíveis para este provedor",
-  "4640f697bfdc6447": "aprovações",
-  "ff97ee611373f57a": "conclusões",
-  "637fd187f565bc6f": "falhas",
-  "330a7924408d8b10": ["Atualizado em ", ["date"]],
-  "ee856ecaee625d1e": [["label"], ": ativado"],
-  "beda20172c27fcda": [["label"], ": desativado"],
-  "9bcc27e193d36027": [
-    "Remover ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " deste dispositivo?"
-  ],
-  "e4881cc289fa945c": "Isso esquece o pareamento, as credenciais e as threads em cache dele aqui.",
-  "3bd17825c03a079e": "Remover deste dispositivo",
-  "924e0352121dc0b3": "Desvincular",
-  "94faa9bf76c95da8": ["Vinculado em ", ["date"]],
   "3f8d665962f5a2a4": "Não adicionado",
   "2972f2817ea47c52": "Conectando…",
-  "8ac7383058617d75": "Disponível",
   "26f1c8878ff5e122": "Adicionando…",
   "b7839c9072cf0aa7": "Adicionar rota",
-  "b807c0ec8ad11835": "Adicionar",
-  "c246e33dafd359cc": "Adicionar",
-  "b3a5fbbe45a4bf16": "Publicar",
   "087be4f220cd9c0d": "Ativando…",
-  "caaf2ca5395728f5": "Não mostrar novamente",
   "fb4516dffeebe159": "Concluído",
-  "10380e725279d57a": "Verificando o download",
-  "6ea64dac7a097177": [["step"], " de ", ["total"]],
   "923433741e1c10a2": "Conectado",
   "54749e4dbf685fcb": "Reconectando…",
   "98d972592024c01a": "Não foi possível abrir o link",
@@ -12301,15 +12267,6 @@
   "889dc706634b035f": "Não foi possível carregar a pasta.",
   "5b1c5de444b1e917": "Não foi possível baixar o arquivo",
   "0f6d03b1323bca27": "Algo deu errado. Tente novamente.",
-  "7227c80299491e90": "Enviada",
-  "f6edcb17e2af24fe": "Seu nome",
-  "f5506b73a24c8877": "Você",
-  "9133aab202ae40be": ["Modelo: ", ["model"]],
-  "ef4769c41092fcfd": "Mensagem",
-  "da213f610a6cea88": "Enviar",
-  "5ff008032f77bf33": "Entrar",
-  "adbd941b0bcc0657": ["Faltam ", ["hours"], "h"],
-  "ef237bd6b17dbad7": ["Faltam ", ["minutes"], "min"],
   "bbb158c9f8808458": "Não foi possível publicar o comentário",
   "c0a2d58ea50122a3": "O rastreador recusou.",
   "687d9e0b04e5d23e": "Adicionar um comentário",
@@ -12478,10 +12435,6 @@
     "."
   ],
   "cf4ca2ac7999d102": ["Este dispositivo não pode conceder isso em ", ["environment"], "."],
-  "0433d09e488ada99": ["Conecte-se a ", ["environment"], " primeiro."],
-  "0e57f931e482876c": ["Atualize o m4code em ", ["environment"]],
-  "a9698336bd4db2c3": ["Correção: ", ["fix"]],
-  "e0ba31a8b02bd1a8": "Ativar",
   "c9891dc3d7c338f5": "URL",
   "1f2cb8dd96ddd135": "Mensagem",
   "0ecdc77e7853ea0b": ["Ajuda do ", ["app"]],
@@ -12505,14 +12458,6 @@
   "a25aa3b0fd78e5ae": ["Copiar ", ["label"]],
   "af036929f69c9eca": ["Vinculado: ", ["environments"]],
   "9ec433045537acfc": "Verificar novamente",
-  "35e2f5d49b395106": [
-    "Reinicie o m4code em ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    "."
-  ],
   "82b53d699f86a160": "Qual app?",
   "9df5ffc1581d2291": "Outro…",
   "075d29f5f2849178": "Apps que exigem um client ID próprio não conseguem se conectar.",
@@ -12752,7 +12697,6 @@
     ]
   ],
   "7f07dbeb56cf7789": ["Não foi possível verificar os projetos novamente. ", ["error"]],
-  "37594e7aadec2c39": "Celular",
   "cbd74fb932556cd7": "Revise o comando e pressione Enter para executá-lo.",
   "e0d076c5eb27f9e9": "Não foi possível abrir o terminal de configuração.",
   "3bc215a0bf819a72": "Preparando o comando...",
@@ -15250,6 +15194,7 @@
   "05c20e07375e8110": "Rota adicionada",
   "ecf6d25bd856417f": "Ambiente conectado",
   "3b10ff2dab001152": [["environment"], " agora pode ser acessado via SSH em ", ["host"], "."],
+  "21dd63edce4ce9e5": [["host"], " está pronto por um túnel gerenciado via SSH."],
   "1ccb63be368ad475": [["environment"], " agora tem outra forma de conexão."],
   "51b74d20061e5f02": "CODIGO",
   "151bdbc3fd1566aa": "Adicionar ambiente",
@@ -15967,27 +15912,6 @@
   "c4e68ca143d1cb28": "Trocar de conta",
   "d356add77d113720": "Desconectar",
   "ad6392ce4488c5dc": "Usar o CLI existente",
-  "9cadf972da80c2d7": ["Revogar ", ["name"], "?"],
-  "485d8d60c22f0aaa": [
-    "Aguardando aprovação ·",
-    " ",
-    {
-      "t": "span",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    }
-  ],
-  "03bb02ededb84783": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ". Aprove apenas se o dispositivo à sua frente mostrar este código."
-  ],
-  "7c5eb60743d53f71": "Negar",
   "4de11659532e840c": "Falhou",
   "1bd6cbce8aeaade3": "Não verificado",
   "7c40c7c6662797ee": "A API da área de transferência não está disponível ao copiar o diagnóstico da conexão.",
@@ -16043,7 +15967,6 @@
   "bcc6fe6a75afe4c6": "Dispositivos na sua rede privada",
   "ceeec3aac269c31b": "Acessível de qualquer lugar",
   "318e47cb88f2b022": "Clientes nesta máquina",
-  "4e8cd5d0917d4178": "este dispositivo",
   "b09a0f4fc8e2dfd5": "Falha ao atualizar a exposição na rede.",
   "423906ca882e2e7a": "Não foi possível atualizar o acesso à rede",
   "b676c03278242d7b": "Falha ao configurar o Tailscale HTTPS.",
@@ -19369,7 +19292,6 @@
   "2cc1ee6977e4b43a": "Aprove o app no GitHub para concluir o login.",
   "7979a498bb621ce5": "Um limite de requisições da API do GitHub bem maior que o de um token pessoal ou do gh login.",
   "f3884f4e29e50718": "Entrar com o GitHub",
-  "0bf62ec4a057e34d": "Não foi possível entrar",
   "c97e21dd6897fa79": [
     "Conectado como",
     {
@@ -22448,15 +22370,6 @@
   "6d7f7e9d1c304fbf": "O guia de revisão falhou",
   "3c0251c48f1b09b1": "Abrir guia",
   "f105ebba00bd4f07": "Não foi possível iniciar um guia de revisão",
-  "d87189f4efe88d9a": "Tente novamente em instantes.",
-  "b8993e80e33c44b6": [
-    "Solicitado ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "b8cdfff5c128f754": "Rejeitar",
   "90dc1a10c5f91071": ["Não foi possível listar os destinos fixados: ", ["cause"]],
   "a76c815f75905b7c": ["Não foi possível fixar a conexão: ", ["cause"]],
   "2738331b829934c0": "Não foi possível fixar o ambiente",
