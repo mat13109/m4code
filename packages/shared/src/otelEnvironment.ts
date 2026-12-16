@@ -96,12 +96,10 @@ const resourceAttributes = Config.Record(
   Config.orElse(() =>
     Config.String(RESOURCE_ATTRIBUTES).pipe(
       // The value is left out because attributes can carry credentials.
-      Config.map(
-        (): ResourceAttributes => ({
-          value: {},
-          warning: `${RESOURCE_ATTRIBUTES} is not a list of percent-encoded key=value pairs and was ignored`,
-        }),
-      ),
+      Config.map((): ResourceAttributes => ({
+        value: {},
+        warning: `${RESOURCE_ATTRIBUTES} is not a list of percent-encoded key=value pairs and was ignored`,
+      })),
     ),
   ),
   Config.withDefault<ResourceAttributes>({ value: {} }),
@@ -112,7 +110,7 @@ interface Setting<A> {
   readonly warning?: string;
 }
 
-const readOrWarn = <A,>(
+const readOrWarn = <A>(
   name: string,
   parse: (raw: string) => Option.Option<A>,
   warning: string,
@@ -200,7 +198,7 @@ const settings = (prefix: string): Config.Config<Settings> =>
 const isClaimed = (setting: Setting<unknown>) =>
   setting.value !== undefined || setting.warning !== undefined;
 
-const claimed = <A,>(own: Setting<A>, generic: Setting<A>) => (isClaimed(own) ? own : generic);
+const claimed = <A>(own: Setting<A>, generic: Setting<A>) => (isClaimed(own) ? own : generic);
 
 /** Appends the signal's path, keeping the query an intake may take its API key in. */
 const withSignalPath = (signal: OtlpSignalName, base: URL) => {

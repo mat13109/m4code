@@ -372,7 +372,7 @@ function matchToken(
       // maps each letter to its source end, after any decomposed accent.
       let word = first!;
       const ends = [next(index)];
-      for (let at = ends[0]!; at < field.text.length && ALPHANUMERIC.test(field.text[at]!); ) {
+      for (let at = ends[0]!; at < field.text.length && ALPHANUMERIC.test(field.text[at]!);) {
         word += field.text[at];
         at = next(at);
         ends.push(at);
@@ -961,7 +961,7 @@ function findPhrase(text: string, searched: string, pattern: RegExp, from = 0): 
   const endsWordAt = makeWordEndCheck(text);
   let headingEnds: Set<number> | undefined;
   const crossesHeading = (start: number, end: number) => {
-    for (let index = text.indexOf("\n", start); index !== -1 && index < end; ) {
+    for (let index = text.indexOf("\n", start); index !== -1 && index < end;) {
       if ((headingEnds ??= headingLineEnds(text)).has(index)) return true;
       index = text.indexOf("\n", index + 1);
     }
@@ -1002,7 +1002,7 @@ function makeInteriorHexHitCheck(text: string) {
 // finds a token with decomposed accents inside it.
 function* tokenHits(searched: string, token: string | RegExp): Generator<SearchRange> {
   if (typeof token === "string") {
-    for (let index = searched.indexOf(token); index !== -1; ) {
+    for (let index = searched.indexOf(token); index !== -1;) {
       yield { start: index, end: index + token.length };
       index = searched.indexOf(token, index + 1);
     }

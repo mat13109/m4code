@@ -264,7 +264,7 @@ export const hasUnknownUnionTag = (
     !known.has((value as Record<string, unknown>)[tag] as string);
 };
 
-export const isUnknownUnionMember = <A,>(
+export const isUnknownUnionMember = <A>(
   value: A,
 ): value is Extract<A, UnknownUnionMember<string>> => value instanceof UnknownUnionMember;
 
@@ -298,9 +298,10 @@ const knownTags = (
   const tags = new Set<string>();
   for (const member of members) {
     const field = (member.fields as Record<string, unknown>)[tag] as
-      | { readonly literal?: unknown; readonly literals?: ReadonlyArray<unknown> }
+      | { readonly ast: { readonly literal?: unknown }; readonly literals?: ReadonlyArray<unknown> }
       | undefined;
-    for (const literal of field?.literals ?? [field?.literal]) {
+    // TaggedClass wraps the literal with a constructor default, but keeps its literal AST.
+    for (const literal of field?.literals ?? [field?.ast.literal]) {
       if (typeof literal !== "string") {
         throw new Error(`Every ForwardCompatibleUnion member needs a string literal ${tag}.`);
       }

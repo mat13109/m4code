@@ -18,7 +18,6 @@ import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import * as Tracer from "effect/Tracer";
 
 import type { ConnectionCatalogEntry, ConnectionRoute } from "./catalog.ts";
 import * as Connectivity from "./connectivity.ts";
@@ -154,7 +153,7 @@ const sameConnectionState = (current: SupervisorConnectionState, next: Superviso
     Object.is(current[key], next[key]),
   );
 
-const setLease = <A,>(
+const setLease = <A>(
   ref: SubscriptionRef.SubscriptionRef<Option.Option<A>>,
   next: Option.Option<A>,
 ) =>
@@ -1360,20 +1359,16 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
           ? Fiber.join(adopting)
           : establishConnection(attempt, nextGeneration, lastFailure, synchronizedRoutes),
       ).pipe(
-        Effect.map(
-          (exit): EstablishmentEvent => ({
-            _tag: "Completed",
-            exit,
-          }),
-        ),
+        Effect.map((exit): EstablishmentEvent => ({
+          _tag: "Completed",
+          exit,
+        })),
       ),
       waitForEstablishmentInterrupt(ignoreOffline).pipe(
-        Effect.map(
-          (resetRetry): EstablishmentEvent => ({
-            _tag: "Interrupted",
-            resetRetry,
-          }),
-        ),
+        Effect.map((resetRetry): EstablishmentEvent => ({
+          _tag: "Interrupted",
+          resetRetry,
+        })),
       ),
       // Each route may use the full setup time before the next is tried, and
       // each route that reaches synchronizing adds its own snapshot budget, so
@@ -1807,7 +1802,7 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       Effect.gen(function* () {
         yield* logUnexpectedFailure("loop", cause);
         const currentIntent = yield* Ref.get(intent);
-        const lastFailure = unexpectedFailure(target).error;
+        const lastFailure = unexpectedFailure(target);
         yield* setState(
           !currentIntent.desired
             ? availableState(currentIntent, generation)

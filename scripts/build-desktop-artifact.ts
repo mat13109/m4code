@@ -817,9 +817,7 @@ export class LinuxIconResizeError extends Schema.TaggedError<LinuxIconResizeErro
   }
 }
 
-const collectStreamAsString = <E,>(
-  stream: Stream.Stream<Uint8Array, E>,
-): Effect.Effect<string, E> =>
+const collectStreamAsString = <E>(stream: Stream.Stream<Uint8Array, E>): Effect.Effect<string, E> =>
   stream.pipe(
     Stream.decodeText(),
     Stream.runFold(
@@ -841,7 +839,7 @@ function formatOutputSection(label: string, output: string): string | undefined 
   return `${label} tail:\n${trimmed}`;
 }
 
-const collectCommandStream = <E,>(
+const collectCommandStream = <E>(
   stream: Stream.Stream<Uint8Array, E>,
   output: NodeJS.WriteStream,
   verbose: boolean,
@@ -1590,7 +1588,7 @@ function invalidMockUpdateServerPortReason(
 
 const resolveBooleanFlag = (flag: Option.Option<boolean>, envValue: boolean) =>
   Option.getOrElse(flag, () => envValue);
-const mergeOptions = <A,>(a: Option.Option<A>, b: Option.Option<A>, defaultValue: A) =>
+const mergeOptions = <A>(a: Option.Option<A>, b: Option.Option<A>, defaultValue: A) =>
   Option.getOrElse(a, () => Option.getOrElse(b, () => defaultValue));
 
 export const resolveMockUpdateServerPort = Effect.fn("resolveMockUpdateServerPort")(function* (

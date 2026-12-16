@@ -281,9 +281,9 @@ type StepFn<E = never> = (
   ctx: HttpAuthContext,
 ) => Effect.Effect<void, E, Scope.Scope> | void;
 
-const step = <E = never,>(label: string, fn: StepFn<E>): StoryStep =>
+const step = <E = never>(label: string, fn: StepFn<E>): StoryStep =>
   doStep(label, (state) => fn(state, httpAuthStore.get(state)));
-const check = <E = never,>(label: string, fn: StepFn<E>): StoryStep =>
+const check = <E = never>(label: string, fn: StepFn<E>): StoryStep =>
   expectStep(label, (state) => fn(state, httpAuthStore.get(state)));
 
 const requireEntry = <K, V>(map: Map<K, V>, key: K, message: string): V => {

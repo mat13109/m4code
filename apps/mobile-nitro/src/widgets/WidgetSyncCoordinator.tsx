@@ -188,7 +188,8 @@ export function WidgetSyncCoordinator() {
 
   useEffect(() => {
     republishAppShortcuts();
-  }, [resolve]);
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Native shortcuts resolve their titles from the current locale.
+  }, [locale]);
 
   return null;
 }

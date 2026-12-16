@@ -198,12 +198,11 @@ export const themeServerSettingsAtom = Atom.make(
 ).pipe(Atom.withLabel("web-theme-server-settings"));
 
 export const providersIgnoringCheckedAtAtom = Atom.family((environmentId: EnvironmentId) =>
-  Atom.make(
-    (get): ReadonlyArray<ServerProvider> =>
-      reuseProvidersIgnoringCheckedAt(
-        Option.getOrNull(get.self<ReadonlyArray<ServerProvider>>()),
-        get(serverEnvironment.providersValueAtom(environmentId)) ?? EMPTY_SERVER_PROVIDERS,
-      ),
+  Atom.make((get): ReadonlyArray<ServerProvider> =>
+    reuseProvidersIgnoringCheckedAt(
+      Option.getOrNull(get.self<ReadonlyArray<ServerProvider>>()),
+      get(serverEnvironment.providersValueAtom(environmentId)) ?? EMPTY_SERVER_PROVIDERS,
+    ),
   ).pipe(Atom.withLabel(`web-providers-ignoring-checked-at:${environmentId}`)),
 );
 

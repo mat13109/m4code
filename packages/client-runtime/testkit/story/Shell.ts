@@ -299,7 +299,7 @@ const mountShellScope = Effect.fn("ShellStory.mountShellScope")(function* (
     .pipe(Effect.provide(state.runtimeContext()), Scope.provide(scope));
 });
 
-const forkWatch = <A,>(
+const forkWatch = <A>(
   ref: SubscriptionRef.SubscriptionRef<EnvironmentShellState>,
   transform: (changes: Stream.Stream<EnvironmentShellState>) => Stream.Stream<A>,
 ) =>

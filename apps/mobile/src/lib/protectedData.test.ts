@@ -41,9 +41,15 @@ vi.mock("../persistence/layer", async () => {
   const Layer = await import("effect/Layer");
   return { layer: Layer.effectDiscard(Effect.promise(mocks.readStorage)) };
 });
-vi.mock("../connection/dpop", async () => ({
-  layer: (await import("effect/Layer")).empty,
-}));
+vi.mock("../connection/dpop", async () => {
+  const Layer = await import("effect/Layer");
+  const Digest = await import("effect/crypto/Digest");
+  const SecureRandom = await import("effect/crypto/SecureRandom");
+  return {
+    layer: Layer.merge(Digest.layerWebCrypto, SecureRandom.layerWebCrypto),
+    loadOrCreateProofKey: () => Effect.die("Startup should not require a proof key"),
+  };
+});
 vi.mock("@t3tools/client-runtime/rpc", async () => {
   const Layer = await import("effect/Layer");
   return { layerRemoteHttpClient: () => Layer.empty };

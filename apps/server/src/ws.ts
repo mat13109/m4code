@@ -2904,9 +2904,7 @@ export const layerAuthAccessWsRpc = (currentSessionId: AuthSessionId) =>
                 Stream.fromQueue(liveBuffer).pipe(
                   Stream.mapEffect((change) =>
                     Ref.updateAndGet(revisionRef, (revision) => revision + 1).pipe(
-                      Effect.flatMap((revision) =>
-                        Effect.succeed(toAuthAccessStreamEvent(change, revision, currentSessionId)),
-                      ),
+                      Effect.map((revision) => toAuthAccessStreamEvent(change, revision, currentSessionId)),
                     ),
                   ),
                 );
@@ -3421,9 +3419,7 @@ const layerWsRpc = (
         const hostResources = yield* HostResources.HostResources;
         const processResourceMonitor = yield* ProcessResourceMonitor.ProcessResourceMonitor;
         // Webhook URLs start agents; expose them only to operate-scoped sessions while keeping tasks readable.
-        const withVisibleWebhookUrls = (
-          result: ScheduledTaskListResult,
-        ): ScheduledTaskListResult =>
+        const withVisibleWebhookUrls = (result: ScheduledTaskListResult): ScheduledTaskListResult =>
           currentSession.scopes.includes(AuthOrchestrationOperateScope)
             ? result
             : {

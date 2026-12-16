@@ -81,7 +81,7 @@ export const make = Effect.fn("MobileStorage.make")(function* () {
   const secureStorage = yield* MobileSecureStorage.MobileSecureStorage;
   const deviceIdLock = yield* Semaphore.make(1);
 
-  const parseJson = <A,>(key: string, raw: string): A | null => {
+  const parseJson = <A>(key: string, raw: string): A | null => {
     if (!raw.trim()) return null;
     try {
       return JSON.parse(raw) as A;

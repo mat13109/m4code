@@ -2118,8 +2118,7 @@ function threadRowMenu(input: {
         ]
       : []),
   ];
-  const handOff: RowMenuAction[] = [
-    ...(input.canContinueElsewhere
+  const handOff: RowMenuAction[] = input.canContinueElsewhere
       ? [
           {
             id: "continue-elsewhere",
@@ -2128,8 +2127,7 @@ function threadRowMenu(input: {
             disabled: !threadRuntimeCanArchive(thread.runtime),
           },
         ]
-      : []),
-  ];
+      : [];
   const copy: RowMenuAction[] = [
     { id: "copy-thread", title: m(msg("Copy thread")), image: "text.bubble" },
     { id: "copy-thread-id", title: m(msg("Copy thread ID")), image: "doc.on.doc" },

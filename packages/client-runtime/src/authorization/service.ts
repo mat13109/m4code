@@ -23,7 +23,6 @@ import { DpopConnectionCredential } from "../connection/catalog.ts";
 import * as ConnectionCredentialStore from "../connection/credentialStore.ts";
 import {
   ConnectionBlockedError,
-  ConnectionTransientError,
   type ConnectionAttemptError,
   type DirectDpopConnection,
 } from "../connection/model.ts";
@@ -373,8 +372,8 @@ const makeWithOptions = Effect.fn("RemoteEnvironmentAuthorization.make")(functio
           Math.max(floor, expiresAtEpochMs - DPOP_ACCESS_TOKEN_REFRESH_SKEW_MS - now),
         );
         const renewed = yield* directDpopToken(direct)
-          .pipe(Effect.map((credential) => credential.expiresAtEpochMs))
           .pipe(
+            Effect.map((credential) => credential.expiresAtEpochMs),
             Effect.withSpan("environment.authorization.renewSocket"),
             Effect.catchTags({ ConnectionTransientError: () => Effect.succeed(expiresAtEpochMs) }),
           );

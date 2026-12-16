@@ -1804,8 +1804,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
           ]
         : []),
     ];
-    const handOffActions: MenuAction[] = [
-      ...(canContinueElsewhere
+    const handOffActions: MenuAction[] = canContinueElsewhere
         ? [
             {
               id: "continue-elsewhere",
@@ -1815,8 +1814,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
               attributes: { disabled: !threadCanArchive(thread.runtime) },
             } satisfies MenuAction,
           ]
-        : []),
-    ];
+        : [];
     const copyActions: MenuAction[] = [
       { id: "copy-thread", title: gt`Copy thread`, image: "text.bubble" },
       { id: "copy-thread-id", title: gt`Copy thread ID`, image: "doc.on.doc" },

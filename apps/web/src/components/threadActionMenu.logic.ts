@@ -438,8 +438,7 @@ export function buildSidebarThreadMenuItems(
         ]
       : []),
   ];
-  const handOff: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = [
-    ...(state.canContinueElsewhere
+  const handOff: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = state.canContinueElsewhere
       ? [
           {
             id: "continue-elsewhere" as const,
@@ -448,8 +447,7 @@ export function buildSidebarThreadMenuItems(
             disabled: state.isRunning,
           },
         ]
-      : []),
-  ];
+      : [];
   const groupedItems = joinMenuGroups([
     status,
     [

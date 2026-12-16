@@ -5,7 +5,6 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
-import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { DpopConnectionCredential } from "../../src/connection/catalog.ts";
 import type {
@@ -105,7 +104,7 @@ const assertDirectDpopRenewed = (
   if (cred?._tag === "DpopConnectionCredential") expect(cred.accessToken).not.toBe(previousToken);
 };
 
-const runAuthCall = <A,>(
+const runAuthCall = <A>(
   effect: Effect.Effect<A, ConnectionAttemptError>,
   expectFailure?: FailureExpectation,
   onSuccess?: (value: A) => void,

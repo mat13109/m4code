@@ -43,4 +43,4 @@ export class DpopSigner extends Context.Service<
     readonly thumbprint: Effect.Effect<string, DpopKeyLoadError>;
     readonly createProof: (input: DpopProofInput) => Effect.Effect<string, DpopProofCreationError>;
   }
->()("@t3tools/client-runtime/authorization/dpopSigner/DpopSigner") {}
+>()("@t3tools/client-runtime/authorization/dpopSigner") {}

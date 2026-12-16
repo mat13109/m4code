@@ -46,12 +46,10 @@ const crashLogAtom = Atom.make(
     try: () => Updates.readLogEntriesAsync(LOG_WINDOW_MS),
     catch: (cause) => new CrashLogReadError({ cause }),
   }).pipe(
-    Effect.map(
-      (entries): CrashLogState => ({
-        status: "ready",
-        records: parseStartupCrashRecords(entries),
-      }),
-    ),
+    Effect.map((entries): CrashLogState => ({
+      status: "ready",
+      records: parseStartupCrashRecords(entries),
+    })),
     Effect.catch((error) =>
       Effect.logWarning("[diagnostics] could not read the expo-updates log", error).pipe(
         Effect.as<CrashLogState>({ status: "unavailable" }),

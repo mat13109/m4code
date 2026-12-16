@@ -61,7 +61,7 @@ const countOpenSockets = (sockets: ReadonlyArray<FakeWebSocket>) =>
     (s) => s.readyState === FakeWebSocket.OPEN || s.readyState === FakeWebSocket.CONNECTING,
   ).length;
 
-const measureTimeUntil = <E,>(waiter: Effect.Effect<void, E>, stepMs: number, maxSteps: number) =>
+const measureTimeUntil = <E>(waiter: Effect.Effect<void, E>, stepMs: number, maxSteps: number) =>
   Effect.gen(function* () {
     const start = yield* Clock.currentTimeMillis;
     const fiber = yield* waiter.pipe(

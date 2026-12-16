@@ -393,7 +393,7 @@ it.effect("a delivery queued behind a run does not start once the task is paused
         const end = span.end.bind(span);
         span.end = (...args) => {
           end(...args);
-          if (span.name === "ScheduledTaskService.releaseFailedDelivery") {
+          if (span.name === "ScheduledTaskService.releaseWebhookReplay") {
             Deferred.doneUnsafe(deliveryReleased, Effect.void);
           }
         };

@@ -55,6 +55,7 @@
   "apps/mobile/src/components/ui/Dialog.android.test.tsx",
   "apps/mobile/src/components/ui/FilePreviewSession.test.tsx",
   "apps/mobile/src/components/ui/SearchField.test.tsx",
+  "apps/mobile/src/connection/dpop.test.ts",
   "apps/mobile/src/connection/storage.test.ts",
   "apps/mobile/src/features/browser/LocalPreviewRouteScreen.test.tsx",
   "apps/mobile/src/features/connection/ConnectionsNewRouteScreen.test.tsx",
