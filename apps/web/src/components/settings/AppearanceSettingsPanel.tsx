@@ -110,6 +110,9 @@ export function AppearanceSettingsPanel() {
   } = useTheme();
   const gt = useGT();
   const m = useMessages();
+  const threadListPosition = searchableSetting("thread-list-position");
+  const left = gt({ context: "thread list position" })`Left`;
+  const right = gt({ context: "thread list position" })`Right`;
   const customThemes = useCustomThemes();
   const [isImportThemeOpen, setIsImportThemeOpen] = useState(false);
   const settings = useScopedSettings();
@@ -346,6 +349,47 @@ export function AppearanceSettingsPanel() {
           }
         />
         <ThreadDetailsItemsRow />
+        <SettingsRow
+          {...threadListPosition}
+          description={gt`Choose which side of the window shows the thread sidebar.`}
+          resetAction={
+            settings.threadListPosition !== DEFAULT_UNIFIED_SETTINGS.threadListPosition ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset thread list position to default`}
+                onClick={() =>
+                  updateSettings({
+                    threadListPosition: DEFAULT_UNIFIED_SETTINGS.threadListPosition,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <div className="w-full sm:w-40">
+              <Select
+                value={settings.threadListPosition}
+                onValueChange={(value) => {
+                  if (value === "left" || value === "right")
+                    updateSettings({ threadListPosition: value });
+                }}
+              >
+                <SelectTrigger
+                  size="sm"
+                  className="w-full min-w-0"
+                  aria-label={threadListPosition.title}
+                >
+                  <SelectValue>
+                    {settings.threadListPosition === "right" ? right : left}
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectPopup align="end" alignItemWithTrigger={false}>
+                  <SelectItem value="left">{gt`Left (default)`}</SelectItem>
+                  <SelectItem value="right">{right}</SelectItem>
+                </SelectPopup>
+              </Select>
+            </div>
+          }
+        />
         <SidebarRowLayoutRow />
         <SettingsRow
           {...searchableSetting("effort-display")}

@@ -179,6 +179,55 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   );
 }
 
+[data-slot="sidebar-wrapper"] {
+  --workspace-titlebar-content-left: calc(
+    var(--workspace-controls-left) + var(--workspace-titlebar-control-size) +
+      var(--workspace-titlebar-control-gap)
+  );
+  --sidebar-header-start: var(--workspace-titlebar-content-left);
+  --sidebar-header-end: 0.75rem;
+}
+
+/* The window buttons stay on their native side. The sidebar toggle stays at the
+   window edge, so the workspace controls must clear it when the sidebar closes. */
+[data-sidebar-side="right"] {
+  --workspace-titlebar-content-left: max(
+    var(--workspace-gutter-start),
+    var(--workspace-controls-left)
+  );
+  --sidebar-header-start: 1rem;
+  --sidebar-header-end: calc(
+    var(--workspace-controls-right) + var(--workspace-titlebar-control-size) +
+      var(--workspace-titlebar-control-gap)
+  );
+
+  & > [data-slot="sidebar-inset"] {
+    --workspace-controls-right: var(--sidebar-header-end);
+    --workspace-native-controls-inset: var(--workspace-controls-right);
+    --workspace-gutter-end: max(var(--workspace-gutter), var(--workspace-controls-right));
+  }
+
+  &[data-panel-animations="true"]:not([data-sidebar-drag-state]) {
+    & [data-workspace-titlebar-controls] {
+      transition: right var(--panel-animation-duration) ease-out;
+    }
+
+    & [data-right-panel-tabbar] {
+      transition: padding-right var(--panel-animation-duration) ease-out;
+    }
+  }
+
+  @variant md {
+    &:is(
+        [data-sidebar-state="expanded"]:not([data-sidebar-drag-state="collapsed"]),
+        [data-sidebar-drag-state="expanded"]
+      )
+      > [data-slot="sidebar-inset"] {
+      --workspace-controls-right: 0.75rem;
+    }
+  }
+}
+
 /* The font tokens are declared outside the inline theme so utilities reference
    the variables and Settings -> Appearance can override them at runtime. The
    default stacks are mirrored in `appearanceFonts.ts`. */
