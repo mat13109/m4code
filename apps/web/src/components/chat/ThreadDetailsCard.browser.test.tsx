@@ -62,6 +62,7 @@ function Card({
           layout: resolveChatCanvasLayout({ container, preview: null }),
           previewKey: null,
           measureDetailsCard: () => {},
+          detailsCardInlineOpen: true,
           detailsCardTopInset: 0,
           preferredDetailsCard: placement,
           detailsCardPlacement: inline ? placement : null,

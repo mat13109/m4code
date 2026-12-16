@@ -294,6 +294,7 @@ function Panel({
         layout: resolveChatCanvasLayout({ container, preview: null }),
         previewKey: null,
         measureDetailsCard: noop,
+        detailsCardInlineOpen: true,
         detailsCardTopInset: 0,
         preferredDetailsCard: placement,
         detailsCardPlacement: placement,

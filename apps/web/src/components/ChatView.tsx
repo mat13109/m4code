@@ -215,7 +215,7 @@ import { FileMetadataThreadProvider } from "../hooks/FileMetadataThreadProvider"
 import { useRightPanelSheetLayout } from "../hooks/useRightPanelSheetLayout";
 import { PopoverCreateHandle } from "./ui/popover";
 import {
-  selectThreadPanelOpen,
+  selectThreadPanelVisibility,
   selectThreadRightPanelState,
   withoutConversationSurfaces,
   useRightPanelStore,
@@ -2382,9 +2382,12 @@ export default function ChatView(props: ChatViewProps) {
       : null;
   const canvasPreview = useThreadPreviewCanvasSource(activeThreadRef, shownPreviewMiniPlayer);
   const detailsCardThread = embedded ? null : activeThreadRef;
-  const threadPanelInlineOpen = useRightPanelStore((state) =>
-    selectThreadPanelOpen(state.threadPanelVisibilityByThreadKey, detailsCardThread, "inline"),
+  const threadPanelVisibility = useRightPanelStore((state) =>
+    selectThreadPanelVisibility(state.threadPanelVisibilityByThreadKey, detailsCardThread),
   );
+  const threadPanelInlineOpen =
+    detailsCardThread !== null &&
+    (threadPanelVisibility.inlineOpen ?? settings.threadDetailsOpenByDefault);
   // Selects only the mode, so canvas resizes rerender the chat view only when the
   // card switches presentation.
   const threadPanelPresentation = useStore(
@@ -2398,13 +2401,10 @@ export default function ChatView(props: ChatViewProps) {
         detailsCardInlineOpen: threadPanelInlineOpen,
       }).detailsCardMode,
   );
-  const threadPanelOpen = useRightPanelStore((state) =>
-    selectThreadPanelOpen(
-      state.threadPanelVisibilityByThreadKey,
-      activeThreadRef,
-      threadPanelPresentation,
-    ),
-  );
+  const threadPanelOpen =
+    threadPanelPresentation === "inline"
+      ? threadPanelInlineOpen
+      : threadPanelVisibility.popoverOpen;
   const supportsThreadPullRequests = serverConfig !== null;
   const visiblePullRequests = visibleThreadPullRequests(
     (activeThreadShell ?? activeThread)?.pullRequests ?? [],
@@ -2912,6 +2912,7 @@ export default function ChatView(props: ChatViewProps) {
     activePreviewState,
     serverSettings: serverConfig?.settings ?? null,
     pullRequestPanelTarget,
+    threadPanelOpen,
     threadPanelPresentation,
     isServerThread,
     embedded,
@@ -4147,6 +4148,7 @@ export default function ChatView(props: ChatViewProps) {
             rightPanelOpen={rightPanelOpen}
             threadRef={detailsCardThread}
             preview={canvasPreview}
+            detailsCardInlineOpen={threadPanelInlineOpen}
             detailsCardTopInset={isThreadFindActive ? THREAD_FIND_BAR_RESERVED_HEIGHT : 0}
             composerOverlayElement={isDraftHeroState ? null : composerOverlayElement}
             data-chat-workspace-drop-target="true"

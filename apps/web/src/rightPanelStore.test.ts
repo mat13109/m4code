@@ -12,7 +12,7 @@ import {
   withPullRequestUrlHost,
   selectActiveRightPanel,
   selectActiveRightPanelSurface,
-  selectThreadPanelOpen,
+  selectThreadPanelVisibility,
   selectThreadRightPanelState,
   useRightPanelStore,
 } from "./rightPanelStore";
@@ -370,11 +370,10 @@ describe("rightPanelStore", () => {
   it("closes an open thread details popover when opening a thread tab while the panel is open", () => {
     const store = useRightPanelStore.getState();
     const popoverOpen = () =>
-      selectThreadPanelOpen(
+      selectThreadPanelVisibility(
         useRightPanelStore.getState().threadPanelVisibilityByThreadKey,
         refA,
-        "popover",
-      );
+      ).popoverOpen;
     store.open(refA, "subagents");
     store.setThreadPanelOpen(refA, "popover", true);
     expect(popoverOpen()).toBe(true);
