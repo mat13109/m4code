@@ -28,10 +28,7 @@ export const ConnectionCatalogDocument = Schema.Struct({
   schemaVersion: Schema.Literal(1),
   // Only discard the retired target. Unknown future formats must still trigger a backup.
   targets: Schema.Array(
-    Schema.Union([
-      PersistedConnectionTarget,
-      Schema.Struct({ _tag: Schema.Literal("RelayConnectionTarget") }),
-    ]),
+    Schema.Union([PersistedConnectionTarget, Schema.TaggedStruct("RelayConnectionTarget", {})]),
   ).pipe(
     Schema.decodeTo(Schema.Array(Schema.toType(PersistedConnectionTarget)), {
       decode: SchemaGetter.transform((targets) =>
