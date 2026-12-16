@@ -224,15 +224,15 @@ describe("scoreThreadSearch", () => {
   it("ranks a title holding the words above the app's own branch prefix and project name", () => {
     const busy = { activityAt: NOW, opens: { openedAt: NOW, score: 6, picks: [] } };
     expect(
-      rankTitles("t3 connect", [
-        thread("Diagnose Connect provisioning failures", {
+      rankTitles("t3 desktop", [
+        thread("Diagnose Desktop provisioning failures", {
           ...busy,
-          branch: "t3/diagnose-connect",
+          branch: "t3/diagnose-desktop",
           projectTitle: "t3code",
         }),
-        thread("T3 Connect Tunnel Lifecycle Review", { projectTitle: "t3code" }),
+        thread("T3 Desktop Window Lifecycle Review", { projectTitle: "t3code" }),
       ])[0],
-    ).toBe("T3 Connect Tunnel Lifecycle Review");
+    ).toBe("T3 Desktop Window Lifecycle Review");
     expect(
       rankTitles("t3code", [
         thread("Fix sidebar lag", { ...busy, projectTitle: "t3code", branch: "t3code/sidebar" }),

@@ -131,7 +131,6 @@ import { getNativeVoice } from "../../state/voice.ts";
 import { serverEnvironment, useEnvironmentScope } from "../../state/server.ts";
 import { declineForSend } from "../../state/threadRequests.ts";
 import {
-  armLiveActivityForThread,
   composerDraftKey,
   endQueuedRunEdit,
   removeQueuedRunEditAttachment,
@@ -1178,7 +1177,6 @@ export const Composer = memo(function Composer(props: {
         return;
       }
       settle(null);
-      armLiveActivityForThread(started.ref);
       navigation.push("Thread", {
         ...started.ref,
         title: m(msg("Side chat")),
@@ -1236,10 +1234,6 @@ export const Composer = memo(function Composer(props: {
     } else {
       if (freshContext) setFreshSessionPending(composerKey, false);
       setKeepFullHistory(composerKey, false);
-      armLiveActivityForThread(
-        props.threadRef,
-        reviewComments.text.split("\n")[0]?.slice(0, 60) ?? "",
-      );
     }
     settle(failure);
   };

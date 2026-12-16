@@ -244,7 +244,6 @@ export type DetailRoutes = AddProjectRoutes & {
   ThreadAgents: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadBackgroundWork: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadPullRequests: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
-  ThreadGuestShare: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadHandoff: { readonly environmentId: EnvironmentId; readonly threadId: ThreadId };
   ThreadWorkspace: {
     readonly environmentId: EnvironmentId;
@@ -318,7 +317,6 @@ export type SettingsRoutes = {
   Environment: { readonly environmentId: EnvironmentId };
   /** `pairingUrl` (from a pairing link) fills in the address and code. */
   AddEnvironment: { readonly pairingUrl?: string; readonly mode?: "direct" } | undefined;
-  Notifications: undefined;
   General: undefined;
   Language: undefined;
   Appearance: undefined;
@@ -356,8 +354,6 @@ export type SettingsRoutes = {
   Legal: undefined;
   Labs: undefined;
   Archive: undefined;
-  /** apps/mobile's ConnectOnboarding: the account's environments, after a T3 Connect sign-in. */
-  ConnectOnboarding: undefined;
   /** Overflow navigation tabs opened from the top of Settings when not pinned to the tab bar. */
   OverflowChats: undefined;
   OverflowPullRequests: undefined;

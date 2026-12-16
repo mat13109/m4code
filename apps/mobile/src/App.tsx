@@ -20,16 +20,13 @@ import {
   type NavigationState,
 } from "@react-navigation/native";
 import { pipe } from "effect/Function";
-import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/connectAuth";
+import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/hostedApp";
 
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { ProjectChipIconRasterizer } from "./native/ProjectChipIconImages";
 import { ThreadArrangementHost } from "./features/threads/ThreadArrangementSheet";
 import * as Dialog from "./components/ui/Dialog";
-import { useAuth } from "@clerk/expo";
 import { environmentCatalog } from "./connection/catalog";
-import { AccountSheetHost } from "./features/layout/account-presentation";
-import { CloudAuthProvider } from "./features/cloud/CloudAuthProvider";
 import { prepareNativeShowcaseCapture } from "./features/showcase/nativeShowcaseScene";
 import { installShowcaseCapture } from "./features/showcase/ShowcaseCaptureCoordinator";
 import {
@@ -37,10 +34,6 @@ import {
   pruneIncomingShareImports,
   startIncomingShareInbox,
 } from "./features/sharing/IncomingShareProvider";
-import {
-  installAgentNotificationNavigation,
-  setAgentNotificationPathname,
-} from "./features/agent-awareness/notificationNavigation";
 import {
   installAppShortcuts,
   republishAppShortcuts,
@@ -52,7 +45,7 @@ import {
   useAppearancePreferences,
 } from "./features/settings/appearance/AppearancePreferencesProvider";
 import { installAgentThreadRowLayout } from "./features/threads/agentThreadRowLayout";
-import { RootStack, rootPathnameFromState, workspaceLocationFromState } from "./Stack";
+import { RootStack, rootPathnameFromState } from "./Stack";
 import { I18nProvider } from "./i18n/I18nProvider";
 import { appAtomRegistry } from "./state/atom-registry";
 import { subscribeComposerDraftModelReconciliation } from "./state/use-composer-drafts";
@@ -63,8 +56,6 @@ import { useControlTheme } from "./components/ui/useControlTheme";
 import { preloadWelcomeArt } from "./components/ui/WelcomeIntro";
 import { consumeInitialAppURL, restoreDraftLinkState, shouldHandleAppLink } from "./lib/appLinking";
 import { consumeAndroidLaunchIntent } from "./native/androidLaunchIntent";
-import { hasCloudPublicConfig } from "./features/cloud/publicConfig";
-import { WelcomeAfterSignOut } from "./features/connection/WelcomeRouteScreen";
 import { takeScheduledTaskNewLink } from "./features/settings/scheduled-task-editor-state";
 import {
   pairingFormLinkAction,
@@ -92,7 +83,6 @@ import {
 import { useMobileNavigationTheme } from "./lib/useMobileNavigationTheme";
 import { installUiRuntimeMemoryWarningGc } from "./lib/useUiRuntimeMemoryWarningGc";
 import { SubscriptionUsageCoordinator } from "./widgets/SubscriptionUsageCoordinator";
-import { ConnectDeviceApprovalCoordinator } from "./features/connection/ConnectDeviceApprovalCoordinator";
 import { installSubscriptionUsageRefresh } from "./widgets/useSubscriptionUsage";
 import { GlobalVoiceInputControl } from "./features/voice-input/GlobalVoiceInputControl";
 import {
@@ -161,13 +151,12 @@ const appLinking = {
     DEFAULT_HOSTED_APP_URL,
   ],
   config: { initialRouteName: "Home" },
-  filter: (url: string) => shouldHandleAppLink(url, hasCloudPublicConfig()),
+  filter: shouldHandleAppLink,
   getInitialURL: async () =>
     (await consumeInitialAppURL({
       getInitialURL: () => Linking.getInitialURL(),
       clearInitialURL: () => Linking.clearInitialURL(),
       consumeNativeLaunchIntent: () => consumeAndroidLaunchIntent("url"),
-      cloudConfigured: hasCloudPublicConfig(),
       isAndroid: Platform.OS === "android",
     })) ?? (await launchWorkspaceURL()),
   getActionFromState: (
@@ -209,7 +198,6 @@ function handleNavigationStateChange(state: NavigationState | undefined): void {
   if (!state) return;
   // A launch that opens another route has no Home rows for the splash to wait for.
   if (state.routes[state.index]?.name !== "Home") settleLaunchSplashHomeRows();
-  setAgentNotificationPathname(workspaceLocationFromState(state).pathname);
   recordAppShortcutNavigationState(state);
   pruneNewTaskFlowStates(state);
   pruneNewTaskBranchCheckouts(state);
@@ -252,7 +240,6 @@ const appServiceDisposers = [
   installThreadOutboxDelivery(),
   installComposerAttachmentUploads(),
   startIncomingShareInbox(),
-  installAgentNotificationNavigation(linkToAppPath),
   installAppShortcuts(linkToAppPath),
   installAppUpdateChecks(),
   installShowcaseCapture(rootPathnameFromState),
@@ -268,21 +255,20 @@ const SPLASH_WAIT_MS = 1_500;
 const WELCOME_PRELOAD_MS = 1_500;
 
 function ConnectLaunch() {
-  const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
   const empty = useAtomValue(environmentCatalog.catalogValueAtom, (catalog) =>
     catalog.isReady ? catalog.entries.size === 0 : undefined,
   );
-  const pending = !isSignedIn && (empty === undefined || (empty && !isLoaded));
+  const pending = empty === undefined;
   const decided = useRef(false);
   const { colorScheme } = useControlTheme();
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Choose the first route once, even when account restoration outlasts the native splash.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Choose the first route when the saved catalog is ready.
   useLayoutEffect(() => {
     if (decided.current || pending) return;
     decided.current = true;
-    if (!empty || isSignedIn) return;
+    if (!empty) return;
     whenRootNavigationReady(() => {
-      // A notification or link already chose its own destination.
+      // A link already chose its own destination.
       const routes = rootNavigationRef.getRootState()?.routes;
       if (routes?.length !== 1 || routes[0]?.name !== "Home") return;
       holdLaunchSplashForWelcome();
@@ -297,7 +283,7 @@ function ConnectLaunch() {
         }
       });
     });
-  }, [colorScheme, pending, empty, isSignedIn]);
+  }, [colorScheme, pending, empty]);
 
   return <SplashScreenCoordinator welcomePending={pending} />;
 }
@@ -357,13 +343,11 @@ function QuickActionsLanguage() {
 export default function App() {
   return (
     <RegistryContext.Provider value={appAtomRegistry}>
-      <CloudAuthProvider>
-        <AppearancePreferencesProvider>
-          <I18nProvider>
-            <AppContent />
-          </I18nProvider>
-        </AppearancePreferencesProvider>
-      </CloudAuthProvider>
+      <AppearancePreferencesProvider>
+        <I18nProvider>
+          <AppContent />
+        </I18nProvider>
+      </AppearancePreferencesProvider>
     </RegistryContext.Provider>
   );
 }
@@ -382,10 +366,9 @@ function AppContent() {
 
   return (
     <>
-      {hasCloudPublicConfig() ? <ConnectLaunch /> : <SplashScreenCoordinator />}
+      <ConnectLaunch />
       <QuickActionsLanguage />
       <SubscriptionUsageCoordinator />
-      <ConnectDeviceApprovalCoordinator />
       <GestureHandlerRootView
         className="flex-1"
         onTouchStartCapture={perfProbe?.touchStart}
@@ -407,12 +390,10 @@ function AppContent() {
                 />
                 <Dialog.Host />
                 <ThreadArrangementHost />
-                <AccountSheetHost />
                 <ProjectChipIconRasterizer />
               </NativeLayoutMetricsProvider>
             </GlobalVoiceInputControl>
             <OverlayPortalHost />
-            {hasCloudPublicConfig() ? <WelcomeAfterSignOut /> : null}
           </SafeAreaProvider>
         </KeyboardProvider>
       </GestureHandlerRootView>

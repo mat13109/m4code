@@ -8,7 +8,7 @@ import { HttpClient } from "effect/http";
 
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";
-import * as ManagedRelay from "../relay/managedRelay.ts";
+import * as DpopSigner from "../authorization/dpopSigner.ts";
 import {
   executeAuthenticatedEnvironmentHttpRequest,
   withOrchestrationProtocolHeader,
@@ -22,7 +22,7 @@ export const fetchEnvironmentBoundedThreadSnapshot = Effect.fn(
 )(function* (input: {
   readonly prepared: PreparedConnection;
   readonly threadId: ThreadId;
-  readonly signer: Option.Option<ManagedRelay.ManagedRelayDpopSigner["Service"]>;
+  readonly signer: Option.Option<DpopSigner.DpopSigner["Service"]>;
   readonly remoteAuthorization?: Option.Option<
     RemoteEnvironmentAuthorization.RemoteEnvironmentAuthorization["Service"]
   >;
@@ -74,7 +74,7 @@ export const layer: Layer.Layer<
   ThreadSnapshotLoader.ThreadSnapshotLoader,
   Effect.gen(function* () {
     const httpClient = yield* HttpClient.HttpClient;
-    const signer = yield* Effect.serviceOption(ManagedRelay.ManagedRelayDpopSigner);
+    const signer = yield* Effect.serviceOption(DpopSigner.DpopSigner);
     const remoteAuthorization = yield* Effect.serviceOption(
       RemoteEnvironmentAuthorization.RemoteEnvironmentAuthorization,
     );
@@ -92,22 +92,24 @@ export const layer: Layer.Layer<
           ...(options?.deferTurns === undefined ? {} : { deferTurns: options.deferTurns }),
           ...(options?.historyGap === undefined ? {} : { historyGap: options.historyGap }),
         }).pipe(
-          Effect.map((bounded): ThreadSnapshotLoader.ThreadSnapshotLoadResult => ({
-            _tag: "present",
-            snapshot: {
-              snapshotSequence: bounded.snapshotSequence,
-              projection: bounded.projection,
-              latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
-            },
-            history: {
-              historyCursor: bounded.historyCursor,
-              hasMoreHistory: bounded.hasMoreHistory,
-              latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
-              ...(bounded.historyGapCursor === undefined
-                ? {}
-                : { historyGapCursor: bounded.historyGapCursor }),
-            },
-          })),
+          Effect.map(
+            (bounded): ThreadSnapshotLoader.ThreadSnapshotLoadResult => ({
+              _tag: "present",
+              snapshot: {
+                snapshotSequence: bounded.snapshotSequence,
+                projection: bounded.projection,
+                latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
+              },
+              history: {
+                historyCursor: bounded.historyCursor,
+                hasMoreHistory: bounded.hasMoreHistory,
+                latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
+                ...(bounded.historyGapCursor === undefined
+                  ? {}
+                  : { historyGapCursor: bounded.historyGapCursor }),
+              },
+            }),
+          ),
           Effect.provideService(HttpClient.HttpClient, httpClient),
           Effect.catchTags({
             EnvironmentResourceNotFoundError: () =>

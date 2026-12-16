@@ -424,7 +424,7 @@ describe("pull request list answers across a reload", () => {
 
   it("names the environment whose list failed while the others' rows still show", () => {
     const failure = new Error(
-      "Relay could not reach the environment endpoint (endpoint_request_failed).",
+      "Could not reach the environment endpoint (endpoint_request_failed).",
     );
     listAnswers.set(local, Atom.make(AsyncResult.success(answer([listEntry(1)]))));
     listAnswers.set(remote, Atom.make(AsyncResult.failure(Cause.fail(failure))));

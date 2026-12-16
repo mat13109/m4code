@@ -7,10 +7,8 @@ import {
   StoredOrchestrationThreadSnapshot,
   decodeOrDiscardOrchestrationCache,
   lastConnectedRoutesFromCatalog,
-  putRemoteDpopTokenInCatalog,
   registerConnectionInCatalog,
   removeCatalogValue,
-  forgetRemovedConnectionsInCatalog,
   removeConnectionFromCatalog,
   setConnectionEnabledInCatalog,
   setConnectionPinnedInCatalog,
@@ -23,7 +21,6 @@ import {
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
 } from "@t3tools/client-runtime/platform";
-import { TokenStore } from "@t3tools/client-runtime/authorization";
 import { getMessages, msg } from "gt-react";
 import { translatableDetail, translatableMessage } from "@t3tools/client-runtime/errors";
 import {
@@ -785,10 +782,6 @@ export const layer = Layer.effectContext(
         Effect.map((document) => document.disabledEnvironmentIds),
         Effect.mapError((cause) => persistenceError("list-disabled-targets", cause)),
       ),
-      listRemoved: catalog.readStored.pipe(
-        Effect.map((document) => document.removedEnvironmentIds ?? []),
-        Effect.mapError((cause) => persistenceError("list-targets", cause)),
-      ),
       listPinned: catalog.read.pipe(
         Effect.map((document) => document.pinnedEnvironmentIds),
         Effect.mapError((cause) => persistenceError("list-pinned-targets", cause)),
@@ -830,9 +823,6 @@ export const layer = Layer.effectContext(
             .pipe(Effect.mapError((cause) => persistenceError("set-connection-enabled", cause)));
         },
       ),
-      forgetRemoved: catalog
-        .update(forgetRemovedConnectionsInCatalog)
-        .pipe(Effect.mapError((cause) => persistenceError("remove-connection", cause))),
       setPinned: Effect.fn("Persistence.ConnectionRegistrationStore.setPinned")(
         function (environmentId, pinned) {
           return catalog
@@ -896,26 +886,6 @@ export const layer = Layer.effectContext(
             document.credentials,
             (value) => value.connectionId,
             connectionId,
-          ),
-        })),
-    });
-    const remoteTokenStore = TokenStore.make({
-      get: (environmentId) =>
-        catalog.read.pipe(
-          Effect.map((document) =>
-            Option.fromUndefinedOr(
-              document.remoteDpopTokens.find((token) => token.environmentId === environmentId),
-            ),
-          ),
-        ),
-      put: (token) => catalog.update((document) => putRemoteDpopTokenInCatalog(document, token)),
-      remove: (environmentId) =>
-        catalog.update((document) => ({
-          ...document,
-          remoteDpopTokens: removeCatalogValue(
-            document.remoteDpopTokens,
-            (value) => value.environmentId,
-            environmentId,
           ),
         })),
     });
@@ -1196,7 +1166,6 @@ export const layer = Layer.effectContext(
       Context.add(Persistence.ConnectionRegistrationStore, registrationStore),
       Context.add(ProfileStore.ConnectionProfileStore, profileStore),
       Context.add(CredentialStore.ConnectionCredentialStore, credentialStore),
-      Context.add(TokenStore.RemoteDpopAccessTokenStore, remoteTokenStore),
       Context.add(Persistence.EnvironmentCacheStore, cacheStore),
       Context.add(ThreadTriageOutboxStore, browserThreadTriageOutboxStore),
       Context.add(EnvironmentQueryStore, queryStore),

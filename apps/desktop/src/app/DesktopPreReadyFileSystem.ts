@@ -1,4 +1,4 @@
-// oxlint-disable effecttsgo/node-builtin-import -- Effect's Node FileSystem is async, and pre-ready startup must not yield before the Clerk bridge registers its privileged scheme.
+// oxlint-disable effecttsgo/node-builtin-import -- Effect's Node FileSystem is async, and pre-ready startup must not yield before privileged schemes are registered.
 import * as NodeFS from "node:fs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -19,7 +19,7 @@ const systemErrorTag = (cause: unknown): PlatformError.SystemErrorTag => {
   }
 };
 
-const syncFs = <A>(method: string, path: string, run: () => A) =>
+const syncFs = <A,>(method: string, path: string, run: () => A) =>
   Effect.try({
     try: run,
     catch: (cause) =>

@@ -5,14 +5,14 @@ import * as Option from "effect/Option";
 
 import type { RemoteEnvironmentAuthorization } from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";
-import * as ManagedRelay from "../relay/managedRelay.ts";
+import * as DpopSigner from "../authorization/dpopSigner.ts";
 import {
   executeAuthenticatedEnvironmentHttpRequest,
   withOrchestrationProtocolHeader,
 } from "./environmentHttpAuth.ts";
 
 // The deadline covers the body download, and a page of a long thread over a slow
-// Tailscale or relay link can take far longer than the server needs to build it.
+// Tailscale or remote link can take far longer than the server needs to build it.
 const DEFAULT_THREAD_HISTORY_TIMEOUT_MS = 60_000;
 
 export const fetchEnvironmentThreadHistoryPage = Effect.fn(
@@ -26,7 +26,7 @@ export const fetchEnvironmentThreadHistoryPage = Effect.fn(
   readonly view?: "work" | undefined;
   readonly detach?: boolean | undefined;
   readonly deferTurns?: boolean | undefined;
-  readonly signer: Option.Option<ManagedRelay.ManagedRelayDpopSigner["Service"]>;
+  readonly signer: Option.Option<DpopSigner.DpopSigner["Service"]>;
   readonly remoteAuthorization?: Option.Option<RemoteEnvironmentAuthorization["Service"]>;
   readonly timeoutMs?: number;
 }) {

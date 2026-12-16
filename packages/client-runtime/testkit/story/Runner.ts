@@ -1,3 +1,4 @@
+import * as DpopSigner from "../../src/authorization/dpopSigner.ts";
 import { EnvironmentId, type ServerConfig } from "@t3tools/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -44,8 +45,6 @@ import * as ConnectionResolver from "../../src/connection/resolver.ts";
 import * as EnvironmentSupervisor from "../../src/connection/supervisor.ts";
 import * as ConnectionWakeups from "../../src/connection/wakeups.ts";
 import * as Persistence from "../../src/platform/persistence.ts";
-import * as RelayEnvironmentDiscovery from "../../src/relay/discovery.ts";
-import * as ManagedRelay from "../../src/relay/managedRelay.ts";
 import * as RpcHttp from "../../src/rpc/http.ts";
 import * as BoundedThreadSnapshotHttp from "../../src/state/boundedThreadSnapshotHttp.ts";
 import * as PullRequestDiffLoader from "../../src/state/pullRequestDiffHttp.ts";
@@ -68,13 +67,7 @@ import {
   type FakePlatform,
   type InMemoryStorage,
 } from "../FakePlatform.ts";
-import {
-  makeFakeDpopSigner,
-  makeFakeRelay,
-  TEST_RELAY_URL,
-  type FakeDpopSigner,
-  type FakeRelay,
-} from "../FakeRelay.ts";
+import { makeFakeDpopSigner, type FakeDpopSigner } from "../FakeDpopSigner.ts";
 
 export interface HostRef {
   readonly _tag: "HostRef";
@@ -86,7 +79,6 @@ export interface ClientStoryOptions {
   readonly name: string;
   readonly connection?: ConnectionLayer.ConnectionLayerOptions;
   readonly initialNetworkStatus?: NetworkStatus;
-  readonly initialCloudAccount?: { readonly accountId: string; readonly clerkToken?: string };
   readonly withDpopSigner?: boolean;
   readonly dpopThumbprint?: string;
   readonly hosts?: ReadonlyArray<HostRef>;
@@ -101,11 +93,9 @@ export interface ClientStoryOptions {
 export type StoryRuntimeServices =
   | EnvironmentRegistry.EnvironmentRegistry
   | ConnectionOnboarding.ConnectionOnboarding
-  | RelayEnvironmentDiscovery.RelayEnvironmentDiscovery
   | RemoteEnvironmentAuthorization.RemoteEnvironmentAuthorization
   | ConnectionResolver.ConnectionResolver
-  | ManagedRelay.ManagedRelayClient
-  | ManagedRelay.ManagedRelayDpopSigner
+  | DpopSigner.DpopSigner
   | HttpClient.HttpClient
   | Persistence.EnvironmentCacheStore
   | ConnectionProfileStore.ConnectionProfileStore
@@ -124,7 +114,6 @@ type ClientStateServices = Layer.Success<ReturnType<typeof ClientState.layer>>;
 
 export interface ClientStoryState {
   readonly hosts: Map<EnvironmentId, FakeHost>;
-  readonly relay: FakeRelay;
   readonly platform: FakePlatform;
   readonly storage: InMemoryStorage;
   readonly dpopSigner: FakeDpopSigner;
@@ -135,10 +124,8 @@ export interface ClientStoryState {
   readonly registerHost: (ref: HostRef) => Effect.Effect<FakeHost>;
   readonly registry: () => EnvironmentRegistry.EnvironmentRegistry["Service"];
   readonly onboarding: () => ConnectionOnboarding.ConnectionOnboarding["Service"];
-  readonly discovery: () => RelayEnvironmentDiscovery.RelayEnvironmentDiscovery["Service"];
   readonly auth: () => RemoteEnvironmentAuthorization.RemoteEnvironmentAuthorization["Service"];
   readonly resolver: () => ConnectionResolver.ConnectionResolver["Service"];
-  readonly managedRelay: () => ManagedRelay.ManagedRelayClient["Service"];
   readonly runtimeContext: () => Context.Context<StoryRuntimeServices>;
   /** Build an Effect Layer providing the currently booted real runtime services (for `Atom.runtime`). */
   readonly runtimeLayer: () => Layer.Layer<StoryRuntimeServices>;
@@ -203,8 +190,7 @@ const formatFailure = (
     message:
       `[ClientStory:${storyName}] failed at step "${failedStep}": ${detail}\n` +
       `Completed steps:\n${trace || "  (none)"}\n` +
-      `Hosts:\n${hostSummary || "  (none)"}\n` +
-      `Relay: lists=${state.relay.listCalls.length}, statuses=${state.relay.statusCalls.length}, connects=${state.relay.connectCalls.length}`,
+      `Hosts:\n${hostSummary || "  (none)"}\n`,
     cause,
   });
 };
@@ -221,13 +207,9 @@ const runStory = Effect.fn("ClientStory.run")(function* (
     ...(options.initialNetworkStatus === undefined
       ? {}
       : { initialNetworkStatus: options.initialNetworkStatus }),
-    ...(options.initialCloudAccount === undefined
-      ? {}
-      : { initialCloudAccount: options.initialCloudAccount }),
     storage,
   });
 
-  const relay = yield* makeFakeRelay(TEST_RELAY_URL);
   const dpopSigner = makeFakeDpopSigner(options.dpopThumbprint ?? "thumbprint-1");
 
   const hosts = new Map<EnvironmentId, FakeHost>();
@@ -252,9 +234,6 @@ const runStory = Effect.fn("ClientStory.run")(function* (
     const rawUrl =
       typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
     const url = new URL(rawUrl);
-    if (url.origin === relay.origin) {
-      return relay.handleFetch(url, init ?? {});
-    }
     const host = hostByOrigin.get(url.origin);
     if (host !== undefined) {
       return host.handleFetch(url, init ?? {});
@@ -266,9 +245,7 @@ const runStory = Effect.fn("ClientStory.run")(function* (
         return candidate.handleFetch(url, init ?? {});
       }
     }
-    return Promise.reject(
-      new Error(`ClientStory: no FakeHost or FakeRelay registered for ${rawUrl}`),
-    );
+    return Promise.reject(new Error(`ClientStory: no FakeHost registered for ${rawUrl}`));
   };
 
   const webSocketConstructor: Socket.WebSocketConstructor["Service"] = (url, wsOptions) => {
@@ -314,9 +291,6 @@ const runStory = Effect.fn("ClientStory.run")(function* (
     const layerHttp = RpcHttp.layerRemoteHttpClient(fetchFn);
     const layerFetch = Layer.succeed(FetchHttpClient.Fetch, fetchFn);
     const layerWs = Layer.succeed(Socket.WebSocketConstructor, webSocketConstructor);
-    const layerRelayClient = relay.layerClient.pipe(
-      Layer.provide(Layer.mergeAll(layerHttp, dpopSigner.layer)),
-    );
     const includeDpopSigner = options.withDpopSigner !== false;
     const baseDeps = Layer.mergeAll(
       platform.makeLayer(),
@@ -324,7 +298,6 @@ const runStory = Effect.fn("ClientStory.run")(function* (
       layerFetch,
       layerWs,
       ...(includeDpopSigner ? [dpopSigner.layer] : []),
-      layerRelayClient,
       layerDeterministicRandom,
       ...(options.extraLayer === undefined ? [] : [options.extraLayer]),
     );
@@ -458,7 +431,6 @@ const runStory = Effect.fn("ClientStory.run")(function* (
 
   const state: ClientStoryState = {
     hosts,
-    relay,
     platform,
     storage,
     dpopSigner,
@@ -477,12 +449,9 @@ const runStory = Effect.fn("ClientStory.run")(function* (
     registerHost,
     registry: getRegistry,
     onboarding: () => Context.get(requireContext(), ConnectionOnboarding.ConnectionOnboarding),
-    discovery: () =>
-      Context.get(requireContext(), RelayEnvironmentDiscovery.RelayEnvironmentDiscovery),
     auth: () =>
       Context.get(requireContext(), RemoteEnvironmentAuthorization.RemoteEnvironmentAuthorization),
     resolver: () => Context.get(requireContext(), ConnectionResolver.ConnectionResolver),
-    managedRelay: () => Context.get(requireContext(), ManagedRelay.ManagedRelayClient),
     runtimeContext: requireContext,
     runtimeLayer: () => Layer.succeedContext(requireContext()),
     restart: bootRuntime,
@@ -557,7 +526,7 @@ export const atomRegistry = (options?: Parameters<typeof AtomRegistry.make>[0]) 
     (registry) => Effect.sync(() => registry.dispose()),
   );
 
-export const awaitAtom = <A>(
+export const awaitAtom = <A,>(
   registry: AtomRegistry.AtomRegistry,
   atom: Atom.Atom<A>,
   predicate: (value: A) => boolean,
@@ -592,7 +561,7 @@ export const awaitAtomSuccess = <A, E>(
       (predicate === undefined || predicate(result.value)),
   ).pipe(Effect.map((result) => AsyncResult.getOrThrow(result)));
 
-export const awaitRef = <A>(
+export const awaitRef = <A,>(
   ref: SubscriptionRef.SubscriptionRef<A>,
   predicate: (value: A) => boolean,
 ): Effect.Effect<A> =>
@@ -604,7 +573,7 @@ export const awaitRef = <A>(
     );
   });
 
-export const createStoryStore = <T>(create: () => T) => {
+export const createStoryStore = <T,>(create: () => T) => {
   const map = new WeakMap<ClientStoryState, T>();
   return {
     get(state: ClientStoryState): T {
@@ -621,7 +590,7 @@ export const createStoryStore = <T>(create: () => T) => {
   };
 };
 
-export const createHostStore = <T>(label: string, create: () => Effect.Effect<T>) => {
+export const createHostStore = <T,>(label: string, create: () => Effect.Effect<T>) => {
   const byStory = new WeakMap<ClientStoryState, Map<EnvironmentId, T>>();
   const mapFor = (state: ClientStoryState) => {
     let map = byStory.get(state);
@@ -652,7 +621,7 @@ export const createHostStore = <T>(label: string, create: () => Effect.Effect<T>
   };
 };
 
-export const makeAtomRuntime = <R = never>(
+export const makeAtomRuntime = <R = never,>(
   state: ClientStoryState,
   extraLayer?: Layer.Layer<R, never, StoryRuntimeServices>,
 ): Effect.Effect<Atom.AtomRuntime<StoryRuntimeServices | R, never>> =>
@@ -718,7 +687,7 @@ export interface RpcStreamRecorder<Item = unknown> {
   readonly take: () => Effect.Effect<RecordedRpcSubscription<Item>>;
 }
 
-export const recordRpcStream = <Item = unknown>(
+export const recordRpcStream = <Item = unknown,>(
   host: FakeHost,
   method: string,
   options?: {

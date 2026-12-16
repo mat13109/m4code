@@ -111,7 +111,6 @@ export const WINDOWS_POLICY_VALUES = {
   SupportUrl: { type: "string", path: ["supportUrl"] },
   Settings: { type: "json", path: ["settings"] },
   MaxRuntimeMode: { type: "string", path: ["limits", "maxRuntimeMode"] },
-  Connect: { type: "boolean", path: ["limits", "connect"] },
   WebhookTasks: { type: "boolean", path: ["limits", "webhookTasks"] },
   Telemetry: { type: "boolean", path: ["limits", "telemetry"] },
   BrowserCookieImport: { type: "boolean", path: ["limits", "browserCookieImport"] },
@@ -613,7 +612,6 @@ export const restrictPortablePolicy = Effect.fn("restrictPortablePolicy")(functi
     enableDeviceSupport: false,
     enableAgentDeviceAccess: false,
     mcpGatewayEnabled: false,
-    guestSharingEnabled: false,
   };
   for (const [key, value] of Object.entries(restrictions)) {
     const current = settings[key];
@@ -637,7 +635,6 @@ export const restrictPortablePolicy = Effect.fn("restrictPortablePolicy")(functi
         ...limits,
         clients: ["desktop"],
         telemetry: false,
-        connect: false,
         linkedEnvironments: false,
         previewTunnel: false,
         worktreeLayoutCommands: false,

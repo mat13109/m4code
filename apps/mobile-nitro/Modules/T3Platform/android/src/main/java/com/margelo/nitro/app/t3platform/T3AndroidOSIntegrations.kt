@@ -111,7 +111,6 @@ internal object T3AndroidWidgetStore {
   private fun providerComponent(context: Context, kind: String): ComponentName? {
     val className = when (kind) {
       "SubscriptionUsage" -> "${context.packageName}.SubscriptionUsageWidgetProvider"
-      "AgentActivity" -> "${context.packageName}.AgentActivityWidgetProvider"
       "HomeWidget" -> "${context.packageName}.HomeWidgetProvider"
       else -> return null
     }
@@ -379,7 +378,7 @@ internal object T3AndroidAppShortcutsStore {
 
         val iconResName = when {
           item.icon == "square.and.pencil" || item.id == "new-task" -> "ic_t3_compose"
-          else -> "agent_activity_mark"
+          else -> "ic_pierre_agent"
         }
         val iconResId = appContext.resources.getIdentifier(iconResName, "drawable", appContext.packageName)
         val builder = ShortcutInfoCompat.Builder(appContext, item.id)

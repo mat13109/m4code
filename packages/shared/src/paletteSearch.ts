@@ -372,7 +372,7 @@ function matchToken(
       // maps each letter to its source end, after any decomposed accent.
       let word = first!;
       const ends = [next(index)];
-      for (let at = ends[0]!; at < field.text.length && ALPHANUMERIC.test(field.text[at]!);) {
+      for (let at = ends[0]!; at < field.text.length && ALPHANUMERIC.test(field.text[at]!); ) {
         word += field.text[at];
         at = next(at);
         ends.push(at);
@@ -961,7 +961,7 @@ function findPhrase(text: string, searched: string, pattern: RegExp, from = 0): 
   const endsWordAt = makeWordEndCheck(text);
   let headingEnds: Set<number> | undefined;
   const crossesHeading = (start: number, end: number) => {
-    for (let index = text.indexOf("\n", start); index !== -1 && index < end;) {
+    for (let index = text.indexOf("\n", start); index !== -1 && index < end; ) {
       if ((headingEnds ??= headingLineEnds(text)).has(index)) return true;
       index = text.indexOf("\n", index + 1);
     }
@@ -1002,7 +1002,7 @@ function makeInteriorHexHitCheck(text: string) {
 // finds a token with decomposed accents inside it.
 function* tokenHits(searched: string, token: string | RegExp): Generator<SearchRange> {
   if (typeof token === "string") {
-    for (let index = searched.indexOf(token); index !== -1;) {
+    for (let index = searched.indexOf(token); index !== -1; ) {
       yield { start: index, end: index + token.length };
       index = searched.indexOf(token, index + 1);
     }
@@ -1619,7 +1619,7 @@ export interface SearchMatchHint {
 
 // Most threads' branches start with the app's own worktree prefix ("t3/", and
 // "t3code/" before it, "t3-<hex>" when a "t3" branch blocks nested refs), so
-// "t3 connect" would match nearly every thread.
+// "t3 desktop" would match nearly every thread.
 // Only before more text, so typing "t3/" does not empty the list for a keystroke.
 const WORKTREE_BRANCH_PREFIX_PATTERN = new RegExp(
   `^(?:(?:${WORKTREE_BRANCH_PREFIX}|t3code)/(?=\\S)|${WORKTREE_BRANCH_PREFIX}-(?=[0-9a-f]{8}$))`,

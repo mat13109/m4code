@@ -806,14 +806,15 @@ it.effect("shell groups read distinct threads once and keep each event's own seq
     const collectSummary = (afterSequence: number) =>
       collect(afterSequence).pipe(
         Effect.map((items) =>
-          items.flatMap((item): ReadonlyArray<ReadonlyArray<string | number>> =>
-            item.kind === "thread.updated"
-              ? [[item.kind, item.sequence, item.thread.id]]
-              : item.kind === "thread.removed"
-                ? [[item.kind, item.sequence, item.threadId]]
-                : item.kind === "project.updated"
-                  ? [[item.kind, item.sequence, item.project.id]]
-                  : [],
+          items.flatMap(
+            (item): ReadonlyArray<ReadonlyArray<string | number>> =>
+              item.kind === "thread.updated"
+                ? [[item.kind, item.sequence, item.thread.id]]
+                : item.kind === "thread.removed"
+                  ? [[item.kind, item.sequence, item.threadId]]
+                  : item.kind === "project.updated"
+                    ? [[item.kind, item.sequence, item.project.id]]
+                    : [],
           ),
         ),
       );
@@ -858,14 +859,15 @@ it.effect("shell groups read distinct threads once and keep each event's own seq
     batchFails = false;
     const longGapItems = Array.from(yield* collect(after));
     assert.deepEqual(
-      longGapItems.flatMap((item): ReadonlyArray<ReadonlyArray<string | number>> =>
-        item.kind === "thread.updated"
-          ? [[item.kind, item.sequence, item.thread.id]]
-          : item.kind === "thread.removed"
-            ? [[item.kind, item.sequence, item.threadId]]
-            : item.kind === "project.updated"
-              ? [[item.kind, item.sequence, item.project.id]]
-              : [],
+      longGapItems.flatMap(
+        (item): ReadonlyArray<ReadonlyArray<string | number>> =>
+          item.kind === "thread.updated"
+            ? [[item.kind, item.sequence, item.thread.id]]
+            : item.kind === "thread.removed"
+              ? [[item.kind, item.sequence, item.threadId]]
+              : item.kind === "project.updated"
+                ? [[item.kind, item.sequence, item.project.id]]
+                : [],
       ),
       [
         ["thread.removed", archived, "thread:archived"],
@@ -1487,7 +1489,7 @@ it.effect("shares each live event item across subscribers and dedupes bodies per
     const at = DateTime.makeUnsafe("2026-10-31T00:00:00.000Z");
     const owner = { threadId, runId: null, nodeId: null, createdAt: at, updatedAt: at };
     // DateTime memoizes its formatted parts, so only the plain records are frozen.
-    const freeze = <A>(value: A): A => {
+    const freeze = <A,>(value: A): A => {
       if (typeof value === "object" && value !== null && !DateTime.isDateTime(value)) {
         for (const child of Object.values(value)) freeze(child);
         Object.freeze(value);
@@ -2142,7 +2144,7 @@ it.effect("access changes made while the snapshot loads reach the client after i
     const pairingChanges = yield* PubSub.unbounded<PairingGrantStore.BootstrapCredentialChange>();
     const sessionChanges = yield* PubSub.unbounded<SessionStore.SessionCredentialChange>();
     const subscribed = yield* Queue.unbounded<void>();
-    const subscribe = <A>(changes: PubSub.PubSub<A>) =>
+    const subscribe = <A,>(changes: PubSub.PubSub<A>) =>
       Stream.unwrap(
         PubSub.subscribe(changes).pipe(
           Effect.tap(() => Queue.offer(subscribed, undefined)),
@@ -2177,7 +2179,6 @@ it.effect("access changes made while the snapshot loads reach the client after i
             Layer.mergeAll(
               overrideService(EnvironmentAuth.EnvironmentAuth, {
                 listPairingLinks: () => Effect.succeed([]),
-                listConnectDevices: () => Effect.succeed([]),
                 // Another client revokes a session after the snapshot read it.
                 listClientSessions: () =>
                   PubSub.publish(sessionChanges, {
@@ -2223,14 +2224,6 @@ it.effect("access changes made while the snapshot loads reach the client after i
     assert.equal((yield* Queue.take(responses)).type, "pairingLinkRemoved");
     yield* server.write(0, { _tag: "Ack", requestId });
 
-    // Device trust has no incremental event, so a change re-sends the whole snapshot.
-    yield* PubSub.publish(pairingChanges, { type: "connectDevicesChanged" });
-    assert.deepEqual(yield* Queue.take(responses), {
-      version: 1,
-      revision: 4,
-      type: "snapshot",
-      payload: { pairingLinks: [], clientSessions: [], connectDevices: [] },
-    });
     yield* server.write(0, { _tag: "Interrupt", requestId, interruptors: [] });
   }).pipe(Effect.provide(Layer.fresh(layerConfigSources))),
 );

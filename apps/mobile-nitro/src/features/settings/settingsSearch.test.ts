@@ -6,10 +6,7 @@ import { filterSettingsSections } from "./settingsSearch.ts";
 const sections = [
   {
     title: "Connections",
-    rows: [
-      { id: "environments", title: "Environments", terms: ["servers", "pair", "tailscale"] },
-      { id: "connect", title: "T3 Connect", terms: ["sign in"] },
-    ],
+    rows: [{ id: "environments", title: "Environments", terms: ["servers", "pair", "tailscale"] }],
   },
   {
     rows: [
@@ -30,7 +27,6 @@ describe("filterSettingsSections", () => {
     const result = filterSettingsSections(sections, "connections", mSource);
     expect(result.flatMap((section) => section.rows.map((row) => row.id))).toEqual([
       "environments",
-      "connect",
     ]);
   });
 });

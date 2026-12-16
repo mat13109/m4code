@@ -91,7 +91,6 @@ import {
   getComposerDraftSnapshot,
   mergeComposerDraftContent,
   replaceComposerDraftAttachments,
-  removeDeliveredCloudQueuedMessage,
   undoComposerDraftMerge,
   updateComposerDraftSettings,
   waitForComposerDraftsLoaded,
@@ -219,7 +218,6 @@ class ThreadOutboxStorageError extends Schema.TaggedError<ThreadOutboxStorageErr
   "ThreadOutboxStorageError",
   {
     operation: Schema.Literals([
-      "forget-sign-out-snapshot",
       "remove-delivered",
       "remove-acknowledged",
       "remove-unsendable",
@@ -240,7 +238,7 @@ class ThreadOutboxStorageError extends Schema.TaggedError<ThreadOutboxStorageErr
   }
 }
 
-const storage = <A>(
+const storage = <A,>(
   operation: ThreadOutboxStorageError["operation"],
   messageId: MessageId,
   write: () => Promise<A>,
@@ -314,18 +312,6 @@ function isQueuedMessagePayloadCurrent(
   );
 }
 
-const forgetCloudQueuedMessage = (queuedMessage: QueuedThreadMessage) =>
-  storage("forget-sign-out-snapshot", queuedMessage.messageId, () =>
-    removeDeliveredCloudQueuedMessage(queuedMessage),
-  ).pipe(
-    Effect.catch((error) =>
-      Effect.logWarning("[thread-outbox] could not update sign-out snapshot after delivery", {
-        messageId: queuedMessage.messageId,
-        error: error.cause,
-      }),
-    ),
-  );
-
 export const completeQueuedMessageDelivery = Effect.fn("ThreadOutbox.completeDelivery")(function* (
   queuedMessage: QueuedThreadMessage,
   deliveryRevision: number,
@@ -335,7 +321,6 @@ export const completeQueuedMessageDelivery = Effect.fn("ThreadOutbox.completeDel
     scopedThreadKey(queuedMessage.environmentId, queuedMessage.threadId),
     queuedMessage.messageId,
   );
-  yield* forgetCloudQueuedMessage(queuedMessage);
   // Editors can acquire entries during startTurn without bumping revisions; CAS alone would lose unsaved edits.
   if (isEditingQueuedMessage(queuedMessage.messageId)) return "edited" as const;
   retainAcknowledgedThreadMessage(
@@ -386,7 +371,6 @@ export const queuedMessageThreadExists = Effect.fn("ThreadOutbox.threadExists")(
 export const removeAcknowledgedExistingThreadMessage = Effect.fn(
   "ThreadOutbox.removeAcknowledgedMessage",
 )(function* (queuedMessage: QueuedThreadMessage, acknowledgedMessageIds: Set<MessageId>) {
-  yield* forgetCloudQueuedMessage(queuedMessage);
   const removed = yield* storage("remove-acknowledged", queuedMessage.messageId, () =>
     removeThreadOutboxMessage(queuedMessage),
   ).pipe(

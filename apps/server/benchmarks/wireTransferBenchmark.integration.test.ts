@@ -754,25 +754,28 @@ function makeResourceTelemetrySnapshots(
         ioWriteBytes: (sampleIndex + 1) * 8192,
         ioSemantics: "storage",
       },
-      ...Array.from({ length: 14 }, (_, workerIndex): ResourceMonitorProcessSample => ({
-        pid: rootPid + 10 + workerIndex,
-        ppid: rootPid,
-        startTimeMs: 200 + workerIndex * 10,
-        runTimeMs: (sampleIndex + 1) * 5_000,
-        name: workerIndex % 2 === 0 ? "claude" : "codex",
-        command:
-          workerIndex % 2 === 0
-            ? `claude --session bench-${workerIndex} --workspace ${BENCH_WORKSPACE_ROOT}`
-            : `codex app-server --thread bench-${workerIndex}`,
-        status: "Running",
-        cpuPercent: 1.2 + ((sampleIndex + workerIndex) % 7),
-        cpuTimeMs: (sampleIndex + 1) * (40 + workerIndex * 5),
-        residentBytes: (48 + workerIndex * 6) * 1024 * 1024,
-        virtualBytes: (160 + workerIndex * 12) * 1024 * 1024,
-        ioReadBytes: (sampleIndex + 1) * (2048 + workerIndex * 256),
-        ioWriteBytes: (sampleIndex + 1) * (1024 + workerIndex * 128),
-        ioSemantics: "storage",
-      })),
+      ...Array.from(
+        { length: 14 },
+        (_, workerIndex): ResourceMonitorProcessSample => ({
+          pid: rootPid + 10 + workerIndex,
+          ppid: rootPid,
+          startTimeMs: 200 + workerIndex * 10,
+          runTimeMs: (sampleIndex + 1) * 5_000,
+          name: workerIndex % 2 === 0 ? "claude" : "codex",
+          command:
+            workerIndex % 2 === 0
+              ? `claude --session bench-${workerIndex} --workspace ${BENCH_WORKSPACE_ROOT}`
+              : `codex app-server --thread bench-${workerIndex}`,
+          status: "Running",
+          cpuPercent: 1.2 + ((sampleIndex + workerIndex) % 7),
+          cpuTimeMs: (sampleIndex + 1) * (40 + workerIndex * 5),
+          residentBytes: (48 + workerIndex * 6) * 1024 * 1024,
+          virtualBytes: (160 + workerIndex * 12) * 1024 * 1024,
+          ioReadBytes: (sampleIndex + 1) * (2048 + workerIndex * 256),
+          ioWriteBytes: (sampleIndex + 1) * (1024 + workerIndex * 128),
+          ioSemantics: "storage",
+        }),
+      ),
     ];
     return {
       version: 3,
@@ -876,7 +879,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
 ) {
   const remote = mode === "remote";
   const acceptEncoding = remote ? "zstd, gzip" : "identity";
-  const sessionSubject = remote ? "cloud-connect" : "desktop-bootstrap";
+  const sessionSubject = remote ? "one-time-token" : "desktop-bootstrap";
 
   return yield* Effect.scoped(
     Effect.gen(function* () {

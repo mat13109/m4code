@@ -1,6 +1,6 @@
 import {
   PrimaryConnectionTarget,
-  RelayConnectionTarget,
+  BearerConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
 } from "@t3tools/client-runtime/connection";
@@ -21,7 +21,12 @@ const primaryTarget = (httpBaseUrl: string) =>
   });
 
 const sshRoute = (target: { readonly alias: string; readonly username: string | null }) => ({
-  target: new SshConnectionTarget({ environmentId, label: "sol", connectionId: "ssh-1" }),
+  target: new SshConnectionTarget({
+    environmentId,
+    connectionId: "remote",
+    label: "sol",
+    connectionId: "ssh-1",
+  }),
   profile: Option.some(
     new SshConnectionProfile({
       connectionId: "ssh-1",
@@ -67,7 +72,12 @@ describe("resolveRemoteOpenState", () => {
 
   it("leaves a bare desktop SSH alias for the editor to resolve through SSH config", () => {
     const state = resolveRemoteOpenState({
-      target: new SshConnectionTarget({ environmentId, label: "sol", connectionId: "ssh-1" }),
+      target: new SshConnectionTarget({
+        environmentId,
+        connectionId: "remote",
+        label: "sol",
+        connectionId: "ssh-1",
+      }),
       routes: [sshRoute({ alias: "sol", username: null })],
       isDesktopRenderer: true,
       remoteOpenTargets: [
@@ -120,7 +130,11 @@ describe("resolveRemoteOpenState", () => {
     for (const remoteOpenTargets of [[], undefined] as const) {
       expect(
         resolveRemoteOpenState({
-          target: new RelayConnectionTarget({ environmentId, label: "sol" }),
+          target: new BearerConnectionTarget({
+            environmentId,
+            connectionId: "remote",
+            label: "sol",
+          }),
           routes: [],
           isDesktopRenderer: false,
           remoteOpenTargets,

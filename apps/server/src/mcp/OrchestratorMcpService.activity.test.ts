@@ -621,7 +621,7 @@ it.layer(layerBase)("OrchestratorMcpService activity", (it) => {
             },
           },
           toolOutput: {
-            webhookUrl: `https://relay.test/v1/hooks/0123456789abcdef/task-1/${webhookToken}`,
+            webhookUrl: `https://server.test/v1/hooks/0123456789abcdef/task-1/${webhookToken}`,
             path: `/api/hooks/task-1/${webhookToken}`,
           },
         }),

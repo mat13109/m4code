@@ -58,7 +58,6 @@ import { environmentPresentations } from "../../state/presentation";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { useThreadSearch } from "../../state/queries";
 import { requestThreadMessageJump } from "../threads/threadMessageJump";
-import { useCanShareWithGuest } from "../threads/useCanShareWithGuest";
 import { useCanMoveThreads } from "../../state/threadHandoff";
 import { useCanMoveThreadWorkspace } from "../threads/useThreadWorkspace";
 import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
@@ -317,7 +316,6 @@ export function CommandPalette(props: {
     useAtomValue(serverEnvironment.prepareTriage.permissionAtom(triageEnvironmentId)) &&
     triageEnvironmentId !== null &&
     serverConfigs.get(triageEnvironmentId)?.environment.capabilities.triage === true;
-  const canShareWithGuest = useCanShareWithGuest(activeThreadRef?.environmentId ?? null);
   const canMoveThreads = useCanMoveThreads(activeThreadRef?.environmentId ?? null);
   const canMoveWorkspace = useCanMoveThreadWorkspace(activeThreadRef?.environmentId ?? null);
   const contentMatchByKey = useMemo(
@@ -477,15 +475,6 @@ export function CommandPalette(props: {
           run: () => runCommand(command),
         })),
       );
-      if (canShareWithGuest) {
-        actions.push({
-          key: "shareWithGuest",
-          kind: "action",
-          title: gt`Share with guest`,
-          searchTerms: ["share", "guest", "invite", "link", "teammate"],
-          run: () => navigation.navigate("ThreadGuestShare", activeThreadRef),
-        });
-      }
       if (
         canMoveWorkspace &&
         activeThread != null &&
@@ -587,7 +576,6 @@ export function CommandPalette(props: {
     savePreferences,
     environments.length,
     canTriage,
-    canShareWithGuest,
     canMoveThreads,
     canMoveWorkspace,
     navigation,

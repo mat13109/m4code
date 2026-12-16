@@ -4,28 +4,23 @@ import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import * as TokenStore from "../authorization/tokenStore.ts";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
   BearerConnectionRegistration,
-  RelayConnectionRegistration,
   SshConnectionProfile,
 } from "../connection/catalog.ts";
 import {
   BearerConnectionTarget,
   PrimaryConnectionTarget,
-  RelayConnectionTarget,
   SshConnectionTarget,
 } from "../connection/model.ts";
 import { makePullRequestRoutingPermissions } from "../connection/pullRequestRoutingPermissions.ts";
 import {
   ConnectionCatalogDocument,
   EMPTY_CONNECTION_CATALOG_DOCUMENT,
-  catalogRoutes,
   lastConnectedRoutesFromCatalog,
   setRoutesInCatalog,
-  putRemoteDpopTokenInCatalog,
   registerConnectionInCatalog,
   removeConnectionFromCatalog,
   setConnectionEnabledInCatalog,
@@ -38,10 +33,6 @@ const decodeConnectionCatalogDocument = Schema.decodeUnknownEffect(ConnectionCat
 const ENVIRONMENT_ID = EnvironmentId.make("environment-1");
 const decodeCatalogDocument = Schema.decodeUnknownSync(ConnectionCatalogDocument);
 
-const RELAY_TARGET = new RelayConnectionTarget({
-  environmentId: ENVIRONMENT_ID,
-  label: "Remote",
-});
 const BEARER_TARGET = new BearerConnectionTarget({
   environmentId: ENVIRONMENT_ID,
   label: "Remote",
@@ -57,20 +48,28 @@ const BEARER_PROFILE = new BearerConnectionProfile({
 const BEARER_CREDENTIAL = new BearerConnectionCredential({
   token: "bearer-token",
 });
-const REMOTE_TOKEN = new TokenStore.RemoteDpopAccessToken({
-  environmentId: ENVIRONMENT_ID,
-  label: "Remote",
-  endpoint: {
-    httpBaseUrl: "https://remote.example.test",
-    wsBaseUrl: "wss://remote.example.test",
-    providerKind: "cloudflare_tunnel",
-  },
-  accessToken: "dpop-token",
-  expiresAtEpochMs: 1_000_000,
-  dpopThumbprint: "thumbprint",
-});
 
 describe("ConnectionCatalogDocument", () => {
+  it("keeps the paired route when its catalog also contains retired routes", () => {
+    const connectionId = "learned:environment-1:https://old.example.test";
+    const credentials = [
+      { connectionId: BEARER_TARGET.connectionId, credential: BEARER_CREDENTIAL },
+    ];
+    const decoded = decodeCatalogDocument({
+      ...EMPTY_CONNECTION_CATALOG_DOCUMENT,
+      targets: [
+        { _tag: "RetiredConnectionTarget", environmentId: ENVIRONMENT_ID },
+        { ...BEARER_TARGET, connectionId },
+        BEARER_TARGET,
+      ],
+      profiles: [{ ...BEARER_PROFILE, learned: true, connectionId }, BEARER_PROFILE],
+      credentials,
+    });
+    expect(decoded.targets).toEqual([BEARER_TARGET]);
+    expect(decoded.profiles).toEqual([BEARER_PROFILE]);
+    expect(decoded.credentials).toEqual(credentials);
+  });
+
   it.effect("persists explicit GitHub trust and forgets it when a connection is removed", () =>
     Effect.gen(function* () {
       let document = EMPTY_CONNECTION_CATALOG_DOCUMENT;
@@ -112,9 +111,6 @@ describe("ConnectionCatalogDocument", () => {
           ),
         }),
       ).toBe("off");
-      expect(
-        yield* restarted.get({ target: RELAY_TARGET, profile: Option.none(), enabled: true }),
-      ).toBe("off");
       yield* restarted.set(entry, "read-write");
       expect(yield* restarted.get(entry)).toBe("read-write");
       yield* restarted.forget(ENVIRONMENT_ID);
@@ -129,7 +125,7 @@ describe("ConnectionCatalogDocument", () => {
     }),
   );
 
-  it.effect("requires explicit trust for primary, relay, and SSH connections independently", () =>
+  it.effect("requires explicit trust for primary and SSH connections independently", () =>
     Effect.gen(function* () {
       const permissions = yield* makePullRequestRoutingPermissions({
         read: Effect.succeed([]),
@@ -146,7 +142,6 @@ describe("ConnectionCatalogDocument", () => {
           profile: Option.none(),
           enabled: true,
         },
-        { target: RELAY_TARGET, profile: Option.none(), enabled: true },
         {
           enabled: true,
           target: new SshConnectionTarget({
@@ -174,33 +169,6 @@ describe("ConnectionCatalogDocument", () => {
     }),
   );
 
-  it("replaces obsolete connection metadata without discarding a reusable DPoP token", () => {
-    const bearer = registerConnectionInCatalog(
-      {
-        ...EMPTY_CONNECTION_CATALOG_DOCUMENT,
-        remoteDpopTokens: [REMOTE_TOKEN],
-      },
-      new BearerConnectionRegistration({
-        target: BEARER_TARGET,
-        profile: BEARER_PROFILE,
-        credential: BEARER_CREDENTIAL,
-      }),
-    );
-    const relayTarget = new RelayConnectionTarget({
-      environmentId: ENVIRONMENT_ID,
-      label: "Remote",
-    });
-    const relay = registerConnectionInCatalog(
-      bearer,
-      new RelayConnectionRegistration({ target: relayTarget }),
-    );
-
-    expect(relay.targets).toEqual([relayTarget]);
-    expect(relay.profiles).toEqual([]);
-    expect(relay.credentials).toEqual([]);
-    expect(relay.remoteDpopTokens).toEqual([REMOTE_TOKEN]);
-  });
-
   it("removes every catalog record owned by an explicit disconnect", () => {
     const registration = new BearerConnectionRegistration({
       target: BEARER_TARGET,
@@ -210,7 +178,6 @@ describe("ConnectionCatalogDocument", () => {
     const registered = registerConnectionInCatalog(
       {
         ...EMPTY_CONNECTION_CATALOG_DOCUMENT,
-        remoteDpopTokens: [REMOTE_TOKEN],
       },
       registration,
     );
@@ -218,44 +185,7 @@ describe("ConnectionCatalogDocument", () => {
     const removed = removeConnectionFromCatalog(registered, ENVIRONMENT_ID);
     expect(removed).toEqual({
       ...EMPTY_CONNECTION_CATALOG_DOCUMENT,
-      removedEnvironmentIds: [ENVIRONMENT_ID],
     });
-    expect(registerConnectionInCatalog(removed, registration).removedEnvironmentIds).toEqual([]);
-  });
-
-  it("stores a DPoP token for a registered relay environment", () => {
-    const registered = registerConnectionInCatalog(
-      EMPTY_CONNECTION_CATALOG_DOCUMENT,
-      new RelayConnectionRegistration({ target: RELAY_TARGET }),
-    );
-
-    expect(putRemoteDpopTokenInCatalog(registered, REMOTE_TOKEN)).toEqual({
-      ...registered,
-      remoteDpopTokens: [REMOTE_TOKEN],
-    });
-  });
-
-  it("does not store DPoP tokens for a different environment or connection kind", () => {
-    const bearer = registerConnectionInCatalog(
-      EMPTY_CONNECTION_CATALOG_DOCUMENT,
-      new BearerConnectionRegistration({
-        target: BEARER_TARGET,
-        profile: BEARER_PROFILE,
-        credential: BEARER_CREDENTIAL,
-      }),
-    );
-    const otherRelay = registerConnectionInCatalog(
-      EMPTY_CONNECTION_CATALOG_DOCUMENT,
-      new RelayConnectionRegistration({
-        target: new RelayConnectionTarget({
-          environmentId: EnvironmentId.make("environment-2"),
-          label: "Other relay",
-        }),
-      }),
-    );
-
-    expect(putRemoteDpopTokenInCatalog(bearer, REMOTE_TOKEN)).toBe(bearer);
-    expect(putRemoteDpopTokenInCatalog(otherRelay, REMOTE_TOKEN)).toBe(otherRelay);
   });
 
   it("decodes a document written before the disabled list existed", () => {
@@ -264,7 +194,6 @@ describe("ConnectionCatalogDocument", () => {
       targets: [],
       profiles: [],
       credentials: [],
-      remoteDpopTokens: [],
     });
 
     expect(decoded.disabledEnvironmentIds).toEqual([]);
@@ -345,35 +274,8 @@ describe("ConnectionCatalogDocument", () => {
     );
   });
 
-  it("keeps every route of an environment and drops only a removed route's records", () => {
-    const withBearer = registerConnectionInCatalog(
-      { ...EMPTY_CONNECTION_CATALOG_DOCUMENT, remoteDpopTokens: [REMOTE_TOKEN] },
-      new BearerConnectionRegistration({
-        target: BEARER_TARGET,
-        profile: BEARER_PROFILE,
-        credential: BEARER_CREDENTIAL,
-      }),
-    );
-    const withRelay = registerConnectionInCatalog(
-      withBearer,
-      new RelayConnectionRegistration({ target: RELAY_TARGET }),
-      [BEARER_TARGET, RELAY_TARGET],
-    );
-    expect(catalogRoutes(withRelay, ENVIRONMENT_ID)).toEqual([BEARER_TARGET, RELAY_TARGET]);
-    expect(withRelay.credentials).toHaveLength(1);
-
-    const relayOnly = setRoutesInCatalog(withRelay, ENVIRONMENT_ID, [RELAY_TARGET]);
-    expect(relayOnly.targets).toEqual([RELAY_TARGET]);
-    expect(relayOnly.profiles).toEqual([]);
-    expect(relayOnly.credentials).toEqual([]);
-    expect(relayOnly.remoteDpopTokens).toEqual([REMOTE_TOKEN]);
-
-    const bearerOnly = setRoutesInCatalog(withRelay, ENVIRONMENT_ID, [BEARER_TARGET]);
-    expect(bearerOnly.credentials).toHaveLength(1);
-    expect(bearerOnly.remoteDpopTokens).toEqual([]);
-  });
-
   it("remembers the last connected route and prunes it when removed or cleared", () => {
+    const second = new BearerConnectionTarget({ ...BEARER_TARGET, connectionId: "other" });
     const withRoutes = registerConnectionInCatalog(
       registerConnectionInCatalog(
         EMPTY_CONNECTION_CATALOG_DOCUMENT,
@@ -383,23 +285,32 @@ describe("ConnectionCatalogDocument", () => {
           credential: BEARER_CREDENTIAL,
         }),
       ),
-      new RelayConnectionRegistration({ target: RELAY_TARGET }),
-      [BEARER_TARGET, RELAY_TARGET],
+      new BearerConnectionRegistration({
+        target: second,
+        profile: new BearerConnectionProfile({
+          ...BEARER_PROFILE,
+          connectionId: second.connectionId,
+          httpBaseUrl: "https://other.example.test",
+          wsBaseUrl: "wss://other.example.test",
+        }),
+        credential: BEARER_CREDENTIAL,
+      }),
+      [BEARER_TARGET, second],
     );
 
-    const remembered = setLastConnectedRouteInCatalog(withRoutes, ENVIRONMENT_ID, "relay");
-    expect(lastConnectedRoutesFromCatalog(remembered).get(ENVIRONMENT_ID)).toBe("relay");
-    expect(setLastConnectedRouteInCatalog(remembered, ENVIRONMENT_ID, "relay")).toBe(remembered);
+    const remembered = setLastConnectedRouteInCatalog(withRoutes, ENVIRONMENT_ID, "other");
+    expect(lastConnectedRoutesFromCatalog(remembered).get(ENVIRONMENT_ID)).toBe("other");
+    expect(setLastConnectedRouteInCatalog(remembered, ENVIRONMENT_ID, "other")).toBe(remembered);
     expect(setLastConnectedRouteInCatalog(remembered, ENVIRONMENT_ID, "missing-route")).toBe(
       remembered,
     );
 
     // Dropping the remembered route clears its entry; keeping it preserves it.
     expect(
-      lastConnectedRoutesFromCatalog(
-        setRoutesInCatalog(remembered, ENVIRONMENT_ID, [RELAY_TARGET]),
-      ).get(ENVIRONMENT_ID),
-    ).toBe("relay");
+      lastConnectedRoutesFromCatalog(setRoutesInCatalog(remembered, ENVIRONMENT_ID, [second])).get(
+        ENVIRONMENT_ID,
+      ),
+    ).toBe("other");
     expect(
       lastConnectedRoutesFromCatalog(
         setRoutesInCatalog(remembered, ENVIRONMENT_ID, [BEARER_TARGET]),

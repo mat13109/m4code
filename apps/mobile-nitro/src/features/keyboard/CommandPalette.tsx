@@ -1,4 +1,3 @@
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
 import { threadRuntimeCanArchive } from "@t3tools/client-runtime/state/models";
 import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
 import { quietThreadShellList } from "@t3tools/client-runtime/state/threads";
@@ -123,7 +122,6 @@ const ACTION_ICONS: Readonly<Record<string, string>> = {
   terminal: "terminal",
   review: "doc.plaintext",
   copyThreadReference: "link",
-  shareWithGuest: "person.badge.plus",
   moveWorkspace: "folder",
   toggleSidebar: "sidebar.left",
   toggleInspector: "sidebar.right",
@@ -367,14 +365,6 @@ function OpenCommandPaletteContent() {
     appAtomRegistry.get(serverEnvironment.configValueAtom(triageEnvironmentId))?.environment
       .capabilities.triage === true;
   const canTriage = triagePermitted && triageCapable;
-  const guestSharePermitted = useAtomValue(
-    serverEnvironment.createGuestShare.permissionAtom(activeThreadRef?.environmentId ?? null),
-  );
-  // Selected, so a provider status push that replaces the config leaves the palette alone.
-  const shareWithGuestAllowed = useAtomValue(
-    serverEnvironment.configValueAtom(activeThreadRef?.environmentId ?? null),
-    (config) => canShareWithGuest(guestSharePermitted, config ?? undefined),
-  );
   const canMoveWorkspace = useCanMoveThreadWorkspace(activeThreadRef?.environmentId ?? null);
 
   const contentMatchByKey = useMemo(
@@ -557,15 +547,6 @@ function OpenCommandPaletteContent() {
           run: () => runCommand(command),
         })),
       );
-      if (shareWithGuestAllowed) {
-        actions.push({
-          key: "shareWithGuest",
-          kind: "action",
-          title: m(msg("Share with guest")),
-          searchTerms: ["share", "guest", "invite", "link", "teammate"],
-          run: () => openTabDetail("Chats", "ThreadGuestShare", activeThreadRef),
-        });
-      }
       if (
         canMoveWorkspace &&
         activeThread != null &&
@@ -647,7 +628,6 @@ function OpenCommandPaletteContent() {
     activeThreadRef,
     boringSidebarEnabled,
     canMoveWorkspace,
-    shareWithGuestAllowed,
     canTriage,
     labelByEnvironmentId,
     m,

@@ -378,7 +378,7 @@ it.layer(layerTest)("ThreadSearch", (it) => {
             parent,
             "webhook",
             "assistant",
-            "Run it with https://relay.test/v1/hooks/0123456789abcdef/scheduled-task:7f3a9c1e/whk_secretvalue",
+            "Run it with https://server.test/v1/hooks/0123456789abcdef/scheduled-task:7f3a9c1e/whk_secretvalue",
           ),
           thread(subagent, project, { subagentOf: parent }),
           message(subagent, "subagent", "assistant", "ThreadSearchService renamed"),

@@ -96,10 +96,12 @@ const resourceAttributes = Config.Record(
   Config.orElse(() =>
     Config.String(RESOURCE_ATTRIBUTES).pipe(
       // The value is left out because attributes can carry credentials.
-      Config.map((): ResourceAttributes => ({
-        value: {},
-        warning: `${RESOURCE_ATTRIBUTES} is not a list of percent-encoded key=value pairs and was ignored`,
-      })),
+      Config.map(
+        (): ResourceAttributes => ({
+          value: {},
+          warning: `${RESOURCE_ATTRIBUTES} is not a list of percent-encoded key=value pairs and was ignored`,
+        }),
+      ),
     ),
   ),
   Config.withDefault<ResourceAttributes>({ value: {} }),
@@ -110,7 +112,7 @@ interface Setting<A> {
   readonly warning?: string;
 }
 
-const readOrWarn = <A>(
+const readOrWarn = <A,>(
   name: string,
   parse: (raw: string) => Option.Option<A>,
   warning: string,
@@ -198,7 +200,7 @@ const settings = (prefix: string): Config.Config<Settings> =>
 const isClaimed = (setting: Setting<unknown>) =>
   setting.value !== undefined || setting.warning !== undefined;
 
-const claimed = <A>(own: Setting<A>, generic: Setting<A>) => (isClaimed(own) ? own : generic);
+const claimed = <A,>(own: Setting<A>, generic: Setting<A>) => (isClaimed(own) ? own : generic);
 
 /** Appends the signal's path, keeping the query an intake may take its API key in. */
 const withSignalPath = (signal: OtlpSignalName, base: URL) => {
@@ -342,25 +344,9 @@ export const isCiEnvironment = (env: Readonly<Record<string, string | undefined>
     return value !== undefined && value !== "" && value !== "false" && value !== "0";
   });
 
-/** The cross-tool `DO_NOT_TRACK=1` convention turns off product analytics and relay tracing. */
+/** The cross-tool `DO_NOT_TRACK=1` convention turns off product analytics. */
 export const isDoNotTrackSet = (env: Readonly<Record<string, string | undefined>>) =>
   T3CODE_TRUE.includes(env.DO_NOT_TRACK?.trim().toLowerCase() ?? "");
-
-export const isRelayTracingEnabled = (env: Readonly<Record<string, string | undefined>>) =>
-  Config.all({
-    ...sdkFlags,
-    telemetry: flag("T3CODE_TELEMETRY_ENABLED", T3CODE_TRUE, T3CODE_FALSE, String),
-  }).pipe(
-    Effect.map(
-      ({ telemetry, t3, spec }) =>
-        (telemetry.value ?? !isCiEnvironment(env)) &&
-        !isDoNotTrackSet(env) &&
-        !(t3.value ?? spec.value ?? false),
-    ),
-    Effect.provide(ConfigProvider.layer(ConfigProvider.fromEnvRecord(env))),
-    Effect.orDie,
-    Effect.runSync,
-  );
 
 export type SignalName = "traces" | "metrics" | "logs";
 

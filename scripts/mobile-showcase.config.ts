@@ -90,7 +90,7 @@ const config: ShowcaseConfig = {
       simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max",
       appearance: "dark",
       theme: DEFAULT_SHOWCASE_THEME,
-      scenes: ["thread", "terminal", "review", "threads", "environments", "agent-activity"],
+      scenes: ["thread", "terminal", "review", "threads", "environments"],
       storeAsset: {
         store: "apple",
         directory: "apple/iphone-6.9",
@@ -107,7 +107,7 @@ const config: ShowcaseConfig = {
       simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPhone-14-Plus",
       appearance: "dark",
       theme: DEFAULT_SHOWCASE_THEME,
-      scenes: ["thread", "terminal", "review", "threads", "environments", "agent-activity"],
+      scenes: ["thread", "terminal", "review", "threads", "environments"],
       storeAsset: {
         store: "apple",
         directory: "apple/iphone-6.5",
@@ -117,26 +117,28 @@ const config: ShowcaseConfig = {
         maximumUploadCount: 10,
       },
     },
-    ...(["closed", "open"] as const).map((fold): ShowcaseIosDevice => ({
-      id: `iphone-duo-${fold}`,
-      platform: "ios",
-      simulator: `T3 Showcase iPhone Duo ${fold}`,
-      simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo",
-      appearance: "dark",
-      theme: DEFAULT_SHOWCASE_THEME,
-      orientation: fold === "closed" ? "portrait" : "landscape",
-      fold,
-      // Both poses share one ten-image App Store slot.
-      scenes: ["thread", "terminal", "review", "threads", "environments"],
-      storeAsset: {
-        store: "apple",
-        directory: `apple/iphone-duo-${fold}`,
-        width: fold === "closed" ? 1398 : 2853,
-        height: fold === "closed" ? 2034 : 2007,
-        minimumUploadCount: 1,
-        maximumUploadCount: 5,
-      },
-    })),
+    ...(["closed", "open"] as const).map(
+      (fold): ShowcaseIosDevice => ({
+        id: `iphone-duo-${fold}`,
+        platform: "ios",
+        simulator: `T3 Showcase iPhone Duo ${fold}`,
+        simulatorDeviceType: "com.apple.CoreSimulator.SimDeviceType.iPhone-Duo",
+        appearance: "dark",
+        theme: DEFAULT_SHOWCASE_THEME,
+        orientation: fold === "closed" ? "portrait" : "landscape",
+        fold,
+        // Both poses share one ten-image App Store slot.
+        scenes: ["thread", "terminal", "review", "threads", "environments"],
+        storeAsset: {
+          store: "apple",
+          directory: `apple/iphone-duo-${fold}`,
+          width: fold === "closed" ? 1398 : 2853,
+          height: fold === "closed" ? 2034 : 2007,
+          minimumUploadCount: 1,
+          maximumUploadCount: 5,
+        },
+      }),
+    ),
     {
       id: "ipad-13",
       platform: "ios",
@@ -169,7 +171,7 @@ const config: ShowcaseConfig = {
         height: 1920,
         density: 420,
       },
-      scenes: ["thread", "terminal", "review", "threads", "environments", "agent-activity"],
+      scenes: ["thread", "terminal", "review", "threads", "environments"],
       storeAsset: {
         store: "google-play",
         directory: "google-play/phone",
@@ -192,7 +194,7 @@ const config: ShowcaseConfig = {
         height: 1920,
         density: 288,
       },
-      scenes: ["thread", "terminal", "review", "threads", "environments", "agent-activity"],
+      scenes: ["thread", "terminal", "review", "threads", "environments"],
       storeAsset: {
         store: "google-play",
         directory: "google-play/tablet-7",
@@ -215,7 +217,7 @@ const config: ShowcaseConfig = {
         height: 2560,
         density: 288,
       },
-      scenes: ["thread", "terminal", "review", "threads", "environments", "agent-activity"],
+      scenes: ["thread", "terminal", "review", "threads", "environments"],
       storeAsset: {
         store: "google-play",
         directory: "google-play/tablet-10",

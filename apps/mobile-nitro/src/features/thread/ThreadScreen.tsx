@@ -161,7 +161,6 @@ import {
 } from "./threadInspectorContext.ts";
 import { BackgroundWorkLines } from "./ThreadBackgroundWorkScreen.tsx";
 import { ThreadGuestShareBar, useThreadGuestShare } from "./ThreadGuestShareBar.tsx";
-import { useCanShareWithGuest } from "./ThreadGuestShareScreen.tsx";
 import { ThreadHandoffCard } from "./ThreadHandoffCard.tsx";
 import {
   showThreadHostPressureNote,
@@ -717,7 +716,6 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
         }
       : {}),
   });
-  const canShareWithGuest = useCanShareWithGuest(environmentId);
   const { totalCount: linkedPullRequests, hasOverflow: hasLinkedPullRequestOverflow } =
     gitMenu.linkedPullRequests;
   const childThreadInputs = useAtomValue(environmentThreadShells.childThreadInputsAtom(threadRef));
@@ -844,16 +842,6 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
               msg`${plural({ count: linkedPullRequests }, { other: part`${{ count: linkedPullRequests }} linked` })}`,
             ),
             onPress: () => navigation.push("ThreadPullRequests", threadRef),
-          },
-        ]
-      : []),
-    ...(canShareWithGuest
-      ? [
-          {
-            id: "thread-share-guest",
-            title: m(msg("Share with guest")),
-            icon: "person.badge.plus",
-            onPress: () => navigation.push("ThreadGuestShare", threadRef),
           },
         ]
       : []),

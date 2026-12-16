@@ -21,15 +21,11 @@ Yes.
 
 ## How much does m4code cost?
 
-Nothing. You pay your own model/agent providers. T3 Connect is free for up to 3 connected host machines per account (phones and browsers don't count). You can also self-host or use LAN/Tailscale.
+Nothing. You pay your own model/agent providers.
 
 ## Can I fork or redistribute m4code?
 
 Yes. m4code is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code). The [MIT license](../../LICENSE) covers the source code. T3 Tools, Inc. retains its [original trademarks](../../TRADEMARK.md).
-
-## Can I connect more than 3 machines with T3 Connect?
-
-Yes. Link a paid T3 Chat account from your account menu → **T3 Chat → Link T3 Chat**: T3 Chat Pro raises the limit to 10 machines, and Premier raises it to 100. See [More machines with T3 Chat](./remote-access.md#more-machines-with-t3-chat).
 
 ## Why is my Claude 5-hour limit draining so fast?
 
@@ -37,15 +33,11 @@ Since v0.1.7, Claude in m4code drains your 5-hour limit at the same rate as Clau
 
 ## How do I use m4code remotely?
 
-Your agents run wherever the m4code server runs (desktop, server, or VPS). Run `t3 up` on that machine and connect via T3 Connect, LAN, Tailscale, or [app.t3.codes](https://app.t3.codes). See [Remote access](./remote-access.md).
+Your agents run wherever the m4code server runs (desktop, server, or VPS). Run `t3 up --lan` and `t3 pair` on that machine to pair over LAN or Tailscale. See [Remote access](./remote-access.md).
 
 ## How do I use m4code on my phone?
 
 Build the [mobile client](../../apps/mobile) from source. Mobile access requires a standard server with remote access enabled. The [Windows portable edition](./portable-windows.md) only accepts local connections.
-
-## Why does T3 Connect keep disconnecting?
-
-Open **Settings → Environments**, select the machine, and choose **Details**—the first failed check identifies the cause. See [T3 Connect troubleshooting](./t3-connect-troubleshooting.md). Tailscale also works great as a direct fallback.
 
 ## Will I get banned for using my subscription?
 
@@ -65,7 +57,7 @@ No. m4code focuses on frontier coding agents.
 
 ## Does my code go to T3 servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With T3 Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); T3's relay coordinates the link without proxying your HTTP/WebSocket sessions.
+No. Code and prompts go directly from your machine to your chosen provider.
 
 m4code sends basic product usage events (provider, model, token totals—no prompts or file contents). Disable with `T3CODE_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1`. See [Product usage data](./telemetry.md).
 

@@ -1,25 +1,5 @@
-import ActivityKit
 import Foundation
 import SwiftUI
-
-/// Matches the relay APNs `content-state: { name, props }` schema used by T3 Connect.
-public struct LiveActivityAttributes: ActivityAttributes {
-  public var url: String?
-
-  public struct ContentState: Codable, Hashable, Sendable {
-    public var name: String
-    public var props: String?
-
-    public init(name: String, props: String?) {
-      self.name = name
-      self.props = props
-    }
-  }
-
-  public init(url: String? = nil) {
-    self.url = url
-  }
-}
 
 enum WidgetAppGroup {
   static let suiteName = "group.io.github.mat13109.m4code.nitro"
@@ -51,102 +31,6 @@ enum WidgetAppGroup {
 
 extension String {
   var nilIfEmpty: String? { isEmpty ? nil : self }
-}
-
-// MARK: - Agent Activity Payload
-
-struct AgentActivityRow: Codable, Hashable, Sendable, Identifiable {
-  var environmentId: String
-  var threadId: String
-  var projectTitle: String
-  var threadTitle: String
-  var modelTitle: String
-  var phase: String
-  var status: String
-  var updatedAt: String
-  var deepLink: String
-
-  var id: String { "\(environmentId):\(threadId):\(phase):\(status)" }
-}
-
-struct AgentActivityText: Codable, Hashable, Sendable {
-  var outOfDate: String?
-  var failed: String?
-  var done: String?
-  var workFailed: String?
-  var workCompleted: String?
-  var statusOutOfDate: String?
-  var approval: String?
-  var input: String?
-  var noActiveAgents: String?
-  var activeAgents: [String: String]?
-  var active: [String: String]?
-  var needAttention: [String: String]?
-  var needYou: [String: String]?
-}
-
-struct AgentActivityPayload: Codable, Hashable, Sendable {
-  var text: AgentActivityText?
-  var title: String?
-  var subtitle: String?
-  var activeCount: Int?
-  var updatedAt: String?
-  var activities: [AgentActivityRow]?
-}
-
-enum AgentPhaseStyle {
-  static func priority(_ phase: String) -> Int {
-    switch phase {
-    case "waiting_for_approval", "waiting_for_input": return 0
-    case "failed": return 1
-    case "running", "starting": return 2
-    default: return 3
-    }
-  }
-
-  static func symbol(_ phase: String) -> String {
-    switch phase {
-    case "waiting_for_approval": return "exclamationmark.circle.fill"
-    case "waiting_for_input": return "questionmark.circle.fill"
-    case "failed": return "xmark.octagon.fill"
-    case "completed": return "checkmark.circle.fill"
-    case "starting": return "circle.dotted"
-    case "stale": return "clock.arrow.circlepath"
-    default: return "circle.dashed"
-    }
-  }
-
-  static func color(
-    _ phase: String?,
-    colorScheme: ColorScheme,
-    monochrome: Bool,
-    isLuminanceReduced: Bool = false
-  ) -> Color {
-    if isLuminanceReduced { return .secondary }
-    if monochrome { return .primary }
-    let light = colorScheme == .light
-    switch phase {
-    case "waiting_for_approval": return Color(hex: light ? "#d97706" : "#fcd34d")
-    case "waiting_for_input": return Color(hex: light ? "#4f46e5" : "#a5b4fc")
-    case "failed": return Color(hex: light ? "#dc2626" : "#fca5a5")
-    case "completed": return Color(hex: light ? "#059669" : "#6ee7b7")
-    case "stale": return .secondary
-    default: return Color(hex: light ? "#0284c7" : "#7dd3fc")
-    }
-  }
-
-  static func staleRows(
-    _ rows: [AgentActivityRow],
-    outOfDateLabel: String
-  ) -> [AgentActivityRow] {
-    rows.map { row in
-      if row.phase == "completed" || row.phase == "failed" { return row }
-      var copy = row
-      copy.phase = "stale"
-      copy.status = outOfDateLabel
-      return copy
-    }
-  }
 }
 
 // MARK: - Subscription Usage Payload
