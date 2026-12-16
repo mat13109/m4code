@@ -436,6 +436,12 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "thread-list-position",
+    title: msg("Thread list position"),
+    to: "/settings/appearance",
+    searchTerms: [msg("sidebar left right side layout move")],
+  },
+  {
     id: "sidebar-row-layout",
     title: msg("Sidebar thread rows"),
     to: "/settings/appearance",
