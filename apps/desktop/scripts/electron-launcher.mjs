@@ -13,10 +13,10 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-const APP_DISPLAY_NAME = isDevelopment ? "T3 Code (Dev)" : "T3 Code (Beta)";
+const APP_DISPLAY_NAME = isDevelopment ? "m4code (Dev)" : "m4code (Beta)";
 const APP_BUNDLE_ID = isDevelopment
-  ? `com.t3tools.t3code.dev.${devBundleIdSuffix || "local"}`
-  : "com.t3tools.t3code";
+  ? `io.github.mat13109.m4code.dev.${devBundleIdSuffix || "local"}`
+  : "io.github.mat13109.m4code";
 const APP_PROTOCOL_SCHEMES = isDevelopment ? ["t3code-dev"] : ["t3code"];
 const LAUNCHER_VERSION = 21;
 const developmentMacIconPngPath = NodePath.join(
@@ -268,10 +268,10 @@ function resolveMacBundleInfoPlistStrings(executableName) {
     CFBundleExecutable: executableName,
     CFBundleIconFile: "icon.icns",
     NSScreenCaptureUsageDescription:
-      "T3 Code uses screen access for window snapshots and to start chat minimap audio sync. Sync stops video immediately.",
+      "m4code uses screen access for window snapshots and to start chat minimap audio sync. Sync stops video immediately.",
     NSAudioCaptureUsageDescription:
       "The chat minimap reacts to system audio, including calls and alerts. Audio stays on this Mac and is never saved.",
-    NSDocumentsFolderUsageDescription: "T3 Code reads project files you open in the desktop app.",
+    NSDocumentsFolderUsageDescription: "m4code reads project files you open in the desktop app.",
   };
 }
 

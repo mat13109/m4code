@@ -1,5 +1,6 @@
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 
+import { MOBILE_APP_URL } from "../../branding";
 import { AndroidIcon, AppleIcon } from "../Icons";
 import { Button } from "../ui/button";
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../ui/popover";
@@ -10,14 +11,14 @@ import { useSearchableSetting } from "./settingsSearch";
 const stores = [
   {
     label: msg("iPhone and iPad"),
-    store: "App Store",
-    url: "https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824",
+    store: "GitHub",
+    url: MOBILE_APP_URL,
     Icon: AppleIcon,
   },
   {
     label: "Android",
-    store: "Google Play",
-    url: "https://play.google.com/store/apps/details?id=com.t3tools.t3code",
+    store: "GitHub",
+    url: MOBILE_APP_URL,
     Icon: AndroidIcon,
   },
 ];
@@ -33,7 +34,7 @@ export function MobileAppSettingsRow() {
       control={
         <div className="flex items-center gap-2">
           {stores.map(({ label, store, url, Icon }) => (
-            <Popover key={store}>
+            <Popover key={m(label)}>
               <PopoverTrigger render={<Button size="sm" variant="outline" />}>
                 <Icon />
                 {m(label)}

@@ -477,7 +477,7 @@ export const make = Effect.gen(function* () {
       if (environment.platform === "darwin") syncMacosWindowButtons(popout);
     }
     // App zoom propagates to guests; restore each preview's own zoom.
-    if (!environment.portable) yield* previewManager.reapplyZoom();
+    yield* previewManager.reapplyZoom();
   });
 
   const createWindow = Effect.fn("desktop.window.createWindow")(function* (): Effect.fn.Return<
@@ -485,7 +485,7 @@ export const make = Effect.gen(function* () {
     DesktopWindowError
   > {
     if (yield* Ref.get(desktopState.quitting)) return Option.none();
-    if (!environment.portable) yield* previewManager.getBrowserSession();
+    yield* previewManager.getBrowserSession();
     const applicationUrl = getDesktopUrl(environment.isDevelopment);
     const iconPaths = yield* assets.iconPaths;
     const iconOption = getIconOption(iconPaths, environment.platform);
@@ -532,7 +532,7 @@ export const make = Effect.gen(function* () {
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
-        webviewTag: !environment.portable,
+        webviewTag: true,
         devTools: !environment.portable,
         ...(environment.portable ? { additionalArguments: ["--t3code-portable"] } : {}),
         // Guest fullscreen propagates to the embedder; both must opt out to keep it inside the webview.
@@ -655,7 +655,7 @@ export const make = Effect.gen(function* () {
     );
     flushMainWindowBounds = flushBoundsPersist;
 
-    if (!environment.portable) yield* previewManager.setMainWindow(window);
+    yield* previewManager.setMainWindow(window);
     if (yield* Ref.get(desktopState.quitting)) {
       yield* electronWindow.destroyAll;
       return Option.none();
@@ -665,7 +665,6 @@ export const make = Effect.gen(function* () {
     });
     window.webContents.on("will-attach-webview", (event, webPreferences, params) => {
       if (
-        environment.portable ||
         typeof params.partition !== "string" ||
         !previewManager.isBrowserPartition(params.partition)
       ) {

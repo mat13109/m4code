@@ -23,7 +23,6 @@ import {
   DEFAULT_BROWSER_VIEWPORT,
   DEFAULT_PREVIEW_APPEARANCE,
   DEFAULT_PREVIEW_ZOOM_FACTOR,
-  DEFAULT_SERVER_SETTINGS,
   FILL_PREVIEW_VIEWPORT,
   PREVIEW_VIEWPORT_MAX_AREA,
   PREVIEW_VIEWPORT_MAX_DIMENSION,
@@ -63,6 +62,7 @@ import {
   deviceHubReadiness,
 } from "~/components/device/DeviceSetup";
 import { isElectron } from "../../env";
+import { DEFAULT_AGENT_BROWSER_ACCESS } from "./SettingsPanels.logic";
 
 import { Badge } from "../ui/badge";
 import {
@@ -691,7 +691,7 @@ function BrowserRecordingFrameRateSetting({ disabled }: { readonly disabled: boo
 
 const LINK_TARGET_LABELS: Readonly<Record<BrowserLinkTarget, string>> = {
   system: msg("Your default browser"),
-  app: "T3 Code",
+  app: "m4code",
 };
 
 function BrowserLinkTargetSetting({ disabled }: { readonly disabled: boolean }) {
@@ -839,11 +839,11 @@ export function PullRequestLinksOpenInAppSetting() {
   return (
     <SettingsRow
       {...searchableSetting("pull-request-links-open-in-app")}
-      description={gt`Clicking a pull request link opens it in T3 Code. Turn off to open pull request links like any other link, on your git host.`}
+      description={gt`Clicking a pull request link opens it in m4code. Turn off to open pull request links like any other link, on your git host.`}
       resetAction={
         openInApp ? null : (
           <SettingResetButton
-            ariaLabel={gt`Reset open pull requests in T3 Code to default`}
+            ariaLabel={gt`Reset open pull requests in m4code to default`}
             onClick={() => updateSettings({ pullRequestLinksOpenInApp: true })}
           />
         )
@@ -854,7 +854,7 @@ export function PullRequestLinksOpenInAppSetting() {
           onCheckedChange={(checked) =>
             updateSettings({ pullRequestLinksOpenInApp: Boolean(checked) })
           }
-          aria-label={gt`Open pull requests in T3 Code`}
+          aria-label={gt`Open pull requests in m4code`}
         />
       }
     />
@@ -1113,12 +1113,12 @@ function AgentBrowserAccessSetting() {
           : gt`Allow agents to use the shared browser. Projects can override it.`
       }
       resetAction={
-        settings.enableAgentBrowserAccess !== DEFAULT_SERVER_SETTINGS.enableAgentBrowserAccess ? (
+        settings.enableAgentBrowserAccess !== DEFAULT_AGENT_BROWSER_ACCESS ? (
           <SettingResetButton
             ariaLabel={gt`Reset default browser access to default`}
             onClick={() =>
               updateSettings({
-                enableAgentBrowserAccess: DEFAULT_SERVER_SETTINGS.enableAgentBrowserAccess,
+                enableAgentBrowserAccess: DEFAULT_AGENT_BROWSER_ACCESS,
               })
             }
           />

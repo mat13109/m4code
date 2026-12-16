@@ -614,5 +614,4 @@ const bridge: DesktopBridge = {
     },
   },
 };
-if (portable) delete bridge.preview;
 contextBridge.exposeInMainWorld("desktopBridge", bridge);

@@ -2,15 +2,16 @@ import type { Messages } from "./en";
 
 export const sv: Messages = {
   layout: {
-    defaultTitle: "T3 Code",
-    defaultDescription: "T3 Code. Kontrollpanelen med öppen källkod för kodagenter.",
+    forkNotice: "Inofficiell fork av T3 Code",
+    defaultTitle: "m4code",
+    defaultDescription: "m4code. Kontrollpanelen med öppen källkod för kodagenter.",
     socialImageAlt:
-      "T3 Code: kontrollpanelen med öppen källkod för kodagenter, med Claude Code, Codex, OpenCode, Grok Build, Muse Code och Antigravity.",
-    homeLabel: "T3 Codes startsida",
+      "m4code: kontrollpanelen med öppen källkod för kodagenter, med Claude Code, Codex, OpenCode, Grok Build, Muse Code och Antigravity.",
+    homeLabel: "m4codes startsida",
     docs: "Dokumentation",
     webApp: "Webbapp",
     download: "Ladda ned",
-    starsLabel: "Ge T3 Code en stjärna på GitHub, {stars} stjärnor",
+    starsLabel: "Ge m4code en stjärna på GitHub, {stars} stjärnor",
     githubStars: "{stars} GitHub-stjärnor",
     language: "Språk",
     mitLicensed: "MIT-licensierad",
@@ -21,8 +22,8 @@ export const sv: Messages = {
     security: "Säkerhet",
   },
   home: {
-    title: "T3 Code | Kontrollpanelen med öppen källkod för kodagenter",
-    description: "T3 Code. Kontrollpanelen med öppen källkod för kodagenter.",
+    title: "m4code | Kontrollpanelen med öppen källkod för kodagenter",
+    description: "m4code. Kontrollpanelen med öppen källkod för kodagenter.",
     heroTitle: ["Kontrollpanelen", "med öppen källkod", "för kodagenter."],
     heroSub:
       "Styr Claude Code, Codex, Antigravity, OpenCode, Grok Build och Muse Code från ett och samma ställe. Använd ditt eget abonnemang. Forka hela grejen.",
@@ -33,14 +34,14 @@ export const sv: Messages = {
     downloadForAndroid: "Ladda ned för Android",
     sourceLink: "Sno koden (lagligt)",
     alsoOnPhone: "På mobilen:",
-    screenshotAlt: "T3 Code kör subagenter från Claude, Codex, Muse och Gemini i samma tråd",
+    screenshotAlt: "Ny tråd i skrivbordsappen m4code",
     endorsementsTitle: "Tolererat av över {users} utvecklare",
     endorsementsSub: "Några har till och med tweetat om det.",
     endorsementsLabel: "Omdömen från utvecklare",
     readPost: "Läs inlägget från {handle} på X",
     harnessTitle: "Ta med eget abonnemang",
     harnessBody:
-      "T3 Code säljer inte vidare tokens. Anslut Claude Code, Codex, Antigravity, OpenCode, Grok Build eller Muse Code med de inloggningsuppgifter du redan har. Vi orkestrerar dem, du behåller ditt abonnemang.",
+      "m4code säljer inte vidare tokens. Anslut Claude Code, Codex, Antigravity, OpenCode, Grok Build eller Muse Code med de inloggningsuppgifter du redan har. Vi orkestrerar dem, du behåller ditt abonnemang.",
     googleSignIn: "Inloggning med Google",
     harnessPoints: [
       "Inga vidaresålda nycklar. Inga kvottak.",
@@ -48,7 +49,7 @@ export const sv: Messages = {
       "Nya agenter tillkommer varje vecka.",
     ],
     gitVisualLabel:
-      "Illustration av Git-flödet i T3 Code: granska en diff, committa och pusha ändringar och öppna en pull request.",
+      "Illustration av Git-flödet i m4code: granska en diff, committa och pusha ändringar och öppna en pull request.",
     prReady: "Klar",
     prCommits: "3 commits",
     viewDiff: "Visa diff",
@@ -77,15 +78,14 @@ export const sv: Messages = {
     browseSource: "Visa källkoden",
     ctaTitle: "Dina agenter förtjänar bättre än en terminal.",
     ctaSub:
-      "T3 Code är gratis, har öppen källkod och är snabbt. Installera det, anslut det abonnemang du redan betalar för och låt dina agenter sätta igång.",
+      "m4code är gratis, har öppen källkod och är snabbt. Installera det, anslut det abonnemang du redan betalar för och låt dina agenter sätta igång.",
     otherPlatforms: "Andra plattformar",
   },
   download: {
-    title: "Ladda ned T3 Code för macOS, Windows och Linux | T3 Code",
-    description:
-      "Ladda ned den officiella skrivbordsappen T3 Code för macOS, Windows eller Linux, eller hämta apparna för iOS och Android. t3.codes är den enda officiella webbplatsen för nedladdning.",
+    title: "Ladda ned m4code för macOS, Windows och Linux | m4code",
+    description: "Hämta skrivbordsversioner och källkod för m4code på GitHub.",
     breadcrumb: "Ladda ned",
-    heading: "Ladda ned T3 Code",
+    heading: "Ladda ned m4code",
     channelLabel: "Releasekanal",
     stable: "Stable",
     nightly: "Nightly",

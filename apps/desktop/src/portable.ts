@@ -5,7 +5,8 @@ import { app } from "electron";
 import { allowPortableRequest, restrictPortableSockets } from "@t3tools/shared/portableNetwork";
 
 const data = NodePath.join(NodePath.dirname(process.execPath), "data");
-const profile = NodePath.join(data, "t3code-v2");
+const priorProfile = NodePath.join(data, "t3code-v2");
+const profile = NodeFS.existsSync(priorProfile) ? priorProfile : NodePath.join(data, "m4code-v2");
 const temp = NodePath.join(data, "tmp");
 const logs = NodePath.join(data, "userdata", "logs");
 const dumps = NodePath.join(data, "crashes");

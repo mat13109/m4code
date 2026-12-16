@@ -1,35 +1,39 @@
 <p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
+  <img src="./assets/prod/m4-web-icon-192x192.png" width="96" height="96" alt="m4" />
 </p>
 
-<h1 align="center">T3 Code</h1>
+<h1 align="center">m4code</h1>
 
-<p align="center">The open-source control plane for coding agents.</p>
+<p align="center">A portable Windows desktop for working with OpenCode.</p>
 
-# M4 sauce
+**m4code is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) maintained by [mat13109](https://github.com/mat13109).** It is independent of T3 Tools, Inc. and has no affiliation with or endorsement from that company.
+
+## M4 sauce
+
 - [x] Thread list on the right
 - [x] Portable Windows build
 - [x] No telemetry by default
 - [x] Thread detail panel off
 
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
-</p>
+## Windows portable edition
 
-T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+Extract the entire x64 ZIP to a writable private folder. Launch `m4code.exe`. The app keeps settings, chats, logs, caches and its Electron profile in `data` beside the executable. Close the app before moving the folder. When upgrading, keep the existing `data` directory.
 
-It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+The portable build uses a local OpenCode process, restricts the app to loopback, and disables telemetry, updates, sharing and remote connections. The embedded browser can preview loopback pages. Agent browser access defaults to off and can be changed in **Settings → Browser**. OpenCode, terminal commands, and other child programs have their own network access. Configure your approved provider and enforce the network rules described in the [Windows portable guide](./docs/user/portable-windows.md) before opening a project.
 
-## What you get
+## Build from source
 
-- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.
-- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
-- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).
-- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
-- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
-- **Open.** Source code is MIT licensed. If you don't like something, fork it under your own branding (see [Trademarks and forks](#trademarks-and-forks)).
+Use the Node.js version pinned in [package.json](./package.json) and Vite+.
+
+```sh
+git clone https://github.com/mat13109/m4code.git
+cd m4code
+vp install
+vp run dist:desktop:win:portable --output-dir release/portable
+```
+
+The archive is named `m4code-portable-<version>-x64.zip`. Only this target enables the portable restrictions. Other targets and the [general documentation](./docs/README.md) include features that are unavailable in this edition.
+
+## License
+
+The source is available under the [MIT license](./LICENSE). The original authors retain their copyright and [trademarks](./TRADEMARK.md).

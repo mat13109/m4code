@@ -3,12 +3,14 @@ import * as NodeNet from "node:net";
 const isLoopback = (host: unknown) =>
   host === "127.0.0.1" || host === "::1" || host === "localhost";
 
-export function allowPortableRequest(raw: string, resourceType: string): boolean {
+export function allowPortableRequest(raw: string, resourceType: string, preview = false): boolean {
   const url = URL.parse(raw);
-  if (!url || resourceType === "subFrame") return false;
-  if (url.protocol === "t3code:") return url.host === "app";
+  if (!url) return false;
+  const frame = resourceType === "mainFrame" || resourceType === "subFrame";
+  if (url.protocol === "t3code:")
+    return !preview && resourceType !== "subFrame" && url.host === "app";
   if (raw === "about:blank") return true;
-  if (resourceType === "mainFrame") return false;
+  if (frame && (!preview || (url.protocol !== "http:" && url.protocol !== "https:"))) return false;
   switch (url.protocol) {
     case "http:":
     case "https:":
@@ -44,7 +46,7 @@ function localArguments(args: unknown[]): unknown[] | undefined {
   return [first, second === "::1" ? "::1" : "127.0.0.1", callback];
 }
 
-/** Applies only to T3's Node processes. OpenCode connects to its provider in a separate process. */
+/** Applies only to m4code's Node processes. OpenCode connects to its provider in a separate process. */
 export function restrictPortableSockets(): void {
   NodeNet.Socket.prototype.connect = new Proxy(NodeNet.Socket.prototype.connect, {
     apply(connect, socket: NodeNet.Socket, args: unknown[]) {

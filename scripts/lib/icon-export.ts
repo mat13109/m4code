@@ -7,7 +7,7 @@ export interface PngIconImage {
   readonly contents: Buffer;
 }
 
-export function readPngDimensions(contents: Buffer): {
+function readPngDimensions(contents: Buffer): {
   readonly width: number;
   readonly height: number;
 } {
@@ -16,7 +16,7 @@ export function readPngDimensions(contents: Buffer): {
     !contents.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE) ||
     contents.toString("ascii", 12, 16) !== "IHDR"
   ) {
-    throw new Error("Icon Composer produced an invalid PNG.");
+    throw new Error("Invalid PNG in icon.");
   }
 
   return {
@@ -38,8 +38,9 @@ export function encodePngIco(images: ReadonlyArray<PngIconImage>): Buffer {
     if (seenSizes.has(image.size)) {
       throw new Error(`ICO rendition size ${image.size} was provided more than once.`);
     }
-    if (image.contents.length === 0) {
-      throw new Error(`ICO rendition ${image.size}x${image.size} is empty.`);
+    const { width, height } = readPngDimensions(image.contents);
+    if (width !== image.size || height !== image.size) {
+      throw new Error(`ICO rendition ${image.size}x${image.size} has unexpected dimensions.`);
     }
     seenSizes.add(image.size);
   }

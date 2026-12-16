@@ -75,7 +75,7 @@ import {
   useState,
 } from "react";
 
-import { isElectron, isPortable } from "~/env";
+import { isElectron } from "~/env";
 import type { DesktopPreviewOverlay } from "~/previewStateStore";
 import { linkedThreadTitle } from "~/linkedThreadSurface";
 import { isPreviewFileSurface, type RightPanelSurface } from "~/rightPanelStore";
@@ -218,7 +218,7 @@ function shouldOpenDefaultBrowserProfileFromMenuClick(pointerType: string | unde
 }
 
 const SURFACE_DISABLED_REASONS = {
-  browser: msg("Browser previews are only available in the T3 Code desktop app."),
+  browser: msg("Browser previews are only available in the m4code desktop app."),
   terminal: msg("Terminal surfaces are only available from a project thread."),
   files: msg("Files are only available when a project is open."),
   diff: msg("Diff is only available for server threads in Git repositories."),
@@ -397,18 +397,14 @@ function RightPanelEmptyState(props: {
   const [highlight, setHighlight] = useState(-1);
 
   const actions = [
-    ...(isPortable
-      ? []
-      : [
-          {
-            label: msg("Browser"),
-            icon: Globe2,
-            shortcut: "B",
-            available: props.browserAvailable,
-            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.browser),
-            onClick: props.onAddBrowser,
-          },
-        ]),
+    {
+      label: msg("Browser"),
+      icon: Globe2,
+      shortcut: "B",
+      available: props.browserAvailable,
+      disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.browser),
+      onClick: props.onAddBrowser,
+    },
     {
       label: msg("Terminal"),
       icon: TerminalSquare,
@@ -1364,18 +1360,14 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
   };
 
   const addSurfaceActions = [
-    ...(isPortable
-      ? []
-      : [
-          {
-            label: msg("Browser"),
-            icon: Globe2,
-            shortcut: "B",
-            available: props.browserAvailable,
-            disabledReason: messages(SURFACE_DISABLED_REASONS.browser),
-            onClick: props.onAddBrowser,
-          },
-        ]),
+    {
+      label: msg("Browser"),
+      icon: Globe2,
+      shortcut: "B",
+      available: props.browserAvailable,
+      disabledReason: messages(SURFACE_DISABLED_REASONS.browser),
+      onClick: props.onAddBrowser,
+    },
     {
       label: msg("Terminal"),
       icon: TerminalSquare,

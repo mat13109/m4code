@@ -1,4 +1,3 @@
-import { isPortable } from "~/env";
 import { AuthPreviewOperateScope, type EnvironmentId } from "@t3tools/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 import { msg, mSource, type M } from "gt-react";
@@ -190,7 +189,6 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
         startNewLocal(event);
       },
       "preview.toggle": (event) => {
-        if (isPortable) return false;
         claim(event);
         const threadRef = readRouteThreadRef();
         if (!threadRef || (!canOperatePreview(threadRef.environmentId) && !readPreviewOpen())) {
@@ -201,7 +199,7 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
             stackedThreadToast({
               type: "info",
               title: m(msg("Preview is desktop-only")),
-              description: m(msg("Open T3 Code in the desktop app to use the in-app preview.")),
+              description: m(msg("Open m4code in the desktop app to use the in-app preview.")),
             }),
           );
           return;

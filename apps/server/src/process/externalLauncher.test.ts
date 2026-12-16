@@ -312,7 +312,7 @@ it.effect.skipIf(windowsHost)(
       const codePath = path.join(binDir, "code");
       yield* fileSystem.writeFileString(codePath, "#!/bin/sh\n");
       yield* fileSystem.chmod(codePath, 0o755);
-      const appDir = "/tmp/.mount_T3-CodeAbc";
+      const appDir = "/tmp/.mount_m4codeAbc";
 
       const spawned: ChildProcess.StandardCommand[] = [];
       yield* Effect.gen(function* () {
@@ -330,9 +330,9 @@ it.effect.skipIf(windowsHost)(
         Effect.provideService(HostProcess.Environment, {
           PATH: `${appDir}/usr/bin:${binDir}`,
           DISPLAY: ":0",
-          APPIMAGE: "/home/user/T3-Code.AppImage",
+          APPIMAGE: "/home/user/m4code.AppImage",
           APPDIR: appDir,
-          ARGV0: "/home/user/T3-Code.AppImage",
+          ARGV0: "/home/user/m4code.AppImage",
           OWD: "/home/user",
         }),
       );

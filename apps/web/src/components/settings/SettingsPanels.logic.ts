@@ -23,6 +23,7 @@ import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import { mSource, msg } from "gt-react";
 
+import { isPortable } from "../../env";
 import type { MessageResolver } from "../../i18n/messages";
 
 export function isProjectGroupingEnabled(mode: SidebarProjectGroupingMode): boolean {
@@ -146,6 +147,9 @@ function isSamePreviewViewport(
     : true;
 }
 
+export const DEFAULT_AGENT_BROWSER_ACCESS =
+  !isPortable && DEFAULT_UNIFIED_SETTINGS.enableAgentBrowserAccess;
+
 export function getChangedBrowserSettingLabels(
   settings: BrowserDefaultSettings,
   resolve: MessageResolver = mSource,
@@ -180,7 +184,7 @@ export function getChangedBrowserSettingLabels(
       ? [resolve(msg("Floating preview"))]
       : []),
     ...(settings.pullRequestLinksOpenInApp !== DEFAULT_UNIFIED_SETTINGS.pullRequestLinksOpenInApp
-      ? [resolve(msg("Open pull requests in T3 Code"))]
+      ? [resolve(msg("Open pull requests in m4code"))]
       : []),
   ];
 }

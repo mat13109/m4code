@@ -22,6 +22,26 @@ it("allows only the app as a page and loopback as its network transport", () => 
   }
 });
 
+it("allows loopback pages only in the embedded preview partition", () => {
+  for (const resource of ["mainFrame", "subFrame"]) {
+    for (const url of ["http://localhost:3000", "http://127.0.0.1:8000", "https://[::1]:4000"]) {
+      expect(allowPortableRequest(url, resource)).toBe(false);
+      expect(allowPortableRequest(url, resource, true)).toBe(true);
+    }
+    for (const url of [
+      "https://example.com",
+      "http://localhost.example.com",
+      "file:///C:/test",
+      "t3code://app/",
+      "data:text/html,test",
+    ]) {
+      expect(allowPortableRequest(url, resource, true)).toBe(false);
+    }
+  }
+  expect(allowPortableRequest("https://example.com/script.js", "script", true)).toBe(false);
+  expect(allowPortableRequest("wss://example.com", "webSocket", true)).toBe(false);
+});
+
 it("blocks Node connections before DNS and pins localhost even with a custom resolver", async () => {
   const original = NodeNet.Socket.prototype.connect;
   await using server = NodeNet.createServer((socket) => socket.end());

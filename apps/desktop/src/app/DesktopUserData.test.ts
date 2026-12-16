@@ -14,7 +14,7 @@ it.effect.each(["t3code", "T3 Code (Alpha)"])(
       const path = yield* Path.Path;
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "t3-v2-profile-" });
       const source = path.join(directory, sourceName);
-      const destination = path.join(directory, "t3code-v2");
+      const destination = path.join(directory, "m4code-v2");
       const state = '{"os_crypt":{"encrypted_key":"test-encrypted-key"}}';
       yield* fs.makeDirectory(path.join(directory, "T3 Code (Alpha)"), { recursive: true });
       yield* fs.makeDirectory(path.join(source, "IndexedDB"), { recursive: true });
@@ -39,6 +39,24 @@ it.effect.each(["t3code", "T3 Code (Alpha)"])(
         "existing V2 state",
       );
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+it.effect("uses the existing portable profile in place when upgrading to m4code", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const appDataDirectory = yield* fs.makeTempDirectoryScoped();
+    const input = {
+      appDataDirectory,
+      portable: true,
+      isDevelopment: false,
+      platform: "win32",
+    } as const;
+    assert.equal(yield* resolveUserDataPath(input), path.join(appDataDirectory, "m4code-v2"));
+    const existing = path.join(appDataDirectory, "t3code-v2");
+    yield* fs.makeDirectory(existing);
+    assert.equal(yield* resolveUserDataPath(input), existing);
+  }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
 
 const gpuCacheDirectories = [

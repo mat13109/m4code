@@ -1,4 +1,3 @@
-import { isPortable } from "~/env";
 import { useAtomValue } from "@effect/atom-react";
 import { threadKey } from "@t3tools/client-runtime/state/entities";
 import type { KeybindingCommand, ScopedThreadRef } from "@t3tools/contracts";
@@ -88,7 +87,6 @@ function startPopoutWindow(view: Window): () => void {
   // The main window's handler acts on the thread of its route. This window's panel hears the
   // action instead, and checks what the user may do.
   commands["preview.toggle"] = (event) => {
-    if (isPortable) return false;
     event.preventDefault();
     event.stopPropagation();
     dispatchPreviewAction("toggle-panel", view);

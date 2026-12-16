@@ -54,7 +54,8 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
       assert.deepEqual(policy.summary?.limits?.providers?.allowedDrivers, [driver]);
       assert.equal(policy.summary?.limits?.telemetry, false);
       assert.equal(policy.summary?.limits?.updates?.mode, "off");
-      assert.isFalse(settings.enableAgentBrowserAccess);
+      assert.isFalse(policy.settings.defaults.enableAgentBrowserAccess);
+      assert.isTrue(settings.enableAgentBrowserAccess);
       assert.isFalse(settings.enableProviderUpdateChecks);
       assert.isTrue(settings.providerInstances[id]?.enabled);
       assert.notProperty(settings.providerInstances[id]?.config ?? {}, "serverUrl");

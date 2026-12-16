@@ -187,10 +187,14 @@ function normalizeReplayFrame(value: unknown): unknown {
   ) {
     const params = normalized.params as Record<string, unknown>;
     if (typeof params.clientInfo === "object" && params.clientInfo !== null) {
+      const clientInfo = params.clientInfo as Record<string, unknown>;
+      // Recordings from before the fork use the original client identity.
+      const legacyClient = clientInfo.name === "T3 Code" && clientInfo.title === "T3 Code";
       normalized.params = {
         ...params,
         clientInfo: {
-          ...(params.clientInfo as Record<string, unknown>),
+          ...clientInfo,
+          ...(legacyClient ? { name: "m4code", title: "m4code" } : {}),
           version: "<ignored>",
         },
       };

@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/monorepo",
+  "name": "m4code",
   "private": true,
   "type": "module",
   "scripts": {

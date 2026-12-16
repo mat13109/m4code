@@ -1,4 +1,5 @@
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { allowPortableRequest } from "@t3tools/shared/portableNetwork";
 import type { Certificate, Session, WebContents } from "electron";
 import { app, BrowserWindow, session, systemPreferences } from "electron";
 import { msg } from "gt-i18n";
@@ -196,10 +197,10 @@ const mediaRequestMessage = (devices: ReadonlyArray<MediaDevice>, origin: string
 
 const mediaBlockedMessage = (devices: ReadonlyArray<MediaDevice>): string =>
   devices.length === 2
-    ? m(msg("macOS blocked T3 Code from using your camera and microphone"))
+    ? m(msg("macOS blocked m4code from using your camera and microphone"))
     : devices[0] === "microphone"
-      ? m(msg("macOS blocked T3 Code from using your microphone"))
-      : m(msg("macOS blocked T3 Code from using your camera"));
+      ? m(msg("macOS blocked m4code from using your microphone"))
+      : m(msg("macOS blocked m4code from using your camera"));
 
 /**
  * macOS gates capture devices per app and lists an app under Privacy & Security
@@ -359,6 +360,7 @@ export const make = Effect.gen(function* BrowserSessionMake() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const platform = yield* HostProcess.Platform;
+  const portable = yield* HostProcess.isPortable;
   const runFork = Effect.runForkWith(yield* Effect.context<never>());
   // One prompt at a time, so a page cannot stack dialogs by looping a deep link.
   let permissionPromptOpen = false;
@@ -597,7 +599,7 @@ ${{ url: truncateForPrompt(url) }}`),
                           m(msg`Could not trust the certificate for ${{ host }}`),
                           m(
                             msg(
-                              "T3 Code could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
+                              "m4code could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
                             ),
                           ),
                         ),
@@ -720,8 +722,13 @@ ${{ url: truncateForPrompt(url) }}`),
             app.userAgentFallback = previewUserAgent;
           }
           const browserSession = session.fromPartition(partition);
-          // Each session has its own dictionaries; the app window's follow the OS the same way.
-          if (platform !== "darwin") {
+          if (portable) {
+            // Only preview partitions may navigate to local HTTP pages. Keep the application session isolated.
+            browserSession.webRequest.onBeforeRequest(({ url, resourceType }, callback) => {
+              callback({ cancel: !allowPortableRequest(url, resourceType, true) });
+            });
+          } else if (platform !== "darwin") {
+            // Each session has its own dictionaries, just like the app window.
             const spellCheckerLanguages = resolveSpellCheckerLanguages(
               browserSession.getSpellCheckerLanguages(),
               preferredSystemLanguages,
@@ -819,7 +826,7 @@ ${{ url: truncateForPrompt(url) }}`),
                             message: mediaBlockedMessage(blocked),
                             detail: m(
                               msg(
-                                "Allow T3 Code in System Settings › Privacy & Security, then restart T3 Code.",
+                                "Allow m4code in System Settings › Privacy & Security, then restart m4code.",
                               ),
                             ),
                           },

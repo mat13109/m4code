@@ -1720,7 +1720,7 @@ function ChatsContent() {
       {focused ? null : <HiddenInboxObserver searching={searching} />}
       <NavigationBar
         title={{
-          text: "T3 Code",
+          text: "m4code",
           brand: true,
           ...(connectionStatus === null
             ? {}
