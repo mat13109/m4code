@@ -1,3 +1,4 @@
+import { isPortable } from "~/env";
 import { AuthPreviewOperateScope, type EnvironmentId } from "@t3tools/contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 import { msg, mSource, type M } from "gt-react";
@@ -189,6 +190,7 @@ export function installChatRouteCommands(router: AnyRouter, m: M = mSource): () 
         startNewLocal(event);
       },
       "preview.toggle": (event) => {
+        if (isPortable) return false;
         claim(event);
         const threadRef = readRouteThreadRef();
         if (!threadRef || (!canOperatePreview(threadRef.environmentId) && !readPreviewOpen())) {

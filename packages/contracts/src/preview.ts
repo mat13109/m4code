@@ -430,7 +430,17 @@ export class PreviewClearProfileError extends Schema.TaggedError<PreviewClearPro
   }
 }
 
+export class PreviewDisabledError extends Schema.TaggedError<PreviewDisabledError>()(
+  "PreviewDisabledError",
+  {},
+) {
+  override get message() {
+    return "Browsing is disabled in portable mode.";
+  }
+}
+
 export const PreviewError = Schema.Union([
+  PreviewDisabledError,
   PreviewSessionLookupError,
   PreviewInvalidUrlError,
   PreviewControlRequiredError,

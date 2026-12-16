@@ -4,6 +4,7 @@ import type {
   SourceControlDriverInstance,
 } from "@t3tools/source-control-core/server/driver";
 import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -64,6 +65,7 @@ export const DriverLoaders = Context.Reference<Readonly<Record<string, DriverImp
 
 /** @public */
 export const make = Effect.gen(function* () {
+  if (yield* HostProcess.isPortable) return fromInstances([]);
   const driverLoaders = yield* DriverLoaders;
   const serverScope = yield* Effect.scope;
   const loaded = new Map<SourceControlProviderKind, SourceControlDriverInstance>();

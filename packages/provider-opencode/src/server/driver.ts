@@ -42,7 +42,10 @@ import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAda
 import type { ProviderTextGeneration } from "@t3tools/provider-core/server/textGeneration";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import { openCodeUsageReader, type OpenCodeUsageReaderEnv } from "./usage.ts";
-import { withUsageAccess } from "@t3tools/provider-core/server/usageLimits";
+import {
+  makeUnavailableUsageLimits,
+  withUsageAccess,
+} from "@t3tools/provider-core/server/usageLimits";
 import { readOpenCodeGoUsageLimits } from "./usageLimits.ts";
 import { loadOpenCode2Catalog, loadOpenCode2DirectoryCatalog } from "./openCode2Catalog.ts";
 import {
@@ -295,6 +298,7 @@ export const OpenCodeDriver: ProviderDriver<
     const latestVersions = yield* ProviderLatestVersions.ProviderLatestVersions;
     const digest = yield* Digest.Digest;
     const host = yield* ProviderHost.ProviderHost;
+    const portable = yield* HostProcess.isPortable;
     const processEnv = yield* mergeProviderInstanceEnvironment(environment);
     const continuationIdentity = defaultProviderContinuationIdentity({
       driverKind: DRIVER_KIND,
@@ -370,7 +374,7 @@ export const OpenCodeDriver: ProviderDriver<
       ),
     );
     const resolveMaintenance = (options?: { readonly fresh?: boolean }) =>
-      !effectiveConfig.enabled
+      portable || !effectiveConfig.enabled
         ? Effect.succeed(noUpdate)
         : options?.fresh === true
           ? runtimeProbe.refresh.pipe(
@@ -617,6 +621,11 @@ export const OpenCodeDriver: ProviderDriver<
     );
     let unsupportedUsageVersion: string | undefined;
     const checkUsageLimits = Effect.gen(function* () {
+      if (portable)
+        return makeUnavailableUsageLimits({
+          checkedAt: DateTime.formatIso(yield* DateTime.now),
+          reason: "unsupported",
+        });
       if (!effectiveConfig.enabled) return yield* legacyUsageLimits;
       const runtime = yield* runtimeProbe.get;
       if (runtime.generation === "v1" || runtime.version === unsupportedUsageVersion)

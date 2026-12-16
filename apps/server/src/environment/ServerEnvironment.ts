@@ -191,6 +191,7 @@ export const make = Effect.gen(function* () {
   const serverConfig = yield* ServerConfig.ServerConfig;
   const secrets = yield* ServerSecretStore.ServerSecretStore;
   const identity = yield* ServerEnvironmentIdentity;
+  const portable = yield* HostProcess.isPortable;
   const hostPlatform = yield* HostProcess.Platform;
   const hostArchitecture = yield* HostProcess.Architecture;
   const hostLibc = hostPlatform === "linux" ? yield* HostProcess.LinuxLibc : undefined;
@@ -267,7 +268,7 @@ export const make = Effect.gen(function* () {
       environmentThemes: true,
       usageLimitSources: true,
       providerWorkspaceSnapshotsOnDemand: true,
-      modelCatalogRefresh: true,
+      modelCatalogRefresh: !portable,
       usagePriceOverrides: true,
       usageModelAliases: true,
       threadPinning: true,
@@ -300,9 +301,10 @@ export const make = Effect.gen(function* () {
       scheduledTaskThreadModes: true,
       scheduledTaskSendMode: true,
       scheduledTaskGateScripts: true,
-      npmReleaseLookup: true,
-      voiceTranscription: isSpeechPlatformSupported(hostPlatform, hostArchitecture, hostLibc),
-      cloudVoiceTranscription: true,
+      npmReleaseLookup: !portable,
+      voiceTranscription:
+        !portable && isSpeechPlatformSupported(hostPlatform, hostArchitecture, hostLibc),
+      cloudVoiceTranscription: !portable,
       voicePcm16: true,
       ...(serverSelfUpdate === null ? {} : { serverSelfUpdate }),
       ...(serverInstallation === null ? {} : { serverInstallation }),
@@ -311,7 +313,7 @@ export const make = Effect.gen(function* () {
         : {}),
       ...(serverSelfUpdate === "boot-service" ? { serverUpdateStaging: true } : {}),
       ...(desktopAppUpdate ? { desktopAppUpdate: true, desktopAppChannelSwitch: true } : {}),
-      serverBrowser: true,
+      serverBrowser: !portable,
       peerLinks: true,
       threadGroups: true,
       mcpModeLimitHeader: true,

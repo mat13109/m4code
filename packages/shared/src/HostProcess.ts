@@ -88,6 +88,8 @@ export const Environment = Context.Reference<NodeJS.ProcessEnv>(
   },
 );
 
+export const isPortable = Effect.map(Environment, (env) => env.T3CODE_PORTABLE === "1");
+
 export const WorkingDirectory = Context.Reference<string>(
   "@t3tools/shared/HostProcess/WorkingDirectory",
   {

@@ -1,6 +1,7 @@
 import {
   ManagedPolicyClient,
   ManagedPolicyDocument,
+  ProviderDriverKind,
   SERVER_EXIT_CODE_MANAGED_POLICY,
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
@@ -581,6 +582,81 @@ const readPlatformPolicy = Effect.fnUntraced(function* (
   return undefined;
 });
 
+type SourcedPolicy = { readonly source: string; readonly document: ManagedPolicyDocument };
+
+/** The portable app can only narrow an administrator's policy. */
+export const restrictPortablePolicy = Effect.fn("restrictPortablePolicy")(function* (
+  installed: SourcedPolicy | undefined,
+): Effect.fn.Return<SourcedPolicy, ManagedPolicyFileError> {
+  const source = installed?.source ?? "Portable mode";
+  const document = installed?.document;
+  const limits = document?.limits;
+  const providers = limits?.providers;
+  const opencode = ProviderDriverKind.make("opencode");
+  if (
+    (limits?.clients && !limits.clients.includes("desktop")) ||
+    (providers?.allowedDrivers && !providers.allowedDrivers.includes(opencode))
+  ) {
+    return yield* new ManagedPolicyFileError({
+      path: source,
+      reason: "portable mode requires the desktop client and OpenCode",
+    });
+  }
+
+  const settings = { ...document?.settings };
+  const restrictions = {
+    "agentFeedback.mode": "off",
+    enableProviderUpdateChecks: false,
+    autoUpdateProviders: false,
+    defaultAutoPull: false,
+    enableDeviceSupport: false,
+    enableAgentDeviceAccess: false,
+    enableAgentBrowserAccess: false,
+    mcpGatewayEnabled: false,
+    guestSharingEnabled: false,
+  };
+  for (const [key, value] of Object.entries(restrictions)) {
+    const current = settings[key];
+    if (current?.locked && current.value !== value) {
+      return yield* new ManagedPolicyFileError({
+        path: source,
+        reason: `"${key}" conflicts with portable mode`,
+      });
+    }
+    settings[key] = { value, locked: true };
+  }
+
+  return {
+    source,
+    document: {
+      schemaVersion: 1,
+      organization: "Portable mode",
+      ...document,
+      settings,
+      limits: {
+        ...limits,
+        clients: ["desktop"],
+        telemetry: false,
+        connect: false,
+        linkedEnvironments: false,
+        previewTunnel: false,
+        worktreeLayoutCommands: false,
+        webhookTasks: false,
+        browserCookieImport: false,
+        updates: { mode: "off", allowNightly: false },
+        providers: {
+          ...providers,
+          allowedDrivers: [opencode],
+          instances: {
+            ...providers?.instances,
+            [opencode]: { ...providers?.instances?.[opencode], locked: true },
+          },
+        },
+      },
+    },
+  };
+});
+
 /**
  * Read the machine's policy from wherever an administrator put it: a configuration profile on
  * macOS, the Policies registry key on Windows, or the policy file. Two sources are refused rather
@@ -601,5 +677,10 @@ export const readManagedPolicy = Effect.fn("readManagedPolicy")(function* (
       reason: `a policy file at ${filePath} also exists; deploy the policy one way`,
     });
   }
-  return platformPolicy ?? (file === undefined ? undefined : { source: filePath, document: file });
+  const installed =
+    platformPolicy ?? (file === undefined ? undefined : { source: filePath, document: file });
+  if (yield* HostProcess.isPortable) {
+    return yield* restrictPortablePolicy(installed);
+  }
+  return installed;
 });

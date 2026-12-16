@@ -147,10 +147,15 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: ["src/boot.ts", "src/compileCache.ts", "src/serverCompileCache.ts"],
+      entry: ["src/portable.ts", "src/boot.ts", "src/compileCache.ts", "src/serverCompileCache.ts"],
       clean: false,
       deps: {
-        neverBundle: (id) => id === "./main.cjs" || id === "./compileCache.cjs",
+        alwaysBundle: (id) => id === "@t3tools/shared/portableNetwork",
+        neverBundle: (id) =>
+          id === "electron" ||
+          id === "./boot.cjs" ||
+          id === "./main.cjs" ||
+          id === "./compileCache.cjs",
       },
     },
     {

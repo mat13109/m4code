@@ -2,6 +2,7 @@ import * as NodeDns from "node:dns";
 import * as NodeNet from "node:net";
 
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
@@ -82,6 +83,10 @@ const resolveAll = (host: string) =>
 export const make = (hosts: ReadonlyArray<string>) => {
   const allowed = new Set(hosts.map((host) => host.trim().toLowerCase()));
   const check = Effect.fn("McpWebhookTransport.check")(function* (url: URL) {
+    if (yield* HostProcess.isPortable)
+      return yield* new WebhookAddressRejected({
+        message: "Webhooks are disabled in portable mode.",
+      });
     const host = hostOf(url);
     if (allowed.has(host)) return;
     const addresses =

@@ -5,6 +5,7 @@ import type {
   DesktopSshEnvironmentEnsureOptions,
 } from "@t3tools/contracts";
 import { CLI_RELEASE_BASE_URL_ENV } from "@t3tools/shared/cliRelease";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NetService from "@t3tools/shared/Net";
 import * as SshAuth from "@t3tools/ssh/auth";
 import { resolveSshTarget } from "@t3tools/ssh/command";
@@ -181,6 +182,20 @@ const makePasswordPrompt = (
 
 /** @public */
 export const make = Effect.gen(function* () {
+  if (yield* HostProcess.isPortable) {
+    const disabled = () =>
+      Effect.fail(new SshInvalidTargetError({ message: "SSH is disabled in portable mode." }));
+    return DesktopSshEnvironment.of({
+      discoverHosts: Effect.fn("DesktopSshEnvironment.discoverHosts")(() => Effect.succeed([])),
+      resolveHost: disabled,
+      ensureEnvironment: disabled,
+      finishTunnelClaim: Effect.fn("DesktopSshEnvironment.finishTunnelClaim")(() => Effect.void),
+      disconnectEnvironment: Effect.fn("DesktopSshEnvironment.disconnectEnvironment")(
+        () => Effect.void,
+      ),
+      closeAllTunnels: Effect.void,
+    });
+  }
   const manager = yield* SshTunnel.SshEnvironmentManager;
   const prompts = yield* DesktopSshPasswordPrompts.DesktopSshPasswordPrompts;
   const runtimeContext = yield* Effect.context<DesktopSshEnvironmentRuntimeServices>();

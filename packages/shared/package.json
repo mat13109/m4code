@@ -157,6 +157,7 @@
       "types": "./src/semver.ts",
       "import": "./src/semver.ts"
     },
+    "./portableNetwork": "./src/portableNetwork.ts",
     "./Net": {
       "types": "./src/Net.ts",
       "import": "./src/Net.ts"

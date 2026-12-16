@@ -5,6 +5,7 @@ import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
+import * as FileSystem from "effect/FileSystem";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
@@ -419,8 +420,11 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
       yield* Effect.gen(function* () {
         yield* Layer.launch(layerBatchServer).pipe(Effect.forkScoped);
         const analytics = yield* AnalyticsService.AnalyticsService;
-        yield* analytics.record("test.disabled", { index: 1 });
+        assert.isFalse(yield* analytics.record("test.disabled", { index: 1 }));
+        assert.isFalse(yield* analytics.record("test.disabled", {}, { anonymous: true }));
         yield* analytics.flush;
+        const config = yield* ServerConfig.ServerConfig;
+        assert.isFalse(yield* (yield* FileSystem.FileSystem).exists(config.anonymousIdPath));
       }).pipe(Effect.provide(layerRuntime));
 
       assert.deepEqual(capturedPaths, []);

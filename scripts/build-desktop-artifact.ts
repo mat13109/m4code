@@ -10,6 +10,8 @@ import Plist from "plist";
 import {
   createPackageWithOptions,
   extractAll,
+  extractFile,
+  listPackage,
   getRawHeader,
   statFile,
   type DirectoryRecord,
@@ -760,8 +762,14 @@ export class WindowsPrimaryNativeProbeError extends Schema.TaggedError<WindowsPr
   }
 }
 
+const PORTABLE_ENTRY = "apps/desktop/dist-electron/portable.cjs";
+const decodePortableManifest = Schema.decodeUnknownOption(
+  Schema.fromJsonString(Schema.Struct({ main: Schema.Literal(PORTABLE_ENTRY) })),
+);
+
 const WindowsPackagedPayloadValidationReason = Schema.Literals([
   "packaged-app-missing",
+  "portable-invalid",
   "sidecar-missing",
   "sidecar-invalid",
   "unpacked-native-missing",
@@ -797,6 +805,9 @@ export class WindowsPackagedPayloadValidationError extends Schema.TaggedError<Wi
     }
     if (this.reason === "wsl-runtime-invalid") {
       return "Windows packaged payload contains an invalid WSL runtime archive.";
+    }
+    if (this.reason === "portable-invalid") {
+      return "Portable Windows payload must use the portable entry point and exclude browser dependencies.";
     }
     if (this.reason === "sidecar-invalid") {
       return "Windows packaged payload contains an invalid server.asar sidecar.";
@@ -1944,10 +1955,12 @@ const buildDesktopBundlesUnlocked = Effect.fn("buildDesktopBundlesUnlocked")(fun
   repoRoot: string,
   appVersion: string,
   verbose: boolean,
+  portable = false,
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const spawnCommand = yield* resolveSpawnCommand("vp", ["run", "build:desktop"]);
+  const task = portable ? "build:desktop:bundle" : "build:desktop";
+  const spawnCommand = yield* resolveSpawnCommand("vp", ["run", task]);
   yield* Effect.acquireUseRelease(
     Effect.forEach(releasePackageFiles, (relativePath) =>
       Effect.gen(function* () {
@@ -1972,7 +1985,7 @@ const buildDesktopBundlesUnlocked = Effect.fn("buildDesktopBundlesUnlocked")(fun
             env: { APP_VERSION: appVersion },
             extendEnv: true,
           }),
-          { label: "vp run build:desktop", verbose },
+          { label: `vp run ${task}`, verbose },
         ).pipe(Effect.scoped);
       }),
     (originals, exit) =>
@@ -2922,16 +2935,22 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
   wslRuntimeBundled = false,
   arch?: typeof BuildArch.Type,
 ) {
+  const portable = platform === "win" && target === "portable-zip";
   const buildConfig: Record<string, unknown> = {
     afterPack: (yield* Path.Path).join(yield* RepoRoot, "scripts/prepare-server-compile-cache.cjs"),
     appId: DESKTOP_APP_ID,
     productName: resolveDesktopProductName(version),
-    artifactName: "T3-Code-${version}-${arch}.${ext}",
+    artifactName: portable
+      ? "T3-Code-Portable-${version}-${arch}.${ext}"
+      : "T3-Code-${version}-${arch}.${ext}",
     electronLanguages: [...DESKTOP_ELECTRON_LANGUAGES],
     // runAsNode stays on: the app starts its server, helpers and the `t3` shim by running this
     // binary as Node, and that mode still accepts inspector flags.
     electronFuses: {
       enableNodeCliInspectArguments: false,
+      ...(portable
+        ? { enableNodeOptionsEnvironmentVariable: false, onlyLoadAppFromAsar: true }
+        : {}),
       // Nothing signs an unsigned macOS build after the flip, which voids its ad hoc signature.
       resetAdHocDarwinSignature: platform === "mac" && !signed,
     },
@@ -2959,7 +2978,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
           ],
         }),
     extraResources: [
-      ...DESKTOP_EXTRA_RESOURCES,
+      ...(portable ? [] : DESKTOP_EXTRA_RESOURCES),
       ...(platform === "linux" ? LINUX_CAPTURE_EXTRA_RESOURCES : []),
       ...(platform === "linux" ? LINUX_BROWSER_SECRET_EXTRA_RESOURCES : []),
       ...(platform === "mac" ? MAC_APPLE_SPEECH_EXTRA_RESOURCES : []),
@@ -2967,10 +2986,18 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       ...(platform === "win" && wslRuntimeBundled ? WSL_RUNTIME_EXTRA_RESOURCES : []),
     ],
   };
+  if (portable) {
+    buildConfig.extraFiles = [
+      {
+        from: (yield* Path.Path).join(yield* RepoRoot, "docs/user/portable-windows.md"),
+        to: "portable-windows.md",
+      },
+    ];
+  }
   const updateChannel = resolveDesktopUpdateChannel(version);
   // Missing publish config infers a GitHub feed from tokens; staging has no repository, so manifest generation would crash.
   buildConfig.publish = null;
-  if (!isDesktopPreviewVersion(version)) {
+  if (!portable && !isDesktopPreviewVersion(version)) {
     const publishConfig = yield* resolveGitHubPublishConfig(updateChannel);
     if (publishConfig) {
       buildConfig.publish = [publishConfig];
@@ -3128,12 +3155,12 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       include: "apps/desktop/resources/installer.nsh",
     };
     const winConfig: Record<string, unknown> = {
-      target: [target],
+      target: [portable ? "zip" : target],
       icon: "icon.ico",
       // Smart App Control validates unpacked native libraries independently; sign them too.
       signExts: [".node", ".dll"],
       // Resource editing sets product icons even when code signing is disabled.
-      signAndEditExecutable: true,
+      signAndEditExecutable: !portable || signed || (yield* HostProcess.Platform) === "win32",
     };
     if (signed && (yield* HostProcess.Platform) === "win32") {
       winConfig.azureSignOptions = yield* AzureTrustedSigningOptionsConfig;
@@ -3497,6 +3524,7 @@ export const validateWindowsPackagedPayload = Effect.fn(
   readonly targetArch: typeof BuildArch.Type;
   readonly appVersion: string;
   readonly expectWslRuntime?: boolean;
+  readonly portable?: boolean;
   readonly fileLimit?: number;
   readonly verbose?: boolean;
 }) {
@@ -3538,6 +3566,36 @@ export const validateWindowsPackagedPayload = Effect.fn(
       packagedAppDir,
       missingFiles: [WINDOWS_SERVER_ASAR_RESOURCE],
     });
+  }
+
+  if (input.portable) {
+    const valid = yield* Effect.try({
+      try: () => {
+        const appPath = path.join(resourcesDir, "app.asar");
+        const manifest = extractFile(appPath, "package.json").toString("utf8");
+        if (Option.isNone(decodePortableManifest(manifest))) return false;
+        statFile(appPath, path.normalize(PORTABLE_ENTRY));
+        return [appPath, asarPath].every((archive) =>
+          listPackage(archive, { isPack: false }).every(
+            (file) =>
+              !/(^|[\\/])(playwright-core|chrome-headless-shell|preview-(pick|pip)-preload\.cjs)([\\/]|$)/i.test(
+                file,
+              ),
+          ),
+        );
+      },
+      catch: (cause) =>
+        new WindowsPackagedPayloadValidationError({
+          reason: "portable-invalid",
+          packagedAppDir,
+          cause,
+        }),
+    });
+    if (!valid)
+      return yield* new WindowsPackagedPayloadValidationError({
+        reason: "portable-invalid",
+        packagedAppDir,
+      });
   }
 
   const unpackedFiles = yield* Effect.try({
@@ -3585,7 +3643,7 @@ export const validateWindowsPackagedPayload = Effect.fn(
     "resource-monitor",
     resourceMonitorExecutableName("win"),
   );
-  if (!(yield* isFile(resourceMonitorPath))) {
+  if (!input.portable && !(yield* isFile(resourceMonitorPath))) {
     return yield* new WindowsPackagedPayloadValidationError({
       reason: "resource-monitor-missing",
       packagedAppDir,
@@ -3901,7 +3959,8 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   if (hostPlatform === "darwin" && options.platform === "mac") {
     yield* preflightMacDesktopBuild(options.arch);
   }
-  if (hostPlatform === "win32" && options.platform === "win") {
+  const portable = options.platform === "win" && options.target === "portable-zip";
+  if (hostPlatform === "win32" && options.platform === "win" && !portable) {
     yield* preflightWindowsDesktopBuild({
       arch: options.arch,
       bundlesWslRuntime: bundlesWslRuntime({
@@ -3954,6 +4013,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   const resolvedServerRuntimeExternalDependencies = selectCliRuntimeExternalDependencies(
     resolvedServerDependencies,
   );
+  if (portable) delete resolvedServerRuntimeExternalDependencies["playwright-core"];
   const resolvedDesktopRuntimeDependencies = yield* Effect.try({
     try: () => resolveDesktopRuntimeDependencies(desktopPackageJson.dependencies, workspaceCatalog),
     catch: (cause) =>
@@ -3984,7 +4044,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
 
   if (!options.skipBuild) {
     yield* Effect.log("[desktop-artifact] Building desktop/server/web artifacts...");
-    yield* buildDesktopBundlesUnlocked(repoRoot, appVersion, options.verbose);
+    yield* buildDesktopBundlesUnlocked(repoRoot, appVersion, options.verbose, portable);
   }
 
   const requiredBuildInputs = [
@@ -4067,7 +4127,13 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   }
 
   yield* Effect.log("[desktop-artifact] Staging release app...");
-  yield* fs.copy(distDirs.desktopDist, path.join(stageAppDir, "apps/desktop/dist-electron"));
+  const stagedDesktopDist = path.join(stageAppDir, "apps/desktop/dist-electron");
+  yield* fs.copy(distDirs.desktopDist, stagedDesktopDist);
+  if (portable) {
+    for (const name of yield* fs.readDirectory(stagedDesktopDist)) {
+      if (name.startsWith("preview-")) yield* fs.remove(path.join(stagedDesktopDist, name));
+    }
+  }
   yield* fs.copy(distDirs.desktopResources, stageResourcesDir);
   if (options.platform === "linux") {
     const extensionDir = path.join(stageAppDir, "apps/desktop/gnome-extension");
@@ -4089,13 +4155,14 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   if (options.platform !== "win") {
     yield* fs.copy(distDirs.serverDist, path.join(stageAppDir, "apps/server/dist"));
   }
-  yield* stageResourceMonitor({
-    repoRoot,
-    stageResourcesDir,
-    platform: options.platform,
-    arch: options.arch,
-    verbose: options.verbose,
-  });
+  if (!portable)
+    yield* stageResourceMonitor({
+      repoRoot,
+      stageResourcesDir,
+      platform: options.platform,
+      arch: options.arch,
+      verbose: options.verbose,
+    });
   if (options.platform === "linux") {
     for (const backend of ["kde", "hyprland"] as const)
       yield* stageLinuxCaptureHelper({
@@ -4185,6 +4252,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
           arch: options.arch,
           fffNodeVersion: serverPackageJson.dependencies["@ff-labs/fff-node"],
         });
+  if (portable) delete stageDependencies["playwright-core"];
   const stagePatchedDependencies = createStagePatchedDependencies(
     workspacePatchedDependencies,
     stageDependencies,
@@ -4207,7 +4275,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     license: "MIT",
     homepage: "https://t3.codes",
     author: "T3 Tools",
-    main: "apps/desktop/dist-electron/boot.cjs",
+    main: portable ? PORTABLE_ENTRY : "apps/desktop/dist-electron/boot.cjs",
     build: yield* createBuildConfig(
       options.platform,
       options.target,
@@ -4279,13 +4347,14 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
       verbose: options.verbose,
     });
   }
-  yield* stageCursorSdkPlatformPackages(
-    path.join(
-      options.platform === "win" ? path.join(stageRoot, "server") : stageAppDir,
-      "node_modules",
-    ),
-    path.join(stageProdResourcesDir, "cursor-sdk"),
-  );
+  if (!portable)
+    yield* stageCursorSdkPlatformPackages(
+      path.join(
+        options.platform === "win" ? path.join(stageRoot, "server") : stageAppDir,
+        "node_modules",
+      ),
+      path.join(stageProdResourcesDir, "cursor-sdk"),
+    );
   if (
     options.wslRuntime !== undefined &&
     bundlesWslRuntime({ platform: options.platform, runtimeArchivePath: options.wslRuntime })
@@ -4386,6 +4455,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
   if (options.platform === "win") {
     yield* validateWindowsPackagedPayload({
       stageDistDir,
+      portable,
       appExecutableName: `${resolveDesktopProductName(appVersion)}.exe`,
       targetArch: options.arch,
       appVersion,

@@ -336,6 +336,7 @@ export class LoopbackTunnel extends Context.Service<
 const make = Effect.gen(function* () {
   const electronWindow = yield* ElectronWindow.ElectronWindow;
   const fileSystem = yield* FileSystem.FileSystem;
+  const portable = yield* HostProcess.isPortable;
   const platform = yield* HostProcess.Platform;
   const userId = yield* HostProcess.UserId;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
@@ -572,7 +573,7 @@ const make = Effect.gen(function* () {
     function* ({ environmentId, remotePort }) {
       const existing = forwarded.get(forwardKey(environmentId, remotePort));
       if (existing) return existing.forward;
-      if (yield* sharesLoopback(environmentId)) {
+      if (portable || (yield* sharesLoopback(environmentId))) {
         return yield* new LoopbackTunnelSameMachineError({ environmentId, port: remotePort });
       }
       const scope = yield* Scope.fork(listenerScope);
@@ -657,7 +658,8 @@ const make = Effect.gen(function* () {
     session,
     tunnelled,
   }) {
-    if (routed.has(session) === tunnelled) return;
+    // Electron keeps only one onBeforeRequest listener. Never replace the portable network guard.
+    if (portable || routed.has(session) === tunnelled) return;
     const port = tunnelled ? yield* listen(environmentId) : null;
     yield* Effect.tryPromise({
       try: async () => {

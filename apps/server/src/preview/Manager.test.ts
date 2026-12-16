@@ -2,6 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
 import { type PreviewEvent, ThreadId } from "@t3tools/contracts";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as PubSub from "effect/PubSub";
@@ -34,6 +35,22 @@ const layer = PreviewManager.layer.pipe(
   Layer.provide(ServerConfig.layerTest(process.cwd(), { prefix: "t3-preview-manager-" })),
   Layer.provide(NodeCrypto.layer),
   Layer.provide(NodeServices.layer),
+);
+
+it.effect("portable mode rejects both desktop and server tabs before publishing a session", () =>
+  Effect.gen(function* () {
+    const manager = yield* PreviewManager.make;
+    const threadId = freshThreadId();
+    for (const runtime of [undefined, "server"] as const) {
+      const error = yield* manager
+        .open({ threadId, ...(runtime ? { runtime } : {}) })
+        .pipe(Effect.flip);
+      expect(error._tag).toBe("PreviewDisabledError");
+    }
+  }).pipe(
+    Effect.provideService(HostProcess.Environment, { T3CODE_PORTABLE: "1" }),
+    Effect.provide(NodeCrypto.layer),
+  ),
 );
 
 it.layer(layer)("PreviewManager", (it) => {

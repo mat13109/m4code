@@ -10,6 +10,7 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
 import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
@@ -1700,7 +1701,13 @@ export const layerMcpTransport = <RA, RE, RR>(registrations: Layer.Layer<RA, RE,
 
 /** Every tool the T3 MCP server advertises. AgentContextBudget.test.ts measures this set. */
 export const layerTools = Layer.mergeAll(
-  layerPreviewToolkit,
+  Layer.unwrap(
+    Effect.map(HostProcess.isPortable, (portable) =>
+      portable
+        ? Layer.empty
+        : Layer.mergeAll(layerPreviewToolkit, layerPreviewControlsRegistration, layerHtmlToolkit),
+    ),
+  ),
   layerOrchestratorToolkit,
   layerThreadToolkit,
   layerWorkflowToolkit,
@@ -1710,12 +1717,10 @@ export const layerTools = Layer.mergeAll(
   layerEnvironmentToolkit,
   layerThemeToolkit,
   layerHomeWidgetToolkit,
-  layerPreviewControlsRegistration,
   layerWorktreeToolkitRegistration,
   layerPullRequestsToolkit,
   layerIssuesToolkit,
   layerDeviceToolkit,
-  layerHtmlToolkit,
   layerMessageToolkit,
 );
 

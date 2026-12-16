@@ -22,11 +22,21 @@ import * as OtlpExportFailures from "./OtlpExportFailures.ts";
 export const layer = Layer.unwrap(
   Effect.gen(function* () {
     const config = yield* ServerConfig.ServerConfig;
-
     const traces = config.otlpTracesExport;
-    const metrics = config.otlpMetricsExport;
-    // Keep serialization in context for the browser trace forwarder's exporter.
+    // The local trace route needs serialization even when there is no exporter or file sink.
     const layerSerialization = SharedObservability.layerOtlpSerialization(traces.protocol);
+    if (yield* HostProcess.isPortable)
+      return Layer.merge(
+        layerSerialization,
+        Layer.succeed(
+          BrowserTraceCollector.BrowserTraceCollector,
+          BrowserTraceCollector.BrowserTraceCollector.of({
+            record: Effect.fn("BrowserTraceCollector.record")(() => Effect.void),
+          }),
+        ),
+      );
+
+    const metrics = config.otlpMetricsExport;
     const resource = ServerConfig.otlpResource(config, yield* HostProcess.Hostname);
     const attribution = yield* ResourceAttribution.ResourceAttribution;
 

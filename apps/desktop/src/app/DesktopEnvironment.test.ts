@@ -60,6 +60,18 @@ describe("DesktopEnvironment", () => {
     }),
   );
 
+  it.effect("keeps the Windows portable profile and server state together", () =>
+    Effect.gen(function* () {
+      const environment = yield* makeEnvironment(
+        { platform: "win32", isPackaged: true },
+        { T3CODE_PORTABLE: "1", T3CODE_HOME: "/portable/data", APPDATA: "/installed" },
+      );
+      assert.isTrue(environment.portable);
+      assert.equal(environment.appDataDirectory, "/portable/data");
+      assert.equal(environment.stateDir, "/portable/data/userdata");
+    }),
+  );
+
   it.effect("keeps implicit development state separate from production state", () =>
     Effect.gen(function* () {
       const development = yield* makeEnvironment(

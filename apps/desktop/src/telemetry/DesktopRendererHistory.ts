@@ -80,6 +80,12 @@ const nonnegative = (value: number): number | null =>
 
 const make = Effect.fn("DesktopRendererHistory.make")(function* () {
   const environment = yield* DesktopEnvironment.DesktopEnvironment;
+  if (environment.portable)
+    return DesktopRendererHistory.of({
+      register: Effect.fn("DesktopRendererHistory.register")(() => Effect.void),
+      recordMetrics: Effect.fn("DesktopRendererHistory.recordMetrics")(() => Effect.void),
+      shutdown: Effect.void,
+    });
   const path = yield* Path.Path;
   const clock = yield* Clock.Clock;
   const context = yield* Effect.context<never>();

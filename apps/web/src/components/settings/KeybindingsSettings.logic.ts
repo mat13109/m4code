@@ -1,3 +1,4 @@
+import { isPortable } from "~/env";
 import {
   STATIC_KEYBINDING_COMMANDS,
   type ClientSettings,
@@ -321,6 +322,9 @@ export function groupKeybindingRows(
   });
 }
 
+const commandAvailable = (command: KeybindingCommand) =>
+  !isPortable || !command.startsWith("preview.");
+
 export function buildKeybindingRows(
   keybindings: ResolvedKeybindingsConfig,
   platform = navigator.platform,
@@ -389,7 +393,7 @@ export function buildKeybindingRows(
       previewLabels: [],
     });
   }
-  const rows = [...rowsById.values()];
+  const rows = [...rowsById.values()].filter((row) => commandAvailable(row.command));
 
   const rowsWithConflicts = rows.map((row) => {
     const conflicts = keybindingConflictLabels(
@@ -545,9 +549,11 @@ export function buildKeybindingCommandOptions(
   for (const binding of keybindings) {
     commands.add(binding.command);
   }
-  return [...commands].toSorted((left, right) =>
-    compareCommands(left, right, (command) => commandLabel(command, resolve)),
-  );
+  return [...commands]
+    .filter(commandAvailable)
+    .toSorted((left, right) =>
+      compareCommands(left, right, (command) => commandLabel(command, resolve)),
+    );
 }
 
 const COMMAND_LABELS: Partial<Record<KeybindingCommand, string>> = {

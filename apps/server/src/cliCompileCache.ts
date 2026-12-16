@@ -7,7 +7,9 @@ import * as NodePath from "node:path";
 export function enableCliCompileCache(): void {
   try {
     const cacheRoot =
-      process.env.XDG_CACHE_HOME ||
+      (process.env.T3CODE_PORTABLE === "1"
+        ? process.env.T3CODE_HOME
+        : process.env.XDG_CACHE_HOME) ||
       // oxlint-disable-next-line t3code/no-global-process-runtime -- Runs before the CLI's Effect runtime loads.
       (process.platform === "linux" ? NodePath.join(NodeOS.homedir(), ".cache") : NodeOS.tmpdir());
     const directory = NodePath.join(cacheRoot, "t3code", "compile-cache");

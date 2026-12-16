@@ -40,6 +40,7 @@ export class DesktopEnvironment extends Context.Service<
     readonly processArch: string;
     readonly isPackaged: boolean;
     readonly isDevelopment: boolean;
+    readonly portable: boolean;
     readonly appVersion: string;
     readonly appPath: string;
     readonly resourcesPath: string;
@@ -198,7 +199,8 @@ const make = Effect.fn("desktop.environment.make")(function* (
     appPath: input.appPath,
     resourcesPath,
     homeDirectory,
-    appDataDirectory,
+    portable: config.portable,
+    appDataDirectory: config.portable ? baseDir : appDataDirectory,
     baseDir,
     configuredT3Home: config.t3Home,
     stateDir,

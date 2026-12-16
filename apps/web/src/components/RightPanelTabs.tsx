@@ -75,7 +75,7 @@ import {
   useState,
 } from "react";
 
-import { isElectron } from "~/env";
+import { isElectron, isPortable } from "~/env";
 import type { DesktopPreviewOverlay } from "~/previewStateStore";
 import { linkedThreadTitle } from "~/linkedThreadSurface";
 import { isPreviewFileSurface, type RightPanelSurface } from "~/rightPanelStore";
@@ -397,14 +397,18 @@ function RightPanelEmptyState(props: {
   const [highlight, setHighlight] = useState(-1);
 
   const actions = [
-    {
-      label: msg("Browser"),
-      icon: Globe2,
-      shortcut: "B",
-      available: props.browserAvailable,
-      disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.browser),
-      onClick: props.onAddBrowser,
-    },
+    ...(isPortable
+      ? []
+      : [
+          {
+            label: msg("Browser"),
+            icon: Globe2,
+            shortcut: "B",
+            available: props.browserAvailable,
+            disabledReason: messages(SURFACE_UNAVAILABLE_HINTS.browser),
+            onClick: props.onAddBrowser,
+          },
+        ]),
     {
       label: msg("Terminal"),
       icon: TerminalSquare,
@@ -1360,14 +1364,18 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
   };
 
   const addSurfaceActions = [
-    {
-      label: msg("Browser"),
-      icon: Globe2,
-      shortcut: "B",
-      available: props.browserAvailable,
-      disabledReason: messages(SURFACE_DISABLED_REASONS.browser),
-      onClick: props.onAddBrowser,
-    },
+    ...(isPortable
+      ? []
+      : [
+          {
+            label: msg("Browser"),
+            icon: Globe2,
+            shortcut: "B",
+            available: props.browserAvailable,
+            disabledReason: messages(SURFACE_DISABLED_REASONS.browser),
+            onClick: props.onAddBrowser,
+          },
+        ]),
     {
       label: msg("Terminal"),
       icon: TerminalSquare,

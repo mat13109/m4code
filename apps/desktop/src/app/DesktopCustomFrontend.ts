@@ -1,4 +1,5 @@
 import * as Context from "effect/Context";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FiberHandle from "effect/FiberHandle";
 import * as FileSystem from "effect/FileSystem";
@@ -35,6 +36,14 @@ export class DesktopCustomFrontend extends Context.Service<
 >()("@t3tools/desktop/app/DesktopCustomFrontend") {}
 
 const make = Effect.gen(function* () {
+  if (yield* HostProcess.isPortable)
+    return DesktopCustomFrontend.of({
+      current: () => undefined,
+      start: Effect.void,
+      choose: Effect.fn("DesktopCustomFrontend.choose")(() => Effect.undefined),
+      restore: Effect.void,
+      onChange: Effect.fn("DesktopCustomFrontend.onChange")(() => Effect.void),
+    });
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const settings = yield* DesktopAppSettings.DesktopAppSettings;

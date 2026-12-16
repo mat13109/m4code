@@ -79,6 +79,21 @@ export class DesktopCliCommand extends Context.Service<
 
 export const make = Effect.gen(function* () {
   const environment = yield* DesktopEnvironment.DesktopEnvironment;
+  if (environment.portable) {
+    const state = Effect.succeed({
+      supported: false,
+      installedPath: null,
+      onPath: false,
+      launcherPath: null,
+    });
+    return DesktopCliCommand.of({
+      state,
+      install: state,
+      uninstall: state,
+      addToPath: state,
+      installOnFirstLaunch: Effect.void,
+    });
+  }
   const fs = yield* FileSystem.FileSystem;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   // Read the live env: shell discovery patches PATH after startup, and Windows variable

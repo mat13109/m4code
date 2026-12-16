@@ -552,16 +552,20 @@ const resolvePrimaryStartConfig = Effect.fn("desktop.backendConfiguration.resolv
       shellEnvironmentPrepared: input.shellEnvironmentPrepared,
       tailscaleServeEnabled: backendExposure.tailscaleServeEnabled,
       tailscaleServePort: backendExposure.tailscaleServePort,
-      desktopTelemetryFd: 4,
-      desktopTelemetryControlFd: 5,
-      desktopAppUpdate: input.desktopAppUpdate,
-      desktopBrowserFd: 6,
-      desktopBrowserControlFd: 7,
+      desktopAppUpdate: input.desktopAppUpdate && !environment.portable,
+      ...(environment.portable
+        ? {}
+        : {
+            desktopTelemetryFd: 4,
+            desktopTelemetryControlFd: 5,
+            desktopBrowserFd: 6,
+            desktopBrowserControlFd: 7,
+            ...buildObservabilityFragment(input.observabilitySettings),
+          }),
       ...Option.match(input.resourceMonitorPath, {
         onNone: () => ({}),
         onSome: (resourceMonitorPath) => ({ resourceMonitorPath }),
       }),
-      ...buildObservabilityFragment(input.observabilitySettings),
     };
 
     return {

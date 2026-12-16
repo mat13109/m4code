@@ -647,6 +647,7 @@ const layerBackendOutputLogFactory = Layer.effect(
 const layerTelemetry = Layer.unwrap(
   Effect.gen(function* () {
     const environment = yield* DesktopEnvironment.DesktopEnvironment;
+    if (environment.portable) return Layer.empty;
     const endpoints = yield* resolveOtlpEndpoints;
     // Unpackaged runs launch a script, so Electron reports its own version.
     const serviceVersion = environment.isPackaged

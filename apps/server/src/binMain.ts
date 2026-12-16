@@ -4,6 +4,10 @@ import { enableCliCompileCache } from "./cliCompileCache.ts";
 // ACP agents spawn `acp-mcp-bridge` per session and `acp-mcp-call` per tool call, so those fast
 // paths dispatch before the full CLI module graph (seconds of evaluation) loads.
 export async function runCliCommand() {
+  if (process.env.T3CODE_PORTABLE === "1") {
+    const { restrictPortableSockets } = await import("@t3tools/shared/portableNetwork");
+    restrictPortableSockets();
+  }
   const command = process.argv[2];
   if (process.argv.length === 3 && (command === "--version" || command === "-v")) {
     // SSH setup probes the installed version; it needs neither the socket guards nor Effect.

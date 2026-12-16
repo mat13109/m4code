@@ -8,6 +8,7 @@ import {
   type DesktopUpdateStatusReport,
   type HostPowerSnapshot,
 } from "@t3tools/contracts";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -145,6 +146,24 @@ function sampleInterval(
 
 /** @public */
 export const make = Effect.fn("desktop.telemetryPublisher.make")(function* () {
+  if (yield* HostProcess.isPortable)
+    return DesktopTelemetryPublisher.of({
+      latest: Effect.succeedNone,
+      changes: Stream.empty,
+      encoded: Stream.empty,
+      handleControlForSource: Effect.fn("DesktopTelemetryPublisher.handleControlForSource")(
+        () => Effect.void,
+      ),
+      removeControlSource: Effect.fn("DesktopTelemetryPublisher.removeControlSource")(
+        () => Effect.void,
+      ),
+      publishUpdateReport: Effect.fn("DesktopTelemetryPublisher.publishUpdateReport")(
+        () => Effect.void,
+      ),
+      updateRequests: Stream.empty,
+      updateCommits: Stream.empty,
+      updateCancellations: Stream.empty,
+    });
   const electronApp = yield* ElectronApp.ElectronApp;
   const powerMonitor = yield* ElectronPowerMonitor.ElectronPowerMonitor;
   const shell = yield* ElectronShell.ElectronShell;

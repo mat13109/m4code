@@ -9,6 +9,7 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
 } from "@t3tools/contracts";
+import { restrictPortablePolicy } from "@t3tools/shared/managedPolicyFile";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 
 import { BUILT_IN_DRIVERS } from "../provider/builtInDrivers.ts";
@@ -30,6 +31,43 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
     Effect.gen(function* () {
       const policy = yield* loadFrom(undefined);
       assert.isUndefined(policy.summary);
+    }),
+  );
+
+  it.effect("forces local OpenCode and denies telemetry even with existing portable data", () =>
+    Effect.gen(function* () {
+      const driver = ProviderDriverKind.make("opencode");
+      const id = ProviderInstanceId.make("opencode");
+      const { source, document } = yield* restrictPortablePolicy(undefined);
+      const policy = yield* ManagedPolicy.fromDocument(source, document);
+      const settings = policy.providers.applyLimits(
+        policy.settings.applyLocks({
+          ...DEFAULT_SERVER_SETTINGS,
+          enableProviderUpdateChecks: true,
+          enableAgentBrowserAccess: true,
+          providerInstances: {
+            [id]: { driver, enabled: true, config: { serverUrl: "https://blocked.invalid" } },
+          },
+        }),
+      );
+      assert.deepEqual(policy.summary?.limits?.clients, ["desktop"]);
+      assert.deepEqual(policy.summary?.limits?.providers?.allowedDrivers, [driver]);
+      assert.equal(policy.summary?.limits?.telemetry, false);
+      assert.equal(policy.summary?.limits?.updates?.mode, "off");
+      assert.isFalse(settings.enableAgentBrowserAccess);
+      assert.isFalse(settings.enableProviderUpdateChecks);
+      assert.isTrue(settings.providerInstances[id]?.enabled);
+      assert.notProperty(settings.providerInstances[id]?.config ?? {}, "serverUrl");
+
+      const conflict = yield* restrictPortablePolicy({
+        source: "/test/policy.json",
+        document: {
+          schemaVersion: 1,
+          organization: "Example Corp",
+          limits: { providers: { allowedDrivers: [ProviderDriverKind.make("codex")] } },
+        },
+      }).pipe(Effect.flip);
+      assert.include(conflict.reason, "requires the desktop client and OpenCode");
     }),
   );
 

@@ -5,6 +5,7 @@ import type {
 } from "@t3tools/contracts";
 import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
 import { layerOtlpSerialization } from "@t3tools/shared/observability";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -40,6 +41,12 @@ const emptyExport = (
 };
 
 const make = Effect.gen(function* () {
+  if (yield* HostProcess.isPortable)
+    return OtlpEndpointCheck.of({
+      check: Effect.fn("OtlpEndpointCheck.check")(() =>
+        Effect.succeed({ _tag: "Unreachable", timedOut: false } as const),
+      ),
+    });
   const config = yield* ServerConfig.ServerConfig;
   const httpClient = yield* HttpClient.HttpClient;
   const serverSettings = yield* ServerSettings.ServerSettingsService;

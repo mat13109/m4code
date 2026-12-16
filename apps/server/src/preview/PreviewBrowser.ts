@@ -160,6 +160,13 @@ type InstallState =
 export const makePreviewBrowser = Effect.fn("PreviewBrowser.make")(function* (
   options: PreviewBrowserOptions,
 ) {
+  if (yield* HostProcess.isPortable)
+    return PreviewBrowser.of({
+      installed: Effect.succeedNone,
+      executable: Effect.fail(
+        new PreviewBrowserInstallError({ detail: "Browsing is disabled in portable mode." }),
+      ),
+    });
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const http = yield* HttpClient.HttpClient;
