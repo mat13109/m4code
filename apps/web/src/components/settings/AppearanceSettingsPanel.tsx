@@ -348,6 +348,30 @@ export function AppearanceSettingsPanel() {
             </div>
           }
         />
+        <SettingsRow
+          {...searchableSetting("thread-details-open-by-default")}
+          description={gt`Show the panel beside the chat when there's room. Each thread remembers if you open or close it.`}
+          resetAction={
+            settings.threadDetailsOpenByDefault !==
+            DEFAULT_UNIFIED_SETTINGS.threadDetailsOpenByDefault ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset thread details visibility to default`}
+                onClick={() =>
+                  updateSettings({
+                    threadDetailsOpenByDefault: DEFAULT_UNIFIED_SETTINGS.threadDetailsOpenByDefault,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.threadDetailsOpenByDefault}
+              onCheckedChange={(checked) => updateSettings({ threadDetailsOpenByDefault: checked })}
+              aria-label={searchableSetting("thread-details-open-by-default").title}
+            />
+          }
+        />
         <ThreadDetailsItemsRow />
         <SettingsRow
           {...threadListPosition}

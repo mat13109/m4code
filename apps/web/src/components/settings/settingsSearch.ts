@@ -420,6 +420,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("wide full width inline page render chart dashboard artifact centered")],
   },
   {
+    id: "thread-details-open-by-default",
+    title: msg("Show thread details by default"),
+    to: "/settings/appearance",
+    searchTerms: [msg("open close hide panel card automatically")],
+  },
+  {
     id: "thread-details-items",
     title: msg("Thread details"),
     to: "/settings/appearance",
