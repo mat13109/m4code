@@ -131,6 +131,12 @@ export const LinearIcon: Icon = (props) => (
   </svg>
 );
 
+export const PlaneIcon: Icon = (props) => (
+  <svg {...props} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M0 5.5Q0 4 1.4 4.7L6 7v5.5q0 1.2 1.1 1.75L11 16.2v2.3q0 1.5-1.4.8L1.1 15Q0 14.45 0 13.25ZM6 5.5Q6 4 7.4 4.7L12 7v5.5q0 1.2 1.1 1.75L17 16.2v2.3q0 1.5-1.4.8L11 17v-5.5q0-1.2-1.1-1.75L6 7.8ZM12 5.5q0-1.5 1.4-.8l8.5 4.3q1.1.55 1.1 1.75v7.75q0 1.5-1.4.8L17 17v-5.5q0-1.2-1.1-1.75L12 7.8Z" />
+  </svg>
+);
+
 export const JiraIcon: Icon = (props) => (
   <svg {...props} viewBox="0 0 24 24" fill="none">
     <path

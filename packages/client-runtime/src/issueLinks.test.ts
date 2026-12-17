@@ -42,6 +42,46 @@ describe("resolveIssueLinkTarget", () => {
     expect(target?.ref).toMatchObject({ tracker: "github", host: "github.com", ...expected });
   });
 
+  it("keeps the Plane instance, port and workspace when project keys repeat", () => {
+    const tracker = IssueTrackerKind.make("plane");
+    const accountId = IssueTrackerAccountId.make("second");
+    const connection = (workspace: string) => ({
+      tracker,
+      displayName: "Plane",
+      host: workspace,
+      workspace,
+      scopeNoun: "project",
+      credential: { label: "Personal API key", helpUrl: null },
+      connected: true,
+      account: "Ada",
+      detail: null,
+      scopes: [],
+    });
+    const primary = "https://plane.example/acme";
+    const other = "https://plane.example:8443/acme";
+    const resolve = (workspace: string) =>
+      resolveIssueLinkTarget({
+        url: `${workspace}/browse/ENG-7/`,
+        projects,
+        preferredProjectId: "p1",
+        trackers: {
+          trackers: [connection(primary)],
+          accounts: [{ ...connection(other), accountId }],
+          bindings: { [ProjectId.make("p1")]: { tracker, scope: "ENG" } },
+          accountBindings: { [ProjectId.make("p2")]: { tracker, scope: "ENG", accountId } },
+        },
+      })?.ref;
+    expect(resolve(other)).toEqual({
+      projectId: "p2",
+      tracker,
+      host: other,
+      scope: "ENG",
+      key: "ENG-7",
+    });
+    expect(resolve("https://plane.example/elsewhere")).toBeUndefined();
+    expect(resolve("https://plane.example.evil.test/acme")).toBeUndefined();
+  });
+
   it("reads a Linear link through the project bound to its team, else any bound to Linear", () => {
     const trackers = {
       trackers: [
@@ -122,6 +162,7 @@ describe("resolveIssueLinkTarget", () => {
 describe("mayContainStandaloneIssueLink", () => {
   it.each([
     ["[issue](https://linear.app/acme/issue/WEB-17)", true],
+    ["[issue](https://plane.internal:8443/acme/browse/ENG-7/)", true],
     ["[issue](https://github.com/acme/web/issues/7)", false],
   ])("classifies %s as %s", (text, expected) => {
     expect(mayContainStandaloneIssueLink(text)).toBe(expected);
