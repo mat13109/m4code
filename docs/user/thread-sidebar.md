@@ -33,7 +33,7 @@ If a turn fails because its workspace folder is missing, T3 pauses sending and s
 
 ## Sidebar layout and organization
 
-- **Move the thread list** (web/desktop) in **Settings → Appearance → Thread list position**. Choose **Right** (default) or **Left** on each device.
+- **Move the thread list** (web/desktop) in **Settings → Appearance → Thread list position**. Choose **Left** (default) or **Right** on each device.
 - **Resize or hide** (web/desktop) by dragging the sidebar's inner edge. Drag past its minimum width to hide it. Hover near the middle of the same window edge and click or drag the handle to bring it back.
 - **Drop files onto a thread** (web/desktop): Drag files from your computer onto any thread row to open it and attach them to its composer.
 - **Pin and reorder**: Pin a thread from its menu or drag threads between **Pinned**, **Active**, and **Settled** (or drag out of **Snoozed** to wake). On mobile, use **Arrange threads** or **Move up / Move down** in the thread menu. Custom order syncs across devices (requires an up-to-date server).
@@ -116,7 +116,7 @@ Merging or closing a PR can settle the thread if you opened it there, checked it
 - **Usage limits**: When a provider hits a rate/usage limit (**Limited**), press **Resume** in an empty composer after reset (or send a message). If the provider reports a reset time, choose **Resume at reset** or **Snooze until reset**—or enable defaults in **Settings → Threads** (**Resume after usage limits** / **Snooze until limits reset**).
 - **Subagents**: Follow delegated work in the conversation or tap the agent count beside the collapsed work duration on mobile. On web and desktop, you can also use **Lineage** or the right panel's **Subagents** tab. With proactive panels enabled, the tab opens automatically when a new subagent starts. After you dismiss it, it stays closed until another subagent starts or you reopen it. Stopping a parent thread also stops its delegated subagents. Subagents started internally by the provider are read-only. Message the parent thread instead.
 - **Running dev servers** (web/desktop): The thread details card lists local servers started by the thread's terminals or Claude agent with their ports. Click one to open it in the browser panel, or **Stop** to end it (macOS/Linux only).
-- The thread details panel starts closed on web and desktop. To start with it open, turn on **Settings → Appearance → Show thread details by default**. Press `Cmd/Ctrl+Shift+B` to show or hide the panel for one thread. Each thread remembers your choice.
+- To start with the panel closed on web and desktop, turn off **Settings → Appearance → Show thread details by default**. Press `Cmd/Ctrl+Shift+B` to show or hide the panel for one thread. Each thread remembers your choice.
 - To choose which rows appear, right-click the thread details card or open **Settings → Appearance → Thread details**.
 
 ## Open a thread beside the one you are in

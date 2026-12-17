@@ -407,8 +407,8 @@ export function AppearanceSettingsPanel() {
                   </SelectValue>
                 </SelectTrigger>
                 <SelectPopup align="end" alignItemWithTrigger={false}>
-                  <SelectItem value="left">{left}</SelectItem>
-                  <SelectItem value="right">{gt`Right (default)`}</SelectItem>
+                  <SelectItem value="left">{gt`Left (default)`}</SelectItem>
+                  <SelectItem value="right">{right}</SelectItem>
                 </SelectPopup>
               </Select>
             </div>

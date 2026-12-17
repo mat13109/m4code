@@ -11,8 +11,8 @@
 ## M4 sauce
 
 - [x] Custom m4code branding and icon
-- [x] Configurable thread list position (right by default, with a left option)
-- [x] Configurable thread details panel visibility (closed by default)
+- [x] Configurable thread list position (left by default, with a right option)
+- [x] Configurable thread details panel visibility (open by default)
 
 ## Windows portable edition
 
