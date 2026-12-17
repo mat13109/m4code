@@ -3463,6 +3463,8 @@
   "cbd275d81dc7eb35": "El invitado pierde el acceso y el enlace deja de funcionar.",
   "cf022fee5e77cd2f": "Dejar de compartir",
   "850ba6fd38377f70": "No se pudo dejar de compartir",
+  "a9dd431339f45fa6": "El enlace de invitado caducó",
+  "012e3236dca5e881": "Enlace de invitado activo",
   "e2b5f170e6809236": [["guestName"], " es un invitado"],
   "b3aad2dbbbd74823": "No se pudo enviar el mensaje del invitado",
   "3bb3bdfb5d4897f5": "No se pudo descartar el mensaje del invitado",
@@ -7107,6 +7109,7 @@
   "92e9afbfdc86045e": "El host de este servidor bloquea el sandbox en el que se ejecuta su navegador. Ejecuta esto una vez en el host y vuelve a intentarlo:",
   "edb75d060a9d1e01": "Al host de este servidor le faltan bibliotecas que necesita su navegador. Ejecuta esto una vez en el host y vuelve a intentarlo:",
   "324e032b346e5dd0": "La URL de DPoP no es válida.",
+  "71ef516a6e88d519": "No se pudo cargar la clave de prueba DPoP.",
   "bebb7714dd6b1312": "Sugerencia: comprueba que la fecha y hora automáticas están activadas en ambos dispositivos y vuelve a intentarlo.",
   "a0d101eb315155fe": "Sugerencia: vuelve a intentarlo. Si sigue fallando, la causa puede ser un desfase de reloj; comprueba que la fecha y hora automáticas están activadas en ambos dispositivos.",
   "60cda93de4503e9b": "Sugerencia: vuelve a intentarlo. Si el problema continúa, copia el ID de traza.",
@@ -13772,8 +13775,5 @@
   "7f0e9cdaa3da0311": "Solo este equipo puede acceder a esta dirección.",
   "37c44c4a7d92c39f": "Funciona desde cualquier lugar donde se pueda acceder a la dirección de este entorno, por ejemplo, mediante Tailscale o tu propio proxy.",
   "fa461fd0d1c3b73d": "No hay ningún servicio de autorización disponible para la solicitud al entorno.",
-  "6146d60f6c5840ee": "Vincula mediante un código QR o una dirección.",
-  "a9dd431339f45fa6": "El enlace de invitado caducó",
-  "012e3236dca5e881": "Enlace de invitado activo",
-  "71ef516a6e88d519": "No se pudo cargar la clave de prueba DPoP."
+  "6146d60f6c5840ee": "Vincula mediante un código QR o una dirección."
 }

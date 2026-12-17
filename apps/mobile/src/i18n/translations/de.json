@@ -3434,6 +3434,8 @@
   "cbd275d81dc7eb35": "Der Gast verliert den Zugriff und der Link funktioniert nicht mehr.",
   "cf022fee5e77cd2f": "Freigabe beenden",
   "850ba6fd38377f70": "Freigabe konnte nicht beendet werden",
+  "a9dd431339f45fa6": "Gastlink abgelaufen",
+  "012e3236dca5e881": "Gastlink aktiv",
   "e2b5f170e6809236": [["guestName"], " ist Gast"],
   "b3aad2dbbbd74823": "Gastnachricht konnte nicht gesendet werden",
   "3bb3bdfb5d4897f5": "Gastnachricht konnte nicht geschlossen werden",
@@ -7088,6 +7090,7 @@
   "92e9afbfdc86045e": "Der Host dieses Servers blockiert die Sandbox, in der sein Browser läuft. Führe dies einmal auf dem Host aus und versuche es dann erneut:",
   "edb75d060a9d1e01": "Auf dem Host dieses Servers fehlen Bibliotheken, die sein Browser braucht. Führe dies einmal auf dem Host aus und versuche es dann erneut:",
   "324e032b346e5dd0": "Die DPoP-URL ist ungültig.",
+  "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
   "bebb7714dd6b1312": "Tipp: Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist, und versuche es dann erneut.",
   "a0d101eb315155fe": "Tipp: Versuche es erneut. Wenn es weiter fehlschlägt, kann eine abweichende Uhrzeit die Ursache sein. Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist.",
   "60cda93de4503e9b": "Tipp: Versuche es erneut. Wenn das Problem bestehen bleibt, kopiere die Trace-ID.",
@@ -13779,8 +13782,5 @@
   "7f0e9cdaa3da0311": "Nur dieser Computer kann diese Adresse aufrufen.",
   "37c44c4a7d92c39f": "Funktioniert überall dort, wo die Adresse dieser Umgebung erreichbar ist, etwa über Tailscale oder einen eigenen Proxy.",
   "fa461fd0d1c3b73d": "Für die Anfrage an die Umgebung ist kein Autorisierungsdienst verfügbar.",
-  "6146d60f6c5840ee": "Mit QR-Code oder Adresse koppeln.",
-  "a9dd431339f45fa6": "Gastlink abgelaufen",
-  "012e3236dca5e881": "Gastlink aktiv",
-  "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden."
+  "6146d60f6c5840ee": "Mit QR-Code oder Adresse koppeln."
 }

@@ -9665,6 +9665,7 @@
   ],
   "ec5e89ce54bc1048": "Créer un lien",
   "e2b5f170e6809236": [["guestName"], " est invité"],
+  "012e3236dca5e881": "Lien invité actif",
   "46215f972e430c49": "Invité",
   "360366a33f235a20": [
     [
@@ -9679,6 +9680,7 @@
   "ff14af278ec777a8": ["Ignorer le message de ", ["guestName"]],
   "8f08cbfce09b2162": ["Envoyer le message de ", ["guestName"]],
   "18d166056c1ab6ff": "Arrêter le partage",
+  "7a2d510eac9e4587": "Lien invité expiré",
   "a43197fc01c3931b": "Le fil n’a pas pu être déplacé.",
   "f8aff030f772cdeb": "Machine sur laquelle continuer",
   "95aa1ee493ef0d9d": "Interrogation des machines liées…",
@@ -15206,6 +15208,7 @@
   "05c20e07375e8110": "Route ajoutée",
   "ecf6d25bd856417f": "Environnement connecté",
   "3b10ff2dab001152": [["environment"], " est maintenant joignable via SSH ", ["host"], "."],
+  "21dd63edce4ce9e5": [["host"], " est prêt via un tunnel géré par SSH."],
   "1ccb63be368ad475": [["environment"], " dispose maintenant d’un autre moyen de connexion."],
   "51b74d20061e5f02": "CODEAPPAIRAGE",
   "151bdbc3fd1566aa": "Ajouter un environnement",
@@ -22964,8 +22967,5 @@
   "fa461fd0d1c3b73d": "Aucun service d’autorisation n’est disponible pour cette requête vers l’environnement.",
   "6ff61b56aa9e0a67": "Utilisez une adresse HTTPS ou de bouclage pour connecter une application.",
   "4a05e19c97ff2077": "Les appareils connectés via votre réseau local seront déconnectés.",
-  "51a915c9766bd28c": "ajouter associer backend hôte code ssh configuration agent tunnel enregistré",
-  "012e3236dca5e881": "Lien invité actif",
-  "7a2d510eac9e4587": "Lien invité expiré",
-  "21dd63edce4ce9e5": [["host"], " est prêt via un tunnel géré par SSH."]
+  "51a915c9766bd28c": "ajouter associer backend hôte code ssh configuration agent tunnel enregistré"
 }

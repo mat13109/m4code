@@ -38,7 +38,8 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("replayMarkers", 
           .create(name, Uint8Array.from([1]))
           .pipe(Effect.andThen(setAge(`${name}.bin`, age)));
 
-      yield* writeAged("dpop-proof-old", Duration.sum(REPLAY_MARKER_MAX_AGE, Duration.seconds(1)));
+      const justExpired = Duration.sum(REPLAY_MARKER_MAX_AGE, Duration.seconds(1));
+      yield* writeAged("dpop-proof-old", justExpired);
       yield* writeAged("dpop-proof-at-max-age", REPLAY_MARKER_MAX_AGE);
       for (const name of REAL_SECRET_NAMES) yield* writeAged(name, Duration.days(30));
       const pendingSetFile = "dpop-proof-pending.bin.0000.tmp";

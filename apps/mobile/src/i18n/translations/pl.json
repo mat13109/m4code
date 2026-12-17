@@ -3576,6 +3576,8 @@
   "cbd275d81dc7eb35": "Gość straci dostęp, a link przestanie działać.",
   "cf022fee5e77cd2f": "Przestań udostępniać",
   "850ba6fd38377f70": "Nie udało się przestać udostępniać",
+  "a9dd431339f45fa6": "Link gościa wygasł",
+  "012e3236dca5e881": "Link gościa aktywny",
   "e2b5f170e6809236": [["guestName"], " to gość"],
   "b3aad2dbbbd74823": "Nie udało się wysłać wiadomości gościa",
   "3bb3bdfb5d4897f5": "Nie udało się odrzucić wiadomości gościa",
@@ -7832,6 +7834,7 @@
   "92e9afbfdc86045e": "Host tego serwera blokuje sandbox, w którym działa jego przeglądarka. Uruchom to raz na hoście, a potem spróbuj ponownie:",
   "edb75d060a9d1e01": "Hostowi tego serwera brakuje bibliotek, których potrzebuje jego przeglądarka. Uruchom to raz na hoście, a potem spróbuj ponownie:",
   "324e032b346e5dd0": "URL DPoP jest nieprawidłowy.",
+  "71ef516a6e88d519": "Nie udało się wczytać klucza dowodu DPoP.",
   "bebb7714dd6b1312": "Podpowiedź: sprawdź, że na obu urządzeniach włączono automatyczną datę i godzinę, a potem spróbuj ponownie.",
   "a0d101eb315155fe": "Podpowiedź: spróbuj ponownie. Jeśli nadal się nie uda, przyczyną może być rozjechany zegar; sprawdź, że na obu urządzeniach włączono automatyczną datę i godzinę.",
   "60cda93de4503e9b": "Podpowiedź: spróbuj ponownie. Jeśli problem będzie się powtarzał, skopiuj identyfikator trace'a.",
@@ -14885,8 +14888,5 @@
   "7f0e9cdaa3da0311": "Tylko ten komputer może wywołać ten adres.",
   "37c44c4a7d92c39f": "Działa wszędzie tam, gdzie adres tego środowiska jest osiągalny, na przykład przez Tailscale lub własny serwer proxy.",
   "fa461fd0d1c3b73d": "Brak usługi autoryzacji dostępnej dla żądania do środowiska.",
-  "6146d60f6c5840ee": "Sparuj za pomocą kodu QR lub adresu.",
-  "a9dd431339f45fa6": "Link gościa wygasł",
-  "012e3236dca5e881": "Link gościa aktywny",
-  "71ef516a6e88d519": "Nie udało się wczytać klucza dowodu DPoP."
+  "6146d60f6c5840ee": "Sparuj za pomocą kodu QR lub adresu."
 }

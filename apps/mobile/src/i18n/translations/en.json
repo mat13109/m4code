@@ -3419,6 +3419,8 @@
   "cbd275d81dc7eb35": "The guest loses access and the link stops working.",
   "cf022fee5e77cd2f": "Stop sharing",
   "850ba6fd38377f70": "Could not stop sharing",
+  "a9dd431339f45fa6": "Guest link expired",
+  "012e3236dca5e881": "Guest link active",
   "e2b5f170e6809236": [["guestName"], " is a guest"],
   "b3aad2dbbbd74823": "Could not send guest message",
   "3bb3bdfb5d4897f5": "Could not dismiss guest message",
@@ -6999,6 +7001,7 @@
   "92e9afbfdc86045e": "This server's host blocks the sandbox its browser runs in. Run this once on the host, then try again:",
   "edb75d060a9d1e01": "This server's host is missing libraries its browser needs. Run this once on the host, then try again:",
   "324e032b346e5dd0": "DPoP URL is invalid.",
+  "71ef516a6e88d519": "Could not load DPoP proof key.",
   "bebb7714dd6b1312": "Hint: Check that automatic date and time is enabled on both devices, then try again.",
   "a0d101eb315155fe": "Hint: Try again. If it still fails, clock skew may be the cause; check that automatic date and time is enabled on both devices.",
   "60cda93de4503e9b": "Hint: Try again. If the problem continues, copy the trace ID.",
@@ -13576,8 +13579,5 @@
   "7f0e9cdaa3da0311": "Only this computer can call this address.",
   "37c44c4a7d92c39f": "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy.",
   "fa461fd0d1c3b73d": "No authorization service is available for the environment request.",
-  "6146d60f6c5840ee": "Pair with a QR code or address.",
-  "a9dd431339f45fa6": "Guest link expired",
-  "012e3236dca5e881": "Guest link active",
-  "71ef516a6e88d519": "Could not load DPoP proof key."
+  "6146d60f6c5840ee": "Pair with a QR code or address."
 }

@@ -1812,7 +1812,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
             image: "arrow.up.right",
             // The server refuses a move while a turn runs.
             attributes: { disabled: !threadCanArchive(thread.runtime) },
-          },
+          } satisfies MenuAction,
         ]
       : [];
     const copyActions: MenuAction[] = [

@@ -9584,6 +9584,7 @@
   ],
   "ec5e89ce54bc1048": "Skapa länk",
   "e2b5f170e6809236": [["guestName"], " är gäst"],
+  "012e3236dca5e881": "Gästlänken är aktiv",
   "46215f972e430c49": "Gäst",
   "360366a33f235a20": [
     [
@@ -9598,6 +9599,7 @@
   "ff14af278ec777a8": ["Avvisa meddelande från ", ["guestName"]],
   "8f08cbfce09b2162": ["Skicka meddelande från ", ["guestName"]],
   "18d166056c1ab6ff": "Sluta dela",
+  "7a2d510eac9e4587": "Gästlänken har gått ut",
   "a43197fc01c3931b": "Tråden kunde inte flyttas.",
   "f8aff030f772cdeb": "Dator att fortsätta på",
   "95aa1ee493ef0d9d": "Frågar länkade maskiner…",
@@ -15094,6 +15096,7 @@
   "05c20e07375e8110": "Rutten lades till",
   "ecf6d25bd856417f": "Miljön ansluten",
   "3b10ff2dab001152": [["environment"], " kan nu nås via SSH ", ["host"], "."],
+  "21dd63edce4ce9e5": [["host"], " är redo via en SSH-hanterad tunnel."],
   "1ccb63be368ad475": [["environment"], " har nu ytterligare ett sätt att ansluta."],
   "51b74d20061e5f02": "PARKOPPLINGSKOD",
   "151bdbc3fd1566aa": "Lägg till miljö",
@@ -22741,8 +22744,5 @@
   "fa461fd0d1c3b73d": "Det finns ingen auktoriseringstjänst för begäran till miljön.",
   "6ff61b56aa9e0a67": "Använd en HTTPS- eller loopback-adress för att ansluta en app.",
   "4a05e19c97ff2077": "Enheter som är anslutna via det lokala nätverket kopplas från.",
-  "51a915c9766bd28c": "lägg till parkoppla backend värd kod ssh konfiguration agent tunnel sparad",
-  "012e3236dca5e881": "Gästlänken är aktiv",
-  "7a2d510eac9e4587": "Gästlänken har gått ut",
-  "21dd63edce4ce9e5": [["host"], " är redo via en SSH-hanterad tunnel."]
+  "51a915c9766bd28c": "lägg till parkoppla backend värd kod ssh konfiguration agent tunnel sparad"
 }

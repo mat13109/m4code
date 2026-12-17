@@ -3447,6 +3447,8 @@
   "cbd275d81dc7eb35": "Gästen förlorar åtkomsten och länken slutar fungera.",
   "cf022fee5e77cd2f": "Sluta dela",
   "850ba6fd38377f70": "Kunde inte sluta dela",
+  "a9dd431339f45fa6": "Gästlänken har gått ut",
+  "012e3236dca5e881": "Gästlänken är aktiv",
   "e2b5f170e6809236": [["guestName"], " är gäst"],
   "b3aad2dbbbd74823": "Kunde inte skicka gästmeddelandet",
   "3bb3bdfb5d4897f5": "Kunde inte avfärda gästmeddelandet",
@@ -7069,6 +7071,7 @@
   "92e9afbfdc86045e": "Värden för den här servern blockerar sandlådan som dess webbläsare körs i. Kör det här en gång på värden och försök sedan igen:",
   "edb75d060a9d1e01": "Värden för den här servern saknar bibliotek som dess webbläsare behöver. Kör det här en gång på värden och försök sedan igen:",
   "324e032b346e5dd0": "DPoP-URL:en är ogiltig.",
+  "71ef516a6e88d519": "Kunde inte läsa in DPoP-bevisnyckeln.",
   "bebb7714dd6b1312": "Tips: Kontrollera att automatiskt datum och tid är aktiverat på båda enheterna och försök sedan igen.",
   "a0d101eb315155fe": "Tips: Försök igen. Om det fortfarande misslyckas kan klockavvikelse vara orsaken; kontrollera att automatiskt datum och tid är aktiverat på båda enheterna.",
   "60cda93de4503e9b": "Tips: Försök igen. Om problemet kvarstår, kopiera spårnings-ID:t.",
@@ -13644,8 +13647,5 @@
   "7f0e9cdaa3da0311": "Endast den här datorn kan anropa den här adressen.",
   "37c44c4a7d92c39f": "Fungerar överallt där miljöns adress är nåbar, till exempel via Tailscale eller din egen proxy.",
   "fa461fd0d1c3b73d": "Det finns ingen auktoriseringstjänst för begäran till miljön.",
-  "6146d60f6c5840ee": "Parkoppla med en QR-kod eller en adress.",
-  "a9dd431339f45fa6": "Gästlänken har gått ut",
-  "012e3236dca5e881": "Gästlänken är aktiv",
-  "71ef516a6e88d519": "Kunde inte läsa in DPoP-bevisnyckeln."
+  "6146d60f6c5840ee": "Parkoppla med en QR-kod eller en adress."
 }

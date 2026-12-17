@@ -9678,6 +9678,7 @@
   ],
   "ec5e89ce54bc1048": "Link erstellen",
   "e2b5f170e6809236": [["guestName"], " ist Gast"],
+  "012e3236dca5e881": "Gastlink aktiv",
   "46215f972e430c49": "Gast",
   "360366a33f235a20": [
     [
@@ -9692,6 +9693,7 @@
   "ff14af278ec777a8": ["Nachricht von ", ["guestName"], " verwerfen"],
   "8f08cbfce09b2162": ["Nachricht von ", ["guestName"], " senden"],
   "18d166056c1ab6ff": "Freigabe beenden",
+  "7a2d510eac9e4587": "Gastlink abgelaufen",
   "a43197fc01c3931b": "Der Thread konnte nicht verschoben werden.",
   "f8aff030f772cdeb": "Rechner, auf dem fortgesetzt wird",
   "95aa1ee493ef0d9d": "Verknüpfte Rechner werden abgefragt…",
@@ -15184,6 +15186,7 @@
   "05c20e07375e8110": "Route hinzugefügt",
   "ecf6d25bd856417f": "Umgebung verbunden",
   "3b10ff2dab001152": [["environment"], " ist jetzt über SSH ", ["host"], " erreichbar."],
+  "21dd63edce4ce9e5": [["host"], " ist über einen SSH-verwalteten Tunnel bereit."],
   "1ccb63be368ad475": [["environment"], " hat jetzt eine weitere Verbindungsmöglichkeit."],
   "51b74d20061e5f02": "KOPPLUNGSCODE",
   "151bdbc3fd1566aa": "Umgebung hinzufügen",
@@ -22916,8 +22919,5 @@
   "fa461fd0d1c3b73d": "Für die Anfrage an die Umgebung ist kein Autorisierungsdienst verfügbar.",
   "6ff61b56aa9e0a67": "Verwende eine HTTPS- oder Loopback-Adresse, um eine App zu verbinden.",
   "4a05e19c97ff2077": "Geräte im lokalen Netzwerk werden getrennt.",
-  "51a915c9766bd28c": "hinzufügen koppeln Backend Host Code SSH Konfiguration Agent Tunnel gespeichert",
-  "012e3236dca5e881": "Gastlink aktiv",
-  "7a2d510eac9e4587": "Gastlink abgelaufen",
-  "21dd63edce4ce9e5": [["host"], " ist über einen SSH-verwalteten Tunnel bereit."]
+  "51a915c9766bd28c": "hinzufügen koppeln Backend Host Code SSH Konfiguration Agent Tunnel gespeichert"
 }

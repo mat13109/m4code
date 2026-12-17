@@ -9483,6 +9483,7 @@
   ],
   "ec5e89ce54bc1048": "Create link",
   "e2b5f170e6809236": [["guestName"], " is a guest"],
+  "012e3236dca5e881": "Guest link active",
   "46215f972e430c49": "Guest",
   "360366a33f235a20": [
     [
@@ -9497,6 +9498,7 @@
   "ff14af278ec777a8": ["Dismiss message from ", ["guestName"]],
   "8f08cbfce09b2162": ["Send message from ", ["guestName"]],
   "18d166056c1ab6ff": "Stop sharing",
+  "7a2d510eac9e4587": "Guest link expired",
   "a43197fc01c3931b": "The thread could not be moved.",
   "f8aff030f772cdeb": "Machine to continue on",
   "95aa1ee493ef0d9d": "Asking linked machines…",
@@ -14988,6 +14990,7 @@
   "05c20e07375e8110": "Route added",
   "ecf6d25bd856417f": "Environment connected",
   "3b10ff2dab001152": [["environment"], " can now be reached over SSH ", ["host"], "."],
+  "21dd63edce4ce9e5": [["host"], " is ready over an SSH-managed tunnel."],
   "1ccb63be368ad475": [["environment"], " now has another way to connect."],
   "51b74d20061e5f02": "PAIRCODE",
   "151bdbc3fd1566aa": "Add environment",
@@ -22611,8 +22614,5 @@
   "fa461fd0d1c3b73d": "No authorization service is available for the environment request.",
   "6ff61b56aa9e0a67": "Use an HTTPS or loopback address to connect an app.",
   "4a05e19c97ff2077": "Devices connected over your local network will disconnect.",
-  "51a915c9766bd28c": "add pair backend host code ssh config agent tunnel saved",
-  "012e3236dca5e881": "Guest link active",
-  "7a2d510eac9e4587": "Guest link expired",
-  "21dd63edce4ce9e5": [["host"], " is ready over an SSH-managed tunnel."]
+  "51a915c9766bd28c": "add pair backend host code ssh config agent tunnel saved"
 }

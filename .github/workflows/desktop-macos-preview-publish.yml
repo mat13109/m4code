@@ -215,7 +215,6 @@ jobs:
           fi
           echo "version=${base_version}-pr.${PR_NUMBER}.${BUILD_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
 
-
       # Only the default-branch revision that owns this workflow supplies the
       # validator. Never check out the PR in a workflow_run job.
       - name: Checkout trusted artifact validator

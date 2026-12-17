@@ -9617,6 +9617,7 @@
   ],
   "ec5e89ce54bc1048": "Crear enlace",
   "e2b5f170e6809236": [["guestName"], " es un invitado"],
+  "012e3236dca5e881": "Enlace de invitado activo",
   "46215f972e430c49": "Invitado",
   "360366a33f235a20": [
     [
@@ -9631,6 +9632,7 @@
   "ff14af278ec777a8": ["Descartar el mensaje de ", ["guestName"]],
   "8f08cbfce09b2162": ["Enviar el mensaje de ", ["guestName"]],
   "18d166056c1ab6ff": "Dejar de compartir",
+  "7a2d510eac9e4587": "El enlace de invitado caducó",
   "a43197fc01c3931b": "No se pudo mover el hilo.",
   "f8aff030f772cdeb": "Máquina en la que continuar",
   "95aa1ee493ef0d9d": "Consultando las máquinas vinculadas…",
@@ -15155,6 +15157,7 @@
   "05c20e07375e8110": "Ruta añadida",
   "ecf6d25bd856417f": "Entorno conectado",
   "3b10ff2dab001152": ["Ahora se puede acceder a ", ["environment"], " por SSH ", ["host"], "."],
+  "21dd63edce4ce9e5": [["host"], " está listo mediante un túnel gestionado por SSH."],
   "1ccb63be368ad475": [["environment"], " tiene ahora otra forma de conectarse."],
   "51b74d20061e5f02": "CÓDIGO",
   "151bdbc3fd1566aa": "Añadir entorno",
@@ -22890,8 +22893,5 @@
   "fa461fd0d1c3b73d": "No hay ningún servicio de autorización disponible para la solicitud al entorno.",
   "6ff61b56aa9e0a67": "Usa una dirección HTTPS o de bucle local para conectar una aplicación.",
   "4a05e19c97ff2077": "Se desconectarán los dispositivos conectados a través de tu red local.",
-  "51a915c9766bd28c": "añadir vincular backend servidor código ssh configuración agente túnel guardado",
-  "012e3236dca5e881": "Enlace de invitado activo",
-  "7a2d510eac9e4587": "El enlace de invitado caducó",
-  "21dd63edce4ce9e5": [["host"], " está listo mediante un túnel gestionado por SSH."]
+  "51a915c9766bd28c": "añadir vincular backend servidor código ssh configuración agente túnel guardado"
 }

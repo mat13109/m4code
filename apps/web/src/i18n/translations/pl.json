@@ -10629,6 +10629,7 @@
   ],
   "ec5e89ce54bc1048": "Utwórz link",
   "e2b5f170e6809236": [["guestName"], " jest gościem"],
+  "012e3236dca5e881": "Link gościa aktywny",
   "46215f972e430c49": "Gość",
   "360366a33f235a20": [
     [
@@ -10645,6 +10646,7 @@
   "ff14af278ec777a8": ["Zamknij wiadomość od ", ["guestName"]],
   "8f08cbfce09b2162": ["Wyślij wiadomość od ", ["guestName"]],
   "18d166056c1ab6ff": "Przestań udostępniać",
+  "7a2d510eac9e4587": "Link gościa wygasł",
   "a43197fc01c3931b": "Nie udało się przenieść wątku.",
   "f8aff030f772cdeb": "Komputer, na którym kontynuować",
   "95aa1ee493ef0d9d": "Odpytywanie powiązanych komputerów…",
@@ -16538,6 +16540,7 @@
     ["host"],
     "."
   ],
+  "21dd63edce4ce9e5": [["host"], " jest gotowy przez zarządzany tunel SSH."],
   "1ccb63be368ad475": ["Środowisko ", ["environment"], " ma teraz inny sposób połączenia."],
   "51b74d20061e5f02": "PAIRCODE",
   "151bdbc3fd1566aa": "Dodaj środowisko",
@@ -24575,8 +24578,5 @@
   "fa461fd0d1c3b73d": "Brak usługi autoryzacji dostępnej dla żądania do środowiska.",
   "6ff61b56aa9e0a67": "Aby połączyć aplikację, użyj adresu HTTPS lub adresu pętli zwrotnej.",
   "4a05e19c97ff2077": "Urządzenia połączone przez sieć lokalną zostaną rozłączone.",
-  "51a915c9766bd28c": "dodaj sparuj backend host kod ssh konfiguracja agent tunel zapisane",
-  "012e3236dca5e881": "Link gościa aktywny",
-  "7a2d510eac9e4587": "Link gościa wygasł",
-  "21dd63edce4ce9e5": [["host"], " jest gotowy przez zarządzany tunel SSH."]
+  "51a915c9766bd28c": "dodaj sparuj backend host kod ssh konfiguracja agent tunel zapisane"
 }

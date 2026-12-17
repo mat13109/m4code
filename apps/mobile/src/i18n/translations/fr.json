@@ -3470,6 +3470,8 @@
   "cbd275d81dc7eb35": "L’invité perd l’accès et le lien cesse de fonctionner.",
   "cf022fee5e77cd2f": "Arrêter le partage",
   "850ba6fd38377f70": "Impossible d’arrêter le partage",
+  "a9dd431339f45fa6": "Lien invité expiré",
+  "012e3236dca5e881": "Lien invité actif",
   "e2b5f170e6809236": [["guestName"], " est invité"],
   "b3aad2dbbbd74823": "Impossible d’envoyer le message de l’invité",
   "3bb3bdfb5d4897f5": "Impossible d’ignorer le message de l’invité",
@@ -7128,6 +7130,7 @@
   "92e9afbfdc86045e": "L’hôte de ce serveur bloque le bac à sable dans lequel tourne son navigateur. Exécutez ceci une fois sur l’hôte, puis réessayez :",
   "edb75d060a9d1e01": "Il manque à l’hôte de ce serveur des bibliothèques nécessaires à son navigateur. Exécutez ceci une fois sur l’hôte, puis réessayez :",
   "324e032b346e5dd0": "L’URL DPoP n’est pas valide.",
+  "71ef516a6e88d519": "Impossible de charger la clé de preuve DPoP.",
   "bebb7714dd6b1312": "Astuce : vérifiez que la date et l’heure automatiques sont activées sur les deux appareils, puis réessayez.",
   "a0d101eb315155fe": "Astuce : réessayez. Si l’échec persiste, un décalage d’horloge peut en être la cause ; vérifiez que la date et l’heure automatiques sont activées sur les deux appareils.",
   "60cda93de4503e9b": "Astuce : réessayez. Si le problème persiste, copiez l’ID de trace.",
@@ -13791,8 +13794,5 @@
   "7f0e9cdaa3da0311": "Seul cet ordinateur peut accéder à cette adresse.",
   "37c44c4a7d92c39f": "Fonctionne partout où l’adresse de cet environnement est accessible, par exemple via Tailscale ou votre propre proxy.",
   "fa461fd0d1c3b73d": "Aucun service d’autorisation n’est disponible pour cette requête vers l’environnement.",
-  "6146d60f6c5840ee": "Associez un appareil avec un code QR ou une adresse.",
-  "a9dd431339f45fa6": "Lien invité expiré",
-  "012e3236dca5e881": "Lien invité actif",
-  "71ef516a6e88d519": "Impossible de charger la clé de preuve DPoP."
+  "6146d60f6c5840ee": "Associez un appareil avec un code QR ou une adresse."
 }
