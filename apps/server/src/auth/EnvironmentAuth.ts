@@ -848,16 +848,15 @@ export const make = Effect.gen(function* () {
   const otherSessionRevocations = yield* Ref.make(0);
   const issueUnlessOthersRevokedSince = <A, E>(since: number, issue: Effect.Effect<A, E>) =>
     Ref.get(otherSessionRevocations).pipe(
-      Effect.flatMap(
-        (count): Effect.Effect<A, E | ServerAuthInvalidCredentialError> =>
-          count === since
-            ? issue
-            : Effect.fail(
-                new ServerAuthInvalidCredentialError({
-                  diagnostic: "All other sessions were revoked before this one was issued.",
-                  credentialFailureReason: "session_revoked",
-                }),
-              ),
+      Effect.flatMap((count): Effect.Effect<A, E | ServerAuthInvalidCredentialError> =>
+        count === since
+          ? issue
+          : Effect.fail(
+              new ServerAuthInvalidCredentialError({
+                diagnostic: "All other sessions were revoked before this one was issued.",
+                credentialFailureReason: "session_revoked",
+              }),
+            ),
       ),
       sessionLock.withPermits(1),
     );
@@ -1250,13 +1249,11 @@ export const make = Effect.gen(function* () {
   const listClientSessions: EnvironmentAuth["Service"]["listClientSessions"] = (currentSessionId) =>
     listSessions().pipe(
       Effect.map((clientSessions) =>
-        clientSessions.map(
-          (clientSession): AuthClientSession => ({
-            ...clientSession,
-            ...authScopeResponse(clientSession.scopes),
-            current: clientSession.sessionId === currentSessionId,
-          }),
-        ),
+        clientSessions.map((clientSession): AuthClientSession => ({
+          ...clientSession,
+          ...authScopeResponse(clientSession.scopes),
+          current: clientSession.sessionId === currentSessionId,
+        })),
       ),
       Effect.withSpan("EnvironmentAuth.listClientSessions"),
     );

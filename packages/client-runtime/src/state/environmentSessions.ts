@@ -121,7 +121,7 @@ function initialConfigOption<E>(
   );
 }
 
-const supervisorChanges = <A,>(
+const supervisorChanges = <A>(
   environmentId: EnvironmentId,
   select: (supervisor: EnvironmentSupervisor.EnvironmentSupervisor["Service"]) => Stream.Stream<A>,
   onRemoved?: Stream.Stream<A>,
@@ -338,7 +338,7 @@ const make = Effect.gen(function* () {
     idleTimeToLive: IDLE_TIME_TO_LIVE,
   });
   const changes =
-    <A,>(select: (entry: SessionEntry) => SubscriptionRef.SubscriptionRef<A>) =>
+    <A>(select: (entry: SessionEntry) => SubscriptionRef.SubscriptionRef<A>) =>
     (environmentId: EnvironmentId) =>
       Stream.unwrap(
         Effect.map(RcMap.get(entries, environmentId), (entry) =>

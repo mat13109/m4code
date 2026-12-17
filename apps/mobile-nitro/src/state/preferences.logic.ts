@@ -356,7 +356,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
 const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Preferences));
 
-const fieldOr = <A,>(schema: Schema.Schema<A>, value: unknown, fallback: A): A =>
+const fieldOr = <A>(schema: Schema.Schema<A>, value: unknown, fallback: A): A =>
   Schema.is(schema)(value) ? value : fallback;
 
 function decodeNavigationTabs(value: unknown): ReadonlyArray<NavigationTab> {

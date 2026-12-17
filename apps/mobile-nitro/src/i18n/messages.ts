@@ -84,7 +84,7 @@ let activeResolver = makeResolver(DEFAULT_LOCALE);
 export const m: MessageResolver = ((message, values) =>
   activeResolver(message, values)) as MessageResolver;
 
-const subscribe = (listener: () => void) => {
+export const onLocaleChange = (listener: () => void) => {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
@@ -93,17 +93,17 @@ const subscribe = (listener: () => void) => {
 
 /** `m` for render: the component re-renders, with a new resolver, when the language changes. */
 export function useMessages(): MessageResolver {
-  return useSyncExternalStore(subscribe, () => activeResolver);
+  return useSyncExternalStore(onLocaleChange, () => activeResolver);
 }
 
 /** The catalog locale in use, such as "de". */
 export function useLocale(): string {
-  return useSyncExternalStore(subscribe, () => activeLocale);
+  return useSyncExternalStore(onLocaleChange, () => activeLocale);
 }
 
 /** The device tag the chosen language matched (such as "de-AT"), for dates and numbers. */
 export function useFormattingLocale(): string {
-  return useSyncExternalStore(subscribe, currentFormattingLocale);
+  return useSyncExternalStore(onLocaleChange, currentFormattingLocale);
 }
 
 /** Non-hook snapshot of the active formatting locale for async helpers and stores. */

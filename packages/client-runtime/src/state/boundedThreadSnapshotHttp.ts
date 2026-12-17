@@ -92,24 +92,22 @@ export const layer: Layer.Layer<
           ...(options?.deferTurns === undefined ? {} : { deferTurns: options.deferTurns }),
           ...(options?.historyGap === undefined ? {} : { historyGap: options.historyGap }),
         }).pipe(
-          Effect.map(
-            (bounded): ThreadSnapshotLoader.ThreadSnapshotLoadResult => ({
-              _tag: "present",
-              snapshot: {
-                snapshotSequence: bounded.snapshotSequence,
-                projection: bounded.projection,
-                latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
-              },
-              history: {
-                historyCursor: bounded.historyCursor,
-                hasMoreHistory: bounded.hasMoreHistory,
-                latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
-                ...(bounded.historyGapCursor === undefined
-                  ? {}
-                  : { historyGapCursor: bounded.historyGapCursor }),
-              },
-            }),
-          ),
+          Effect.map((bounded): ThreadSnapshotLoader.ThreadSnapshotLoadResult => ({
+            _tag: "present",
+            snapshot: {
+              snapshotSequence: bounded.snapshotSequence,
+              projection: bounded.projection,
+              latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
+            },
+            history: {
+              historyCursor: bounded.historyCursor,
+              hasMoreHistory: bounded.hasMoreHistory,
+              latestLocalTurnOrdinal: bounded.latestLocalTurnOrdinal,
+              ...(bounded.historyGapCursor === undefined
+                ? {}
+                : { historyGapCursor: bounded.historyGapCursor }),
+            },
+          })),
           Effect.provideService(HttpClient.HttpClient, httpClient),
           Effect.catchTags({
             EnvironmentResourceNotFoundError: () =>

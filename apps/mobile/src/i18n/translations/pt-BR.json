@@ -137,10 +137,6 @@
   "231ebd12f91c2ba1": "Tentar agora",
   "10da7d087cc8511f": "Fechar",
   "90affb45e8855742": ["Abrir em ", ["host"]],
-  "8f29268b15b0a3c9": "Falhou",
-  "23690dc2752c51ab": "Concluído",
-  "12e4510bcfeef6b2": "Aprovação",
-  "7d9704d50fa99df2": "Resposta",
   "63765670d612e2c0": [
     [
       "count",
@@ -151,16 +147,6 @@
       }
     ]
   ],
-  "7ab883f5e0a44930": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ativo"],
-        "other": [["count"], " ativos"]
-      }
-    ]
-  ],
   "6d57d44e56da252c": [
     [
       "count",
@@ -168,16 +154,6 @@
       {
         "one": [["count"], " precisa de atenção"],
         "other": [["count"], " precisam de atenção"]
-      }
-    ]
-  ],
-  "eb61a3b5f74c6a29": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " precisa de você"],
-        "other": [["count"], " precisam de você"]
       }
     ]
   ],
@@ -317,9 +293,6 @@
   "70ea96f13745580c": "Copiar",
   "79be67c8885af022": "Reconectar",
   "d3525873a1d4f72a": "Nova aba",
-  "1b724aa461039271": "Negar",
-  "24cb27df6ff1c9fc": "Aprovar",
-  "97ed055d2ecca1c8": [["browser"], " no ", ["os"]],
   "e7a37653f2b87ef6": "Não foi possível desligar o dispositivo",
   "dcf0f00c5d2ac4a2": "Dispositivos",
   "18457433acb0b0d5": ["Tentar ", ["host"], " novamente"],
@@ -974,10 +947,7 @@
   "8731715f1dd2fde8": "HEAD desanexado",
   "4c90a3a03d1720a2": "Esta ação não está disponível.",
   "40676cb9dd979252": "Mais",
-  "8d24ceefd60e376d": [["url"], " falhou: ", ["detail"]],
-  "8644905e6409f91f": [["url"], " falhou"],
   "80f2e896f90df81a": "O ambiente não está conectado.",
-  "9d9c18268cdf1faf": "Conectando",
   "ea5758af01cd62b9": "Inicie ou reconecte um ambiente antes de adicionar um projeto.",
   "5fc39e81d8249875": "Ambientes",
   "feb51d2aa0bc4416": "Novo projeto",
@@ -2138,7 +2108,6 @@
   "67fd501fd7aa6a46": "O QR code escaneado não foi reconhecido.",
   "43f4881f5172b3f8": "Toque para escanear",
   "c7cdc09400dfe9c4": ["Boas-vindas ao ", ["product"]],
-  "099277a4acd415fa": "Emparelhe com um código QR ou endereço",
   "f98291ef4a631feb": [
     "No computador, abra Compartilhamento e acesso ou execute ",
     ["command"],
@@ -2149,7 +2118,6 @@
   "0c883e0c85fa0dc2": "Código",
   "1beaf4a85c14844b": "Código de pareamento",
   "db241d2806290873": "Para máquinas na sua rede local ou tailnet. A máquina mantém as próprias credenciais dos provedores.",
-  "52e33943213027a8": ["Entrar no ", ["product"]],
   "80015361e96c9fa9": "Sistema",
   "16f6b88e3730bacf": "Claro",
   "72fcf8a60ce58eb4": "Escuro",
@@ -2235,8 +2203,6 @@
   "4453bd64f3953ed4": ["Pasta de configuração, ex.: ", ["path"]],
   "200b118f02777c45": "Adicionar",
   "819a868b666b7c22": "Remover deste dispositivo?",
-  "76f6f402837b10f8": ["Esquece ", ["name"], " e as threads em cache dele neste dispositivo."],
-  "c90db88f9421b5ae": ["Abrir ", ["account"]],
   "27e712cc626ee211": [
     "Esquece ",
     ["name"],
@@ -2252,8 +2218,6 @@
   "cd6d6c0e481568bc": "Não foi possível atualizar o ambiente.",
   "4d740e0fd35a516f": ["Tentando novamente · tentativa ", ["attempt"]],
   "2ca15ba9ec14d00b": "Copiar ID de rastreamento",
-  "a41805151a6b0023": "Não foi possível conectar",
-  "db714e2e3e4ef7a4": ["Não foi possível carregar os ambientes do ", ["product"]],
   "334e3eabe5154891": "Este ambiente não está mais salvo neste dispositivo.",
   "7f5cfe1a85fac4f2": "Conecte este ambiente para gerenciá-lo.",
   "3506f333d9e42368": "Esta conexão não tem permissão para gerenciar o ambiente.",
@@ -2672,18 +2636,12 @@
   "6422aaf10e826a7a": "Impede que o computador entre em repouso enquanto os agentes trabalham. Fechar a tampa do notebook ainda o coloca em repouso.",
   "b35682794f0edef1": "Conexões",
   "d29aa6295b2ed960": "entrar",
-  "15368ca423bc9cd5": "sair",
   "d84e696bb1658803": "login",
-  "ae8f72ec28f47d7e": "conectar",
   "f31a9409e10172ef": "servidores",
   "2dbf1c7e4745f022": "conexões",
   "9689e15f797be904": "parear",
   "e1bd85c4f298dc02": "adicionar ambiente",
   "b7fb5519c4fee282": "remoto",
-  "09c824c2dfe2fb8c": "Notificações",
-  "5de16c52eebfced6": "push",
-  "5cd5f0f321150acb": "alertas",
-  "804a644038174687": "atividade dos agentes",
   "236a3358c0e50ed0": "Geral",
   "b7508c3a0ad5f520": "idioma",
   "5fe640082d58acf3": "localidade",
@@ -2798,7 +2756,6 @@
   "298e2b4f7b736140": "arquivadas",
   "7ad97e99a67c320a": "restaurar",
   "dbe4d4294fc7cffa": "desarquivar",
-  "851798a4c85015c2": "Verificando",
   "776b57ff6b80a04d": "Buscar configurações",
   "a2e7c3bdcb180f43": ["Nenhuma configuração encontrada para “", ["query"], "”."],
   "92d06a062c5b5236": "Adicionar ambiente",
@@ -2809,7 +2766,6 @@
   "7fb67bd2033ffe8f": "Tarefa agendada",
   "91f39260b17d267c": "Aviso de licença",
   "49cdf81a7cacba8c": "Jurídico",
-  "7ab6ee084822c3f4": ["Configurar ", ["product"]],
   "4167f1bf8f061fad": "Não foi possível salvar as configurações.",
   "3de25d9875977472": "Provedores de controle de versão",
   "fafcf022ae34940d": "Verificar novamente",
@@ -2885,8 +2841,6 @@
     ["tracker"],
     " para cada projeto. As issues deles aparecem ao lado das do repositório, e os agentes criam novas issues no primeiro, a menos que outro seja pedido."
   ],
-  "94faa9bf76c95da8": ["Vinculado em ", ["date"]],
-  "6f56ff5d7cff7b06": [["message"], "\n\nID do trace: ", ["traceId"]],
   "5bd53cc3c8ecec50": "Carregando ambientes",
   "a7a73f7a39f6790a": "One line",
   "68a4c492229c25be": "Wrap to two lines",
@@ -3521,7 +3475,6 @@
   "07e1ec06abd2c4fd": "Enviar",
   "54346cbaeca965aa": "Copiar",
   "4ed77e52e0fef492": "Esta thread foi excluída.",
-  "ec5e89ce54bc1048": "Criar link",
   "f98692d4248cd7c5": "Não foi possível torná-la uma conversa normal",
   "54636ba8f7b5d514": "Esta conversa foi movida para cá por um vínculo limitado",
   "e12d120334726a46": [
@@ -10734,26 +10687,6 @@
       "t": "s"
     }
   },
-  "303f9e0e53a6ce33": ["Ações de ", ["environment"]],
-  "380ac33a4ff9f22e": "Carregando ambientes",
-  "b5875c7ea9458719": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "Não foi possível preservar os rascunhos locais de ",
-          ["count"],
-          " ambiente na nuvem antes de sair."
-        ],
-        "other": [
-          "Não foi possível preservar os rascunhos locais de ",
-          ["count"],
-          " ambientes na nuvem antes de sair."
-        ]
-      }
-    ]
-  ],
   "8895876176426e1e": "A coordenada da chave DPoP não tem 32 bytes canônicos.",
   "f45d8b49e274c62e": "A chave pública DPoP gerada não é um ponto P-256 não comprimido.",
   "ca1fe70966326619": "Não foi possível gerar o par de chaves DPoP.",
@@ -10765,7 +10698,6 @@
   "a707480bc6b4d1ff": "Não foi possível importar a chave privada DPoP.",
   "3f9563182b529c14": "Não foi possível assinar a prova DPoP.",
   "4bd35765a78a3771": ["Gerenciar ", ["environment"]],
-  "35d3aee0a3844ea9": ["Remover ", ["environment"], " deste dispositivo"],
   "607d719bf7cd6933": ["Ativar ", ["environment"]],
   "30da3cd3e5597bc9": "O que tentar",
   "561f8e3097bf9636": ["Recolher detalhes de ", ["environment"]],
@@ -10888,7 +10820,6 @@
   "7464b878a45eda77": "Os registros de falhas na inicialização só são mantidos nas builds da loja e do TestFlight.",
   "93eb8ae0bf209025": "Lendo log de falhas…",
   "4429ccae147b2b2f": "Cole o relatório em uma issue do GitHub. Ele contém a versão do app, a mensagem de erro do JavaScript e a pilha de componentes. As mensagens de erro podem citar valores do app, então revise antes de compartilhar.",
-  "925a9ae2d5b50a04": "Quando o app falha ou encontra um erro, ele envia a mensagem de erro, o stack trace, a versão do app e o modelo e a versão do sistema do dispositivo à equipe do m4code. Cada inicialização também envia os tempos de inicialização. Os relatórios levam um ID aleatório desta instalação.",
   "1dd993097b000338": "Não foi possível exibir o diff",
   "9f5803fbf9c4c9f2": "Tente carregar a visualização do diff novamente.",
   "6303d25312581389": "Tentar o diff novamente",
@@ -13142,8 +13073,6 @@
   "b81bb062c27f461b": "resposta tátil ao transmitir",
   "a1c25237e923958d": "vibração",
   "0a118e17be80ac33": "vibrar",
-  "ae12614ead202764": ["Solicitado ", ["time"]],
-  "f574e91662aef3a8": "Rejeitar",
   "305873990baf4738": "Agrupa as threads da barra lateral em pastas de projeto. As threads fixadas ficam no topo, e Adiadas e Concluídas ficam abaixo das pastas.",
   "36cb362e5532a52c": "Desativar a barra lateral sem graça",
   "2538540e3b2f58ed": "Ativar a barra lateral sem graça",
@@ -13677,7 +13606,6 @@
   "375a5129f8602c27": [["target"], " está desativado neste app."],
   "99cddd640ca89e9f": "Ative-o para vincular sem um código de pareamento.",
   "36f90da0385c22bf": ["Conectando a ", ["target"], "…"],
-  "a225a064cdcfc41a": [["target"], " ainda não aprovou este dispositivo."],
   "9a0dec0467a9d35e": ["Não foi possível conectar a ", ["target"], "."],
   "50a46a2db4c4432b": [["target"], " não está online no m4code."],
   "3c3fcfd872a84db6": "Inicie o m4code lá e reconecte para vincular sem um código de pareamento.",
@@ -13835,5 +13763,8 @@
   "7f0e9cdaa3da0311": "Somente este computador pode acessar este endereço.",
   "37c44c4a7d92c39f": "Funciona onde o endereço deste ambiente estiver acessível, por exemplo, via Tailscale ou seu próprio proxy.",
   "fa461fd0d1c3b73d": "Nenhum serviço de autorização está disponível para a solicitação ao ambiente.",
-  "6146d60f6c5840ee": "Pareie com um código QR ou endereço."
+  "6146d60f6c5840ee": "Pareie com um código QR ou endereço.",
+  "a9dd431339f45fa6": "Link de convidado expirado",
+  "012e3236dca5e881": "Link de convidado ativo",
+  "71ef516a6e88d519": "Não foi possível carregar a chave de prova DPoP."
 }

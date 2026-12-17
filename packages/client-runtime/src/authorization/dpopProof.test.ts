@@ -45,7 +45,7 @@ describe("DpopProof", () => {
       yield* TestClock.setTime(1_700_000_000_000);
       const key = yield* webCryptoProofKey;
       const thumbprint = yield* DpopProof.thumbprint(key.publicJwk);
-      const url = "https://remote.example.test/v1/environments/env-1/connect?debug=1#ignored";
+      const url = "https://remote.example.test/api/auth/session?debug=1#ignored";
       const proof = yield* DpopProof.createProof({
         method: "post",
         url,

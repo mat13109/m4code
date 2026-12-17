@@ -1233,19 +1233,18 @@ export function createServerEnvironmentAtoms<R, E>(
           settings === null
             ? null
             : Object.fromEntries(
-                Object.entries(settings.projectSettingsOverrides).flatMap(
-                  ([projectId, override]) =>
-                    override.mcpServers === undefined && override.disabledSkills === undefined
-                      ? []
-                      : [
-                          [
-                            projectId,
-                            {
-                              mcpServers: override.mcpServers,
-                              disabledSkills: override.disabledSkills,
-                            },
-                          ],
+                Object.entries(settings.projectSettingsOverrides).flatMap(([projectId, override]) =>
+                  override.mcpServers === undefined && override.disabledSkills === undefined
+                    ? []
+                    : [
+                        [
+                          projectId,
+                          {
+                            mcpServers: override.mcpServers,
+                            disabledSkills: override.disabledSkills,
+                          },
                         ],
+                      ],
                 ),
               ),
         providers:
@@ -1453,18 +1452,17 @@ export function createServerEnvironmentAtoms<R, E>(
       readonly environmentIds: ReadonlyArray<EnvironmentId>;
       readonly input: WorkflowRunsAboutInput;
     }) =>
-      Atom.make(
-        (get): ReadonlyArray<WorkflowRunAboutRow> =>
-          environmentIds.flatMap((environmentId) => {
-            const about = AsyncResult.getOrElse(
-              get(workflowRunsAbout({ environmentId, input })),
-              () => null,
-            );
-            if (about === null) return [];
-            return allWorkflowRunNodes(groupWorkflowRuns([], about.runs, about.questions)).map(
-              (node) => ({ environmentId, node }),
-            );
-          }),
+      Atom.make((get): ReadonlyArray<WorkflowRunAboutRow> =>
+        environmentIds.flatMap((environmentId) => {
+          const about = AsyncResult.getOrElse(
+            get(workflowRunsAbout({ environmentId, input })),
+            () => null,
+          );
+          if (about === null) return [];
+          return allWorkflowRunNodes(groupWorkflowRuns([], about.runs, about.questions)).map(
+            (node) => ({ environmentId, node }),
+          );
+        }),
       ).pipe(Atom.withLabel("environment-data:server:workflows:about-everywhere")),
   );
 

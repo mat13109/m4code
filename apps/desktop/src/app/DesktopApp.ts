@@ -159,7 +159,7 @@ const handleFatalStartupError = Effect.fn("desktop.startup.handleFatalStartupErr
   yield* electronApp.quit;
 });
 
-const fatalStartupCause = <E,>(stage: string, cause: Cause.Cause<E>) =>
+const fatalStartupCause = <E>(stage: string, cause: Cause.Cause<E>) =>
   handleFatalStartupError(stage, Cause.pretty(cause)).pipe(Effect.andThen(Effect.failCause(cause)));
 
 const stopAllPoolInstances = Effect.fn("desktop.app.stopAllPoolInstances")(
@@ -447,7 +447,7 @@ const startup = Effect.gen(function* () {
   );
   yield* previewPasskeys.configure;
   yield* Fiber.join(frontendStarted);
-  yield* applicationMenu.configure.pipe();
+  yield* applicationMenu.configure;
   // Portal identity is prepared pre-ready; MIME helpers must not gate the backend or window.
   yield* linuxUrlHandler.register.pipe(Effect.forkScoped);
   yield* bootstrap(backendStarted).pipe(

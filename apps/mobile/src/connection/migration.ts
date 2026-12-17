@@ -22,7 +22,6 @@ const LegacySavedRemoteConnection = Schema.Struct({
   wsBaseUrl: Schema.String,
   bearerToken: Schema.NullOr(Schema.String),
   authenticationMethod: Schema.optionalKey(Schema.Literals(["bearer", "dpop"])),
-  dpopAccessToken: Schema.optionalKey(Schema.String),
   relayManaged: Schema.optionalKey(Schema.Literal(true)),
 });
 
@@ -38,15 +37,11 @@ export class LegacyConnectionMigrationError extends Schema.TaggedError<LegacyCon
   },
 ) {}
 
-function isRelayManaged(connection: typeof LegacySavedRemoteConnection.Type): boolean {
-  return connection.relayManaged === true || connection.authenticationMethod === "dpop";
-}
-
 function migrateConnection(
   document: ConnectionCatalogDocument,
   connection: typeof LegacySavedRemoteConnection.Type,
 ): ConnectionCatalogDocument {
-  if (isRelayManaged(connection)) {
+  if (connection.relayManaged || connection.authenticationMethod === "dpop") {
     return document;
   }
 

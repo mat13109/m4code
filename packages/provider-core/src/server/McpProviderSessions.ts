@@ -294,7 +294,7 @@ const make = Effect.gen(function* () {
   });
   const approvalRequestsShownBy = yield* Ref.make<ReadonlySet<ProviderInstanceId>>(new Set());
   const toolResultImagesRecoveredBy = yield* Ref.make<ReadonlySet<ProviderInstanceId>>(new Set());
-  const withoutThread = <A,>(kept: ReadonlyMap<ThreadId, A>, threadId: ThreadId) => {
+  const withoutThread = <A>(kept: ReadonlyMap<ThreadId, A>, threadId: ThreadId) => {
     const next = new Map(kept);
     next.delete(threadId);
     return next;

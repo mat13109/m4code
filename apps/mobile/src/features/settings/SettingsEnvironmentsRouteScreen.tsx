@@ -10,6 +10,7 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { SettingsScreen } from "./components/SettingsScreen";
 import { LocalEnvironmentList } from "../connection/LocalEnvironmentList";
 import { PullRequestRoutingSettings } from "../connection/PullRequestRoutingSettings";
+import { useUniwindTheme } from "../../lib/useUniwindTheme";
 import { useRemoteConnections } from "../../state/use-remote-environment-registry";
 import {
   applyShowcaseLocalEnvironmentDisplayUrls,
@@ -34,7 +35,7 @@ export function SettingsEnvironmentsRouteScreen() {
   const localEnvironments = SHOWCASE_ENABLED
     ? applyShowcaseLocalEnvironmentDisplayUrls(connectedEnvironments)
     : connectedEnvironments;
-  const pinnedEnvironments = [...localEnvironments.filter((environment) => environment.isPinned)];
+  const pinnedEnvironments = localEnvironments.filter((environment) => environment.isPinned);
   const unpinnedLocalEnvironments = localEnvironments.filter(
     (environment) => !environment.isPinned,
   );

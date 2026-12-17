@@ -111,7 +111,7 @@ const withRoutes = <A, E>(
     );
   });
 
-const json = <A,>(response: Response) => Effect.promise(() => response.json() as Promise<A>);
+const json = <A>(response: Response) => Effect.promise(() => response.json() as Promise<A>);
 
 /** `credential` is a browser cookie, `Bearer <token>`, or the headers of a DPoP request. */
 const postJson = (path: string, body: unknown, credential?: string | Record<string, string>) =>

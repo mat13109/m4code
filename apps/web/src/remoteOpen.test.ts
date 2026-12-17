@@ -23,7 +23,6 @@ const primaryTarget = (httpBaseUrl: string) =>
 const sshRoute = (target: { readonly alias: string; readonly username: string | null }) => ({
   target: new SshConnectionTarget({
     environmentId,
-    connectionId: "remote",
     label: "sol",
     connectionId: "ssh-1",
   }),
@@ -74,7 +73,6 @@ describe("resolveRemoteOpenState", () => {
     const state = resolveRemoteOpenState({
       target: new SshConnectionTarget({
         environmentId,
-        connectionId: "remote",
         label: "sol",
         connectionId: "ssh-1",
       }),

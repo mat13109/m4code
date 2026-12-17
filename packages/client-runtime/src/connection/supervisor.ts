@@ -18,7 +18,6 @@ import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import * as Tracer from "effect/Tracer";
 
 import type { ConnectionCatalogEntry, ConnectionRoute } from "./catalog.ts";
 import * as Connectivity from "./connectivity.ts";
@@ -154,7 +153,7 @@ const sameConnectionState = (current: SupervisorConnectionState, next: Superviso
     Object.is(current[key], next[key]),
   );
 
-const setLease = <A,>(
+const setLease = <A>(
   ref: SubscriptionRef.SubscriptionRef<Option.Option<A>>,
   next: Option.Option<A>,
 ) =>
@@ -1360,20 +1359,16 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
           ? Fiber.join(adopting)
           : establishConnection(attempt, nextGeneration, lastFailure, synchronizedRoutes),
       ).pipe(
-        Effect.map(
-          (exit): EstablishmentEvent => ({
-            _tag: "Completed",
-            exit,
-          }),
-        ),
+        Effect.map((exit): EstablishmentEvent => ({
+          _tag: "Completed",
+          exit,
+        })),
       ),
       waitForEstablishmentInterrupt(ignoreOffline).pipe(
-        Effect.map(
-          (resetRetry): EstablishmentEvent => ({
-            _tag: "Interrupted",
-            resetRetry,
-          }),
-        ),
+        Effect.map((resetRetry): EstablishmentEvent => ({
+          _tag: "Interrupted",
+          resetRetry,
+        })),
       ),
       // Each route may use the full setup time before the next is tried, and
       // each route that reaches synchronizing adds its own snapshot budget, so
@@ -1577,12 +1572,10 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
 
   const run = Effect.fnUntraced(function* () {
     let failureCount = 0;
-    let backoffFailures = 0;
     let retryAfterWake = false;
     let latestFailure: ConnectionAttemptError | null = null;
     const resetRetryLadder = () => {
       failureCount = 0;
-      backoffFailures = 0;
       retryAfterWake = false;
     };
     let replacing = false;
@@ -1694,19 +1687,18 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       // still counts it, so a host that keeps dropping sessions backs off.
       const firstLoss = outcome.established && failureCount === 0;
       failureCount += 1;
-      backoffFailures += 1;
       // Use the first jittered delay once without resetting the ladder. Even a wake during
       // every failed attempt must leave a full backoff between accelerated retries.
       retryAfterWake =
         wokeDuringSetup &&
         !outcome.established &&
         !retryAfterWake &&
-        backoffFailures > 1 &&
+        failureCount > 1 &&
         error.httpStatus === undefined &&
         (error.reason === "network" || error.reason === "transport" || error.reason === "timeout");
       const delayMs = firstLoss
         ? Math.round(SESSION_LOSS_RETRY_DELAY_MS * (0.5 + (yield* Random.next) / 2))
-        : retryDelayMs(retryAfterWake ? 0 : backoffFailures - 1, yield* Random.next);
+        : retryDelayMs(retryAfterWake ? 0 : failureCount - 1, yield* Random.next);
       const failedIntent = yield* Ref.get(intent);
       yield* setState({
         desired: failedIntent.desired,
@@ -1807,7 +1799,7 @@ export const make = Effect.fn("EnvironmentSupervisor.make")(function* (
       Effect.gen(function* () {
         yield* logUnexpectedFailure("loop", cause);
         const currentIntent = yield* Ref.get(intent);
-        const lastFailure = unexpectedFailure(target).error;
+        const lastFailure = unexpectedFailure(target);
         yield* setState(
           !currentIntent.desired
             ? availableState(currentIntent, generation)

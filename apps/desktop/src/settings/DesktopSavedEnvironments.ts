@@ -28,11 +28,6 @@ interface SavedEnvironmentRegistryDocument {
   readonly records: readonly PersistedSavedEnvironmentStorageRecord[];
 }
 
-interface SavedEnvironmentRegistryStorageDocument {
-  readonly version?: number;
-  readonly records?: readonly PersistedSavedEnvironmentStorageRecord[];
-}
-
 const DesktopSshTargetSchema = Schema.Struct({
   alias: Schema.String,
   hostname: Schema.String,
@@ -48,6 +43,7 @@ const PersistedSavedEnvironmentStorageRecordSchema = Schema.Struct({
   createdAt: Schema.String,
   lastConnectedAt: Schema.NullOr(Schema.String),
   desktopSsh: Schema.optionalKey(DesktopSshTargetSchema),
+  relayManaged: Schema.optionalKey(Schema.Unknown),
   encryptedBearerToken: Schema.optionalKey(Schema.String),
 });
 
@@ -161,11 +157,11 @@ function toPersistedSavedEnvironmentRecord(
 }
 
 function normalizeSavedEnvironmentRegistryDocument(
-  document: SavedEnvironmentRegistryStorageDocument,
+  document: typeof SavedEnvironmentRegistryDocumentSchema.Type,
 ): SavedEnvironmentRegistryDocument {
   return {
     version: document.version ?? 1,
-    records: document.records ?? [],
+    records: document.records?.filter((record) => record.relayManaged === undefined) ?? [],
   };
 }
 

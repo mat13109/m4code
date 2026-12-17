@@ -133,10 +133,6 @@
   "231ebd12f91c2ba1": "Retry now",
   "10da7d087cc8511f": "Close",
   "90affb45e8855742": ["Open on ", ["host"]],
-  "8f29268b15b0a3c9": "Failed",
-  "23690dc2752c51ab": "Done",
-  "12e4510bcfeef6b2": "Approval",
-  "7d9704d50fa99df2": "Input",
   "63765670d612e2c0": [
     [
       "count",
@@ -147,16 +143,6 @@
       }
     ]
   ],
-  "7ab883f5e0a44930": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " active"],
-        "other": [["count"], " active"]
-      }
-    ]
-  ],
   "6d57d44e56da252c": [
     [
       "count",
@@ -164,16 +150,6 @@
       {
         "one": [["count"], " needs attention"],
         "other": [["count"], " need attention"]
-      }
-    ]
-  ],
-  "eb61a3b5f74c6a29": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " needs you"],
-        "other": [["count"], " need you"]
       }
     ]
   ],
@@ -313,9 +289,6 @@
   "70ea96f13745580c": "Copy",
   "79be67c8885af022": "Reconnect",
   "d3525873a1d4f72a": "New tab",
-  "1b724aa461039271": "Deny",
-  "24cb27df6ff1c9fc": "Approve",
-  "97ed055d2ecca1c8": [["browser"], " on ", ["os"]],
   "e7a37653f2b87ef6": "Could not shut down device",
   "dcf0f00c5d2ac4a2": "Devices",
   "18457433acb0b0d5": ["Retry ", ["host"]],
@@ -964,10 +937,7 @@
   "8731715f1dd2fde8": "Detached HEAD",
   "4c90a3a03d1720a2": "This action is unavailable.",
   "40676cb9dd979252": "More",
-  "8d24ceefd60e376d": [["url"], " failed: ", ["detail"]],
-  "8644905e6409f91f": [["url"], " failed"],
   "80f2e896f90df81a": "The environment is not connected.",
-  "9d9c18268cdf1faf": "Connecting",
   "ea5758af01cd62b9": "Start or reconnect an environment before adding a project.",
   "5fc39e81d8249875": "Environments",
   "feb51d2aa0bc4416": "New project",
@@ -2119,14 +2089,12 @@
   "67fd501fd7aa6a46": "Scanned QR code was not recognized.",
   "43f4881f5172b3f8": "Tap to scan",
   "c7cdc09400dfe9c4": ["Welcome to ", ["product"]],
-  "099277a4acd415fa": "Pair with a QR code or address",
   "f98291ef4a631feb": ["On desktop, open Sharing & access or run ", ["command"], "."],
   "be83fe1c42b81898": "Or enter the address and code",
   "85a52700c61c0ced": "Address",
   "0c883e0c85fa0dc2": "Code",
   "1beaf4a85c14844b": "Pairing code",
   "db241d2806290873": "For machines on your local network or tailnet. The machine keeps its own provider credentials.",
-  "52e33943213027a8": ["Sign in to ", ["product"]],
   "80015361e96c9fa9": "System",
   "16f6b88e3730bacf": "Light",
   "72fcf8a60ce58eb4": "Dark",
@@ -2212,8 +2180,6 @@
   "4453bd64f3953ed4": ["Config folder, e.g. ", ["path"]],
   "200b118f02777c45": "Add",
   "819a868b666b7c22": "Remove from this device?",
-  "76f6f402837b10f8": ["Forget ", ["name"], " and its cached threads on this device."],
-  "c90db88f9421b5ae": ["Open ", ["account"]],
   "27e712cc626ee211": [
     "Forget ",
     ["name"],
@@ -2229,8 +2195,6 @@
   "cd6d6c0e481568bc": "The environment could not be updated.",
   "4d740e0fd35a516f": ["Retrying · attempt ", ["attempt"]],
   "2ca15ba9ec14d00b": "Copy trace ID",
-  "a41805151a6b0023": "Could not connect",
-  "db714e2e3e4ef7a4": ["Could not load ", ["product"], " environments"],
   "334e3eabe5154891": "This environment is no longer saved on this device.",
   "7f5cfe1a85fac4f2": "Connect this environment to manage it.",
   "3506f333d9e42368": "This connection does not have permission to manage the environment.",
@@ -2640,18 +2604,12 @@
   "6422aaf10e826a7a": "Stop the computer from sleeping while agents work. Closing a laptop lid still sleeps it.",
   "b35682794f0edef1": "Connections",
   "d29aa6295b2ed960": "sign in",
-  "15368ca423bc9cd5": "sign out",
   "d84e696bb1658803": "login",
-  "ae8f72ec28f47d7e": "connect",
   "f31a9409e10172ef": "servers",
   "2dbf1c7e4745f022": "connections",
   "9689e15f797be904": "pair",
   "e1bd85c4f298dc02": "add environment",
   "b7fb5519c4fee282": "remote",
-  "09c824c2dfe2fb8c": "Notifications",
-  "5de16c52eebfced6": "push",
-  "5cd5f0f321150acb": "alerts",
-  "804a644038174687": "agent activity",
   "236a3358c0e50ed0": "General",
   "b7508c3a0ad5f520": "language",
   "5fe640082d58acf3": "locale",
@@ -2766,7 +2724,6 @@
   "298e2b4f7b736140": "archived",
   "7ad97e99a67c320a": "restore",
   "dbe4d4294fc7cffa": "unarchive",
-  "851798a4c85015c2": "Checking",
   "776b57ff6b80a04d": "Search settings",
   "a2e7c3bdcb180f43": ["No settings match “", ["query"], "”."],
   "92d06a062c5b5236": "Add Environment",
@@ -2777,7 +2734,6 @@
   "7fb67bd2033ffe8f": "Scheduled task",
   "91f39260b17d267c": "License notice",
   "49cdf81a7cacba8c": "Legal",
-  "7ab6ee084822c3f4": ["Set up ", ["product"]],
   "4167f1bf8f061fad": "The settings could not be saved.",
   "3de25d9875977472": "Source control providers",
   "fafcf022ae34940d": "Scan again",
@@ -2853,8 +2809,6 @@
     ["scope"],
     "s for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another."
   ],
-  "94faa9bf76c95da8": ["Linked ", ["date"]],
-  "6f56ff5d7cff7b06": [["message"], "\n\nTrace ID: ", ["traceId"]],
   "5bd53cc3c8ecec50": "Loading environments",
   "a7a73f7a39f6790a": "One line",
   "68a4c492229c25be": "Wrap to two lines",
@@ -3472,7 +3426,6 @@
   "07e1ec06abd2c4fd": "Send",
   "54346cbaeca965aa": "Copy",
   "4ed77e52e0fef492": "This thread was deleted.",
-  "ec5e89ce54bc1048": "Create link",
   "f98692d4248cd7c5": "Could not make it a normal thread",
   "54636ba8f7b5d514": "This thread was moved here over a limited link",
   "e12d120334726a46": [
@@ -10573,21 +10526,6 @@
       "t": "s"
     }
   },
-  "303f9e0e53a6ce33": ["Actions for ", ["environment"]],
-  "380ac33a4ff9f22e": "Loading environments",
-  "b5875c7ea9458719": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [
-          "Could not preserve local drafts for ",
-          ["count"],
-          " cloud environments before sign-out."
-        ]
-      }
-    ]
-  ],
   "8895876176426e1e": "DPoP key coordinate is not 32 canonical bytes.",
   "f45d8b49e274c62e": "Generated DPoP public key is not an uncompressed P-256 point.",
   "ca1fe70966326619": "Could not generate the DPoP key pair.",
@@ -10599,7 +10537,6 @@
   "a707480bc6b4d1ff": "Could not import DPoP private key.",
   "3f9563182b529c14": "Could not sign DPoP proof.",
   "4bd35765a78a3771": ["Manage ", ["environment"]],
-  "35d3aee0a3844ea9": ["Remove ", ["environment"], " from this device"],
   "607d719bf7cd6933": ["Enable ", ["environment"]],
   "30da3cd3e5597bc9": "What to try",
   "561f8e3097bf9636": ["Collapse details for ", ["environment"]],
@@ -10723,7 +10660,6 @@
   "7464b878a45eda77": "Startup crash records are only kept in store and TestFlight builds.",
   "93eb8ae0bf209025": "Reading crash log…",
   "4429ccae147b2b2f": "Paste the report into a GitHub issue. It contains the app version, the JavaScript error message, and the component stack. Error messages can quote values from the app, so read it over before sharing.",
-  "925a9ae2d5b50a04": "When the app crashes or hits an error, it sends the error message, the stack trace, the app version, and the device model and OS version to the m4code team. Each launch also sends startup timings. Reports carry a random ID for this install.",
   "1dd993097b000338": "Could not display diff",
   "9f5803fbf9c4c9f2": "Try loading the diff view again.",
   "6303d25312581389": "Retry diff",
@@ -12954,8 +12890,6 @@
   "b81bb062c27f461b": "streaming haptics",
   "a1c25237e923958d": "vibration",
   "0a118e17be80ac33": "vibrate",
-  "ae12614ead202764": ["Requested ", ["time"]],
-  "f574e91662aef3a8": "Reject",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "36cb362e5532a52c": "Turn off boring sidebar",
   "2538540e3b2f58ed": "Turn on boring sidebar",
@@ -13489,7 +13423,6 @@
   "375a5129f8602c27": [["target"], " is turned off in this app."],
   "99cddd640ca89e9f": "Turn it on to link without a pairing code.",
   "36f90da0385c22bf": ["Connecting to ", ["target"], "…"],
-  "a225a064cdcfc41a": [["target"], " has not approved this device yet."],
   "9a0dec0467a9d35e": ["Could not connect to ", ["target"], "."],
   "50a46a2db4c4432b": [["target"], " is not online in m4code."],
   "3c3fcfd872a84db6": "Start m4code there, then reconnect to link without a pairing code.",
@@ -13643,5 +13576,8 @@
   "7f0e9cdaa3da0311": "Only this computer can call this address.",
   "37c44c4a7d92c39f": "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy.",
   "fa461fd0d1c3b73d": "No authorization service is available for the environment request.",
-  "6146d60f6c5840ee": "Pair with a QR code or address."
+  "6146d60f6c5840ee": "Pair with a QR code or address.",
+  "a9dd431339f45fa6": "Guest link expired",
+  "012e3236dca5e881": "Guest link active",
+  "71ef516a6e88d519": "Could not load DPoP proof key."
 }

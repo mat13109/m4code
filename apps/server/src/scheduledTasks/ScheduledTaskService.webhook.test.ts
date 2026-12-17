@@ -386,31 +386,22 @@ it.effect("keeps credential headers and query values out of the delivery log", (
 it.effect("a delivery queued behind a run does not start once the task is paused", () =>
   Effect.gen(function* () {
     const gate = yield* Deferred.make<void>();
-    const deliveryReleased = yield* Deferred.make<void>();
-    const tracer = Tracer.make({
-      span: (options) => {
-        const span = new Tracer.NativeSpan(options);
-        const end = span.end.bind(span);
-        span.end = (...args) => {
-          end(...args);
-          if (span.name === "ScheduledTaskService.releaseFailedDelivery") {
-            Deferred.doneUnsafe(deliveryReleased, Effect.void);
-          }
-        };
-        return span;
-      },
-    });
     yield* withService(
       ({ service, launches }) =>
         Effect.gen(function* () {
           const { task } = yield* service.upsert(yield* webhookTaskInput());
           yield* service.triggerWebhook(requestFor(task));
-          const queued = yield* service.triggerWebhook(requestFor(task));
-          yield* Queue.take(launches);
-          yield* service.setEnabled({ id: task.id, enabled: false });
-          yield* Deferred.succeed(gate, undefined);
+          const queued = yield* waitForSpan(
+            Effect.gen(function* () {
+              const result = yield* service.triggerWebhook(requestFor(task));
+              yield* Queue.take(launches);
+              yield* service.setEnabled({ id: task.id, enabled: false });
+              yield* Deferred.succeed(gate, undefined);
+              return result;
+            }),
+            "ScheduledTaskService.runWebhookDelivery",
+          );
           const deliveryId = queued._tag === "accepted" ? queued.deliveryId : undefined;
-          yield* Deferred.await(deliveryReleased);
           const delivery = (yield* service.getWebhookDelivery({
             id: task.id,
             deliveryId: deliveryId!,
@@ -420,7 +411,7 @@ it.effect("a delivery queued behind a run does not start once the task is paused
           assert.equal(yield* Queue.size(launches), 0);
         }),
       { gate },
-    ).pipe(Effect.withTracer(tracer));
+    );
   }),
 );
 
@@ -766,7 +757,7 @@ it.effect("checks filters after the signature, and runs only matching deliveries
         });
       };
 
-      // A request failing a filter is still refused first for its signature .
+      // Signature checks take precedence over filters.
       const unsigned = yield* service.triggerWebhook(delivery("push", "opened", { signed: false }));
       assert.equal(unsigned._tag, "rejected_signature");
 

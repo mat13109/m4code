@@ -81,7 +81,7 @@ function isSessionRejection(cause: Cause.Cause<unknown>): boolean {
   return isSessionRejectionError(error);
 }
 
-const sharedOrDirectSessionStream = <A,>(
+const sharedOrDirectSessionStream = <A>(
   select: (sessions: EnvironmentSessions["Service"]) => Stream.Stream<A>,
   fallback: Stream.Stream<A, never, EnvironmentRegistry.EnvironmentRegistry>,
 ) =>

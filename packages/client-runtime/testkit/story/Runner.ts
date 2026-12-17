@@ -526,7 +526,7 @@ export const atomRegistry = (options?: Parameters<typeof AtomRegistry.make>[0]) 
     (registry) => Effect.sync(() => registry.dispose()),
   );
 
-export const awaitAtom = <A,>(
+export const awaitAtom = <A>(
   registry: AtomRegistry.AtomRegistry,
   atom: Atom.Atom<A>,
   predicate: (value: A) => boolean,
@@ -561,7 +561,7 @@ export const awaitAtomSuccess = <A, E>(
       (predicate === undefined || predicate(result.value)),
   ).pipe(Effect.map((result) => AsyncResult.getOrThrow(result)));
 
-export const awaitRef = <A,>(
+export const awaitRef = <A>(
   ref: SubscriptionRef.SubscriptionRef<A>,
   predicate: (value: A) => boolean,
 ): Effect.Effect<A> =>
@@ -573,7 +573,7 @@ export const awaitRef = <A,>(
     );
   });
 
-export const createStoryStore = <T,>(create: () => T) => {
+export const createStoryStore = <T>(create: () => T) => {
   const map = new WeakMap<ClientStoryState, T>();
   return {
     get(state: ClientStoryState): T {
@@ -590,7 +590,7 @@ export const createStoryStore = <T,>(create: () => T) => {
   };
 };
 
-export const createHostStore = <T,>(label: string, create: () => Effect.Effect<T>) => {
+export const createHostStore = <T>(label: string, create: () => Effect.Effect<T>) => {
   const byStory = new WeakMap<ClientStoryState, Map<EnvironmentId, T>>();
   const mapFor = (state: ClientStoryState) => {
     let map = byStory.get(state);
@@ -621,7 +621,7 @@ export const createHostStore = <T,>(label: string, create: () => Effect.Effect<T
   };
 };
 
-export const makeAtomRuntime = <R = never,>(
+export const makeAtomRuntime = <R = never>(
   state: ClientStoryState,
   extraLayer?: Layer.Layer<R, never, StoryRuntimeServices>,
 ): Effect.Effect<Atom.AtomRuntime<StoryRuntimeServices | R, never>> =>
@@ -687,7 +687,7 @@ export interface RpcStreamRecorder<Item = unknown> {
   readonly take: () => Effect.Effect<RecordedRpcSubscription<Item>>;
 }
 
-export const recordRpcStream = <Item = unknown,>(
+export const recordRpcStream = <Item = unknown>(
   host: FakeHost,
   method: string,
   options?: {

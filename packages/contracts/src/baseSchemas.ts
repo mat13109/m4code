@@ -264,7 +264,7 @@ export const hasUnknownUnionTag = (
     !known.has((value as Record<string, unknown>)[tag] as string);
 };
 
-export const isUnknownUnionMember = <A,>(
+export const isUnknownUnionMember = <A>(
   value: A,
 ): value is Extract<A, UnknownUnionMember<string>> => value instanceof UnknownUnionMember;
 

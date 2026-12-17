@@ -137,10 +137,6 @@
   "231ebd12f91c2ba1": "Försök igen nu",
   "10da7d087cc8511f": "Stäng",
   "90affb45e8855742": ["Öppna på ", ["host"]],
-  "8f29268b15b0a3c9": "Misslyckades",
-  "23690dc2752c51ab": "Klar",
-  "12e4510bcfeef6b2": "Godkännande",
-  "7d9704d50fa99df2": "Indata",
   "63765670d612e2c0": [
     [
       "count",
@@ -151,16 +147,6 @@
       }
     ]
   ],
-  "7ab883f5e0a44930": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " aktiv"],
-        "other": [["count"], " aktiva"]
-      }
-    ]
-  ],
   "6d57d44e56da252c": [
     [
       "count",
@@ -168,16 +154,6 @@
       {
         "one": [["count"], " behöver uppmärksamhet"],
         "other": [["count"], " behöver uppmärksamhet"]
-      }
-    ]
-  ],
-  "eb61a3b5f74c6a29": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " behöver dig"],
-        "other": [["count"], " behöver dig"]
       }
     ]
   ],
@@ -320,9 +296,6 @@
   "70ea96f13745580c": "Kopiera",
   "79be67c8885af022": "Återanslut",
   "d3525873a1d4f72a": "Ny flik",
-  "1b724aa461039271": "Neka",
-  "24cb27df6ff1c9fc": "Godkänn",
-  "97ed055d2ecca1c8": [["browser"], " på ", ["os"]],
   "e7a37653f2b87ef6": "Kunde inte stänga av enheten",
   "dcf0f00c5d2ac4a2": "Enheter",
   "18457433acb0b0d5": ["Försök igen med ", ["host"]],
@@ -968,10 +941,7 @@
   "8731715f1dd2fde8": "Frånkopplat HEAD",
   "4c90a3a03d1720a2": "Åtgärden är inte tillgänglig.",
   "40676cb9dd979252": "Mer",
-  "8d24ceefd60e376d": [["url"], " misslyckades: ", ["detail"]],
-  "8644905e6409f91f": [["url"], " misslyckades"],
   "80f2e896f90df81a": "Miljön är inte ansluten.",
-  "9d9c18268cdf1faf": "Ansluter",
   "ea5758af01cd62b9": "Starta eller återanslut en miljö innan du lägger till ett projekt.",
   "5fc39e81d8249875": "Miljöer",
   "feb51d2aa0bc4416": "Nytt projekt",
@@ -2124,14 +2094,12 @@
   "67fd501fd7aa6a46": "Den skannade QR-koden kändes inte igen.",
   "43f4881f5172b3f8": "Tryck för att skanna",
   "c7cdc09400dfe9c4": ["Välkommen till ", ["product"]],
-  "099277a4acd415fa": "Parkoppla med QR-kod eller adress",
   "f98291ef4a631feb": ["Öppna Delning och åtkomst på datorn eller kör ", ["command"], "."],
   "be83fe1c42b81898": "Eller ange adress och kod",
   "85a52700c61c0ced": "Adress",
   "0c883e0c85fa0dc2": "Kod",
   "1beaf4a85c14844b": "Parkopplingskod",
   "db241d2806290873": "För datorer i ditt lokala nätverk eller tailnet. Datorn behåller sina egna leverantörsuppgifter.",
-  "52e33943213027a8": ["Logga in på ", ["product"]],
   "80015361e96c9fa9": "System",
   "16f6b88e3730bacf": "Ljust",
   "72fcf8a60ce58eb4": "Mörkt",
@@ -2217,8 +2185,6 @@
   "4453bd64f3953ed4": ["Konfigurationsmapp, t.ex. ", ["path"]],
   "200b118f02777c45": "Lägg till",
   "819a868b666b7c22": "Ta bort från den här enheten?",
-  "76f6f402837b10f8": ["Glöm ", ["name"], " och dess cachade trådar på den här enheten."],
-  "c90db88f9421b5ae": ["Öppna ", ["account"]],
   "27e712cc626ee211": [
     "Glöm ",
     ["name"],
@@ -2234,8 +2200,6 @@
   "cd6d6c0e481568bc": "Miljön kunde inte uppdateras.",
   "4d740e0fd35a516f": ["Försöker igen · försök ", ["attempt"]],
   "2ca15ba9ec14d00b": "Kopiera spårnings-ID",
-  "a41805151a6b0023": "Kunde inte ansluta",
-  "db714e2e3e4ef7a4": ["Kunde inte läsa in ", ["product"], "-miljöer"],
   "334e3eabe5154891": "Miljön är inte längre sparad på den här enheten.",
   "7f5cfe1a85fac4f2": "Anslut miljön för att hantera den.",
   "3506f333d9e42368": "Den här anslutningen har inte behörighet att hantera miljön.",
@@ -2653,18 +2617,12 @@
   "6422aaf10e826a7a": "Hindra datorn från att gå i viloläge medan agenter arbetar. Att stänga locket på en bärbar dator försätter den ändå i viloläge.",
   "b35682794f0edef1": "Anslutningar",
   "d29aa6295b2ed960": "logga in",
-  "15368ca423bc9cd5": "logga ut",
   "d84e696bb1658803": "inloggning",
-  "ae8f72ec28f47d7e": "anslut",
   "f31a9409e10172ef": "servrar",
   "2dbf1c7e4745f022": "anslutningar",
   "9689e15f797be904": "parkoppla",
   "e1bd85c4f298dc02": "lägg till miljö",
   "b7fb5519c4fee282": "fjärr",
-  "09c824c2dfe2fb8c": "Aviseringar",
-  "5de16c52eebfced6": "push",
-  "5cd5f0f321150acb": "aviseringar",
-  "804a644038174687": "agentaktivitet",
   "236a3358c0e50ed0": "Allmänt",
   "b7508c3a0ad5f520": "språk",
   "5fe640082d58acf3": "språkinställning",
@@ -2779,7 +2737,6 @@
   "298e2b4f7b736140": "arkiverade",
   "7ad97e99a67c320a": "återställ",
   "dbe4d4294fc7cffa": "avarkivera",
-  "851798a4c85015c2": "Kontrollerar",
   "776b57ff6b80a04d": "Sök i inställningar",
   "a2e7c3bdcb180f43": ["Inga inställningar matchar ”", ["query"], "”."],
   "92d06a062c5b5236": "Lägg till miljö",
@@ -2790,7 +2747,6 @@
   "7fb67bd2033ffe8f": "Schemalagd uppgift",
   "91f39260b17d267c": "Licensmeddelande",
   "49cdf81a7cacba8c": "Juridiskt",
-  "7ab6ee084822c3f4": ["Konfigurera ", ["product"]],
   "4167f1bf8f061fad": "Inställningarna kunde inte sparas.",
   "3de25d9875977472": "Leverantörer av versionshantering",
   "fafcf022ae34940d": "Sök igen",
@@ -2866,8 +2822,6 @@
     ["tracker"],
     " för varje projekt. Deras ärenden listas bredvid repots egna, och agenter skapar nya ärenden i det första om de inte ombeds välja ett annat."
   ],
-  "94faa9bf76c95da8": ["Länkad ", ["date"]],
-  "6f56ff5d7cff7b06": [["message"], "\n\nSpårnings-id: ", ["traceId"]],
   "5bd53cc3c8ecec50": "Läser in miljöer",
   "a7a73f7a39f6790a": "One line",
   "68a4c492229c25be": "Wrap to two lines",
@@ -3500,7 +3454,6 @@
   "07e1ec06abd2c4fd": "Skicka",
   "54346cbaeca965aa": "Kopiera",
   "4ed77e52e0fef492": "Den här tråden har tagits bort.",
-  "ec5e89ce54bc1048": "Skapa länk",
   "f98692d4248cd7c5": "Det gick inte att göra den till en vanlig tråd",
   "54636ba8f7b5d514": "Den här tråden flyttades hit via en begränsad länk",
   "e12d120334726a46": [
@@ -10667,22 +10620,6 @@
       "t": "s"
     }
   },
-  "303f9e0e53a6ce33": ["Åtgärder för ", ["environment"]],
-  "380ac33a4ff9f22e": "Läser in miljöer",
-  "b5875c7ea9458719": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Kunde inte bevara lokala utkast för ", ["count"], " molnmiljö före utloggningen."],
-        "other": [
-          "Kunde inte bevara lokala utkast för ",
-          ["count"],
-          " molnmiljöer före utloggningen."
-        ]
-      }
-    ]
-  ],
   "8895876176426e1e": "DPoP-nyckelns koordinat är inte 32 kanoniska byte.",
   "f45d8b49e274c62e": "Den genererade offentliga DPoP-nyckeln är inte en okomprimerad P-256-punkt.",
   "ca1fe70966326619": "Kunde inte generera DPoP-nyckelparet.",
@@ -10694,7 +10631,6 @@
   "a707480bc6b4d1ff": "Kunde inte importera den privata DPoP-nyckeln.",
   "3f9563182b529c14": "Kunde inte signera DPoP-beviset.",
   "4bd35765a78a3771": ["Hantera ", ["environment"]],
-  "35d3aee0a3844ea9": ["Ta bort ", ["environment"], " från den här enheten"],
   "607d719bf7cd6933": ["Aktivera ", ["environment"]],
   "30da3cd3e5597bc9": "Vad du kan prova",
   "561f8e3097bf9636": ["Fäll ihop detaljer för ", ["environment"]],
@@ -10818,7 +10754,6 @@
   "7464b878a45eda77": "Poster om krascher vid start sparas bara i App Store- och TestFlight-versioner.",
   "93eb8ae0bf209025": "Läser kraschloggen…",
   "4429ccae147b2b2f": "Klistra in rapporten i ett GitHub-ärende. Den innehåller appversionen, JavaScript-felmeddelandet och komponentstacken. Felmeddelanden kan citera värden från appen, så läs igenom den innan du delar den.",
-  "925a9ae2d5b50a04": "När appen kraschar eller stöter på ett fel skickas felmeddelandet, stackspårningen, appversionen samt enhetsmodell och OS-version till m4code-teamet. Varje start skickar också starttider. Rapporterna har ett slumpmässigt id för den här installationen.",
   "1dd993097b000338": "Kunde inte visa diffen",
   "9f5803fbf9c4c9f2": "Försök läsa in diff-vyn igen.",
   "6303d25312581389": "Försök med diffen igen",
@@ -13035,8 +12970,6 @@
   "b81bb062c27f461b": "haptik vid strömning",
   "a1c25237e923958d": "vibration",
   "0a118e17be80ac33": "vibrera",
-  "ae12614ead202764": ["Begärd ", ["time"]],
-  "f574e91662aef3a8": "Avvisa",
   "305873990baf4738": "Gruppera trådar i sidofältet i projektmappar. Fästa trådar ligger överst, och Snoozade och Klara ligger under mapparna.",
   "36cb362e5532a52c": "Stäng av enkelt sidofält",
   "2538540e3b2f58ed": "Slå på enkelt sidofält",
@@ -13562,7 +13495,6 @@
   "375a5129f8602c27": [["target"], " är avstängd i den här appen."],
   "99cddd640ca89e9f": "Slå på den för att länka utan parkopplingskod.",
   "36f90da0385c22bf": ["Ansluter till ", ["target"], "…"],
-  "a225a064cdcfc41a": [["target"], " har inte godkänt den här enheten än."],
   "9a0dec0467a9d35e": ["Kunde inte ansluta till ", ["target"], "."],
   "50a46a2db4c4432b": [["target"], " är inte online i m4code."],
   "3c3fcfd872a84db6": "Starta m4code där och återanslut sedan för att länka utan parkopplingskod.",
@@ -13712,5 +13644,8 @@
   "7f0e9cdaa3da0311": "Endast den här datorn kan anropa den här adressen.",
   "37c44c4a7d92c39f": "Fungerar överallt där miljöns adress är nåbar, till exempel via Tailscale eller din egen proxy.",
   "fa461fd0d1c3b73d": "Det finns ingen auktoriseringstjänst för begäran till miljön.",
-  "6146d60f6c5840ee": "Parkoppla med en QR-kod eller en adress."
+  "6146d60f6c5840ee": "Parkoppla med en QR-kod eller en adress.",
+  "a9dd431339f45fa6": "Gästlänken har gått ut",
+  "012e3236dca5e881": "Gästlänken är aktiv",
+  "71ef516a6e88d519": "Kunde inte läsa in DPoP-bevisnyckeln."
 }

@@ -19,7 +19,7 @@ const systemErrorTag = (cause: unknown): PlatformError.SystemErrorTag => {
   }
 };
 
-const syncFs = <A,>(method: string, path: string, run: () => A) =>
+const syncFs = <A>(method: string, path: string, run: () => A) =>
   Effect.try({
     try: run,
     catch: (cause) =>

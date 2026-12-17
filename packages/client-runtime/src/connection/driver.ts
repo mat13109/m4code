@@ -169,7 +169,7 @@ const connectOverRoutes = Effect.fn("ConnectionDriver.connectOverRoutes")(functi
         : undefined;
     const silent: Array<{ readonly route: ConnectionRoute; readonly index: number }> = [];
     const stillSilent: typeof silent = [];
-    for (let start = 0; start < routes.length; ) {
+    for (let start = 0; start < routes.length;) {
       const kind = connectionRouteKind(routes[start]!);
       let end = start + 1;
       const isPrioritized =
@@ -292,7 +292,8 @@ const connectOverRoutes = Effect.fn("ConnectionDriver.connectOverRoutes")(functi
     if (connected !== undefined) return connected;
   }
 
-  return yield* transient ??
+  return yield* (
+    transient ??
     blocked ??
     firstTransient ??
     new ConnectionTransientError({
@@ -300,7 +301,8 @@ const connectOverRoutes = Effect.fn("ConnectionDriver.connectOverRoutes")(functi
       ...translatableDetail(
         msg`${{ host: entry.target.label }} did not answer on any saved route.`,
       ),
-    });
+    })
+  );
 });
 
 const preflightRoute = (
@@ -345,11 +347,10 @@ export const make = Effect.gen(function* () {
       Effect.tap((descriptor) =>
         remote.rememberCheckedDescriptor(httpBaseUrl, descriptor, keepsItsHost),
       ),
-      Effect.map(
-        (descriptor): RouteCheck =>
-          Option.exists(descriptor, (value) => value.environmentId === environmentId)
-            ? "answered"
-            : "silent",
+      Effect.map((descriptor): RouteCheck =>
+        Option.exists(descriptor, (value) => value.environmentId === environmentId)
+          ? "answered"
+          : "silent",
       ),
       // A cached descriptor would answer for a host that cannot be reached.
       Effect.provideService(FetchHttpClient.RequestInit, { cache: "no-store" }),

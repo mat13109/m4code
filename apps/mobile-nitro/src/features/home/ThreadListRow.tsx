@@ -2118,18 +2118,16 @@ function threadRowMenu(input: {
         ]
       : []),
   ];
-  const handOff: RowMenuAction[] = [
-    ...(input.canContinueElsewhere
-      ? [
-          {
-            id: "continue-elsewhere",
-            title: m(msg("Continue on another machine")),
-            image: "arrow.up.right",
-            disabled: !threadRuntimeCanArchive(thread.runtime),
-          },
-        ]
-      : []),
-  ];
+  const handOff: RowMenuAction[] = input.canContinueElsewhere
+    ? [
+        {
+          id: "continue-elsewhere",
+          title: m(msg("Continue on another machine")),
+          image: "arrow.up.right",
+          disabled: !threadRuntimeCanArchive(thread.runtime),
+        },
+      ]
+    : [];
   const copy: RowMenuAction[] = [
     { id: "copy-thread", title: m(msg("Copy thread")), image: "text.bubble" },
     { id: "copy-thread-id", title: m(msg("Copy thread ID")), image: "doc.on.doc" },

@@ -18,7 +18,6 @@ import { preferencesAtom, preferencesLoadedAtom } from "../state/preferences.ts"
 import { appAtomRegistry } from "../state/registry.ts";
 import { serverEnvironment } from "../state/server.ts";
 import { themeFor } from "../ui/theme.ts";
-import { republishAppShortcuts } from "../features/shortcuts/appShortcutsRuntime.ts";
 import {
   buildSubscriptionUsageSnapshot,
   subscriptionUsageDeadlines,
@@ -126,7 +125,7 @@ function widgetTheme(preferences: typeof preferencesAtom extends Atom.Atom<infer
 }
 
 /**
- * Publishes throttled, deferred subscription usage and agent activity snapshots to native
+ * Publishes throttled, deferred subscription usage and home widget snapshots to native
  * Home Screen widgets (iOS WidgetKit & Android AppWidgetProvider).
  */
 export function WidgetSyncCoordinator() {
@@ -185,10 +184,6 @@ export function WidgetSyncCoordinator() {
       }),
     [],
   );
-
-  useEffect(() => {
-    republishAppShortcuts();
-  }, [resolve]);
 
   return null;
 }

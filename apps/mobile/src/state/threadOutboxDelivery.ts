@@ -238,7 +238,7 @@ class ThreadOutboxStorageError extends Schema.TaggedError<ThreadOutboxStorageErr
   }
 }
 
-const storage = <A,>(
+const storage = <A>(
   operation: ThreadOutboxStorageError["operation"],
   messageId: MessageId,
   write: () => Promise<A>,

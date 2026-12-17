@@ -96,8 +96,9 @@ export async function installEnvironmentHttpTest(scenario: EnvironmentHttpTestSc
               "browserSession",
               Effect.fn("test.environment.auth.browserSession")(function* ({ payload }) {
                 calls.browserSession.push(payload);
-                return yield* scenario.browserSession?.(payload) ??
-                  unexpectedEndpoint("auth.browserSession");
+                return yield* (
+                  scenario.browserSession?.(payload) ?? unexpectedEndpoint("auth.browserSession")
+                );
               }),
             )
             .handle("token", () => unexpectedEndpoint("auth.token"))
@@ -107,8 +108,10 @@ export async function installEnvironmentHttpTest(scenario: EnvironmentHttpTestSc
               "pairingCredential",
               Effect.fn("test.environment.auth.pairingCredential")(function* ({ payload }) {
                 calls.pairingCredential.push(payload);
-                return yield* scenario.pairingCredential?.(payload) ??
-                  unexpectedEndpoint("auth.pairingCredential");
+                return yield* (
+                  scenario.pairingCredential?.(payload) ??
+                  unexpectedEndpoint("auth.pairingCredential")
+                );
               }),
             )
             .handle("revokePairingLink", () => unexpectedEndpoint("auth.revokePairingLink"))

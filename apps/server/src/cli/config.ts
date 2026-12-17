@@ -164,7 +164,7 @@ export const projectLocationFlags = {
   baseDir: baseDirFlag,
 } as const;
 
-const resolveOptionPrecedence = <Value,>(
+const resolveOptionPrecedence = <Value>(
   ...values: ReadonlyArray<Option.Option<Value>>
 ): Option.Option<Value> => Option.firstSomeOf(values);
 
