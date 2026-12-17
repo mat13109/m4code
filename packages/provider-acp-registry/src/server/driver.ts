@@ -1,5 +1,6 @@
 import {
   officialAcpRegistryIconUrlForAgentId,
+  PROVIDER_DISPLAY_NAMES,
   ProviderDriverKind,
   resolveOfficialAcpRegistryIconUrl,
   AcpRegistryOperationError,
@@ -39,6 +40,7 @@ import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
+  type ProviderDriverCreateInput,
   type ProviderInstance,
 } from "@t3tools/provider-core/server/driver";
 import {
@@ -170,10 +172,6 @@ export function updateAcpRegistryEnrichmentCache(input: {
   };
 }
 const EMPTY_CAPABILITIES = createModelCapabilities({ optionDescriptors: [] });
-const MAINTENANCE = makeManualOnlyProviderMaintenanceCapabilities({
-  provider: DRIVER_KIND,
-  packageName: null,
-});
 
 function modelsFromDiscovery(
   discovery:
@@ -303,6 +301,8 @@ function acpRegistrySnapshotReadiness(
 }
 
 interface SnapshotIdentity {
+  readonly driverKind: ProviderDriverKind;
+  readonly documentationUrl?: string;
   readonly instanceId: ProviderInstance["instanceId"];
   readonly displayName: string | undefined;
   readonly accentColor: string | undefined;
@@ -317,7 +317,6 @@ function baseSnapshot(
     readonly version: string | null;
     readonly status: ServerProvider["status"];
     readonly auth: ServerProvider["auth"];
-    readonly documentationUrl?: string;
     readonly message?: string;
     readonly probe?: AcpRegistryConfigurationProbeResult;
     readonly probeError?: AcpRegistryOperationError;
@@ -330,7 +329,7 @@ function baseSnapshot(
         officialAcpRegistryIconUrlForAgentId(input.settings.agentId));
   return {
     instanceId: input.instanceId,
-    driver: DRIVER_KIND,
+    driver: input.driverKind,
     ...(input.displayName ? { displayName: input.displayName } : {}),
     ...(input.accentColor ? { accentColor: input.accentColor } : {}),
     ...(iconUrl ? { iconUrl } : {}),
@@ -470,6 +469,10 @@ function applyAcpRegistryUrlAuthAction(
 const buildInitialAcpRegistrySnapshot = Effect.fn("AcpRegistryDriver.buildInitialSnapshot")(
   function* (input: SnapshotIdentity & { readonly settings: AcpRegistrySettings }) {
     const checkedAt = DateTime.formatIso(yield* DateTime.now);
+    const label =
+      input.settings.source === "local"
+        ? (input.displayName ?? PROVIDER_DISPLAY_NAMES[input.driverKind])
+        : undefined;
     return baseSnapshot({
       ...input,
       checkedAt,
@@ -478,8 +481,8 @@ const buildInitialAcpRegistrySnapshot = Effect.fn("AcpRegistryDriver.buildInitia
       status: "warning",
       auth: { status: "unknown" },
       message: input.settings.enabled
-        ? "Checking ACP Registry agent readiness..."
-        : "ACP Registry is disabled in m4code settings.",
+        ? `Checking ${label ?? "ACP Registry agent"} readiness...`
+        : `${label ?? "ACP Registry"} is disabled in m4code settings.`,
     });
   },
 );
@@ -657,23 +660,19 @@ export type AcpRegistryDriverEnv =
   | Digest.Digest
   | ProviderHost.ProviderHost;
 
-export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryDriverEnv> = {
-  driverKind: DRIVER_KIND,
-  metadata: {
-    displayName: "ACP Registry",
-    snapshotOmitsDisplayName: true,
-    supportsMultipleInstances: true,
-    hasDefaultInstance: false,
-  },
-  configSchema: AcpRegistrySettings,
-  defaultConfig: () => decodeSettings({}),
-  create: Effect.fn("AcpRegistryDriver.create")(function* ({
+export const createAcpProviderInstance = Effect.fn("AcpRegistryDriver.createProviderInstance")(
+  function* ({
+    driverKind,
+    documentationUrl,
     instanceId,
     displayName,
     accentColor,
     environment,
     enabled,
     config,
+  }: ProviderDriverCreateInput<AcpRegistrySettings> & {
+    readonly driverKind: ProviderDriverKind;
+    readonly documentationUrl?: string;
   }) {
     const catalog = yield* AcpRegistrySupport.AcpRegistryCatalog;
     const runtimeCoordinator = yield* Effect.serviceOption(
@@ -695,10 +694,12 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
     const hostEnvironment = yield* HostProcess.Environment;
     const host = yield* ProviderHost.ProviderHost;
     const continuationIdentity = defaultProviderContinuationIdentity({
-      driverKind: DRIVER_KIND,
+      driverKind,
       instanceId,
     });
     const identity = {
+      driverKind,
+      ...(documentationUrl ? { documentationUrl } : {}),
       instanceId,
       displayName,
       accentColor,
@@ -711,11 +712,12 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
     );
     const orchestrationAdapter = yield* makeLazyProviderAdapter({
       instanceId,
-      driver: DRIVER_KIND,
+      driver: driverKind,
       planSelectionTransition: (transition) => Effect.succeed(acpSelectionTransition(transition)),
       loadModule: () => import("./adapter.ts"),
       create: ({ AcpRegistryAdapterDriver }) =>
         AcpRegistryAdapterDriver.create({
+          driverKind,
           instanceId,
           displayName,
           accentColor,
@@ -1046,11 +1048,15 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
         runtimeChanged,
       };
     });
+    const maintenance = makeManualOnlyProviderMaintenanceCapabilities({
+      provider: driverKind,
+      packageName: null,
+    });
     const snapshotSettings = yield* makeProviderSnapshotSettingsSource(effectiveConfig);
     const snapshot = yield* makeManagedServerProvider<
       ProviderSnapshotSettings<AcpRegistrySettings>
     >({
-      resolveMaintenance: () => Effect.succeed(MAINTENANCE),
+      resolveMaintenance: () => Effect.succeed(maintenance),
       getSettings: snapshotSettings.getSettings,
       streamSettings: snapshotSettings.streamSettings,
       haveSettingsChanged: haveProviderSnapshotSettingsChanged,
@@ -1226,7 +1232,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
       Effect.mapError(
         (cause) =>
           new ProviderDriverError({
-            driver: DRIVER_KIND,
+            driver: driverKind,
             instanceId,
             detail: "Failed to build the ACP Registry provider snapshot.",
             cause,
@@ -1265,7 +1271,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
       try: () => import("./auth.ts"),
       catch: (cause) =>
         new ProviderDriverError({
-          driver: DRIVER_KIND,
+          driver: driverKind,
           instanceId,
           detail: "Could not load ACP Registry authentication.",
           cause,
@@ -1303,7 +1309,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
 
     return {
       instanceId,
-      driverKind: DRIVER_KIND,
+      driverKind,
       continuationIdentity,
       displayName,
       accentColor,
@@ -1327,7 +1333,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
         .pipe(Effect.andThen(hasRegistryAgent ? catalog.invalidateIndex() : Effect.void)),
       orchestrationAdapter,
       textGeneration: yield* makeLazyProviderTextGeneration({
-        driver: DRIVER_KIND,
+        driver: driverKind,
         load: Effect.promise(() => import("./textGeneration.ts")).pipe(
           Effect.flatMap(({ makeAcpRegistryTextGeneration }) =>
             makeAcpRegistryTextGeneration({
@@ -1482,5 +1488,18 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
         },
       },
     } satisfies ProviderInstance;
-  }),
+  },
+);
+
+export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryDriverEnv> = {
+  driverKind: DRIVER_KIND,
+  metadata: {
+    displayName: "ACP Registry",
+    snapshotOmitsDisplayName: true,
+    supportsMultipleInstances: true,
+    hasDefaultInstance: false,
+  },
+  configSchema: AcpRegistrySettings,
+  defaultConfig: () => decodeSettings({}),
+  create: (input) => createAcpProviderInstance({ ...input, driverKind: DRIVER_KIND }),
 };
