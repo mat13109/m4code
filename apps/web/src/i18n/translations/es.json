@@ -17646,6 +17646,8 @@
   "f3208165e06efd92": "Bajar",
   "b6ad307ba765d6f4": "Editar nombre y opciones",
   "082c6baa31baf1c7": "Quitar modelo personalizado",
+  "f264b5fa3cd3a4e0": "Usa el comando monolith o la ruta a su archivo .mjs. Requiere Node.js 24 y Acceso completo.",
+  "42a29915ea5df70e": "Carpeta opcional con tus conexiones, modelos y permisos de Monolith.",
   "6dd647ab5f06aad0": "Argumentos de inicio",
   "1133859d617c8eea": "Ruta de CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Compactar automáticamente tras",

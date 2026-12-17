@@ -419,6 +419,37 @@ function clearThread(
   };
 }
 
+it.effect("replays recent messages in order without including fresh scheduled runs", () =>
+  Effect.gen(function* () {
+    const first = clearRun(RunId.make("first"), clearSourceId, 1);
+    const scheduled = clearRun(RunId.make("scheduled"), clearSourceId, 2, true);
+    const runs = [first, scheduled];
+    const prompt = clearUserItem("ask", clearSourceId, first.id, "First prompt", 1);
+    const reply = {
+      ...importedItem({ role: "assistant", id: "reply", text: "First answer", ordinal: 2 }),
+      threadId: clearSourceId,
+      runId: first.id,
+    };
+    const history = yield* ContextHandoffService.readPromptHistory(
+      {
+        getTurnItemTail: (_, { runIds }) => {
+          assert.deepEqual(runIds, [first.id]);
+          return Effect.succeed([reply, prompt]);
+        },
+      },
+      {
+        thread: clearThread(clearSourceId, null),
+        runs,
+        attempts: [],
+        turnItems: [clearUserItem("job", clearSourceId, scheduled.id, "Task", 3, "task")],
+      },
+      runs,
+      4_096,
+    );
+    assert.match(history, /First prompt.*First answer/s);
+  }),
+);
+
 /** Portable fork history of a source forked from an ancestor, through its last run. */
 const readClearFork = Effect.fn(function* (
   sourceRuns: ReadonlyArray<ReturnType<typeof clearRun>>,

@@ -4,7 +4,7 @@
 
 <h1 align="center">m4code</h1>
 
-<p align="center">A portable Windows desktop for working with OpenCode.</p>
+<p align="center">A portable Windows desktop for working with OpenCode and Monolith.</p>
 
 **m4code is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) maintained by [mat13109](https://github.com/mat13109).** It is independent of T3 Tools, Inc. and has no affiliation with or endorsement from that company.
 
@@ -19,7 +19,7 @@
 - [x] Portable Windows build with a local `data` directory
 - [x] Telemetry and analytics disabled
 - [x] Automatic updates disabled
-- [x] OpenCode-only provider support
+- [x] Local OpenCode and [Monolith](./docs/user/providers-monolith.md) providers
 - [x] Loopback-only application networking
 - [x] Remote connections and sharing disabled
 - [x] Embedded browser with local-only previews
@@ -28,7 +28,7 @@
 
 Extract the entire x64 ZIP to a writable private folder. Launch `m4code.exe`. The app keeps settings, chats, logs, caches and its Electron profile in `data` beside the executable. Close the app before moving the folder. When upgrading, keep the existing `data` directory.
 
-The portable build uses a local OpenCode process, restricts the app to loopback, and disables telemetry, updates, sharing and remote connections. The embedded browser can preview loopback pages. Agent browser access defaults to off and can be changed in **Settings → Browser**. OpenCode, terminal commands, and other child programs have their own network access. Configure your approved provider and enforce the network rules described in the [Windows portable guide](./docs/user/portable-windows.md) before opening a project.
+The portable build runs OpenCode or Monolith locally, restricts the app to loopback, and disables telemetry, updates, sharing and remote connections. The embedded browser can preview loopback pages. Agent browser access defaults to off and can be changed in **Settings → Browser**. OpenCode, Monolith, terminal commands, and other child programs have their own network access. Configure your approved provider and enforce the network rules described in the [Windows portable guide](./docs/user/portable-windows.md) before opening a project.
 
 ## Build from source
 

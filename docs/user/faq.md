@@ -1,12 +1,12 @@
 # FAQ
 
-These answers describe the standard build. For the local OpenCode edition, see [Portable m4code for Windows](./portable-windows.md).
+These answers describe the standard build. For the portable edition, see [Portable m4code for Windows](./portable-windows.md).
 
 ## Is m4code a harness?
 
 No. A harness turns an LLM into an agent (tools, execution loop, and results)—like Claude Code's Agent SDK or Codex App Server. m4code drives those harnesses through one fast interface; it does not work without at least one installed agent.
 
-Bring your own: Claude Code, Codex, Grok Build, OpenCode, Google Antigravity, Kiro, Pi, Muse Code, fx, or any [ACP agent](./providers-acp.md). See [Provider setup](./install.md#providers). (Longer read: [What is a harness?](https://t3.gg/blog/post/what-is-a-harness))
+Bring your own: Claude Code, Codex, Grok Build, OpenCode, [Monolith](./providers-monolith.md), Google Antigravity, Kiro, Pi, Muse Code, fx, or any [ACP agent](./providers-acp.md). See [Provider setup](./install.md#providers). (Longer read: [What is a harness?](https://t3.gg/blog/post/what-is-a-harness))
 
 ## Why use m4code instead of Claude Code or the Codex app?
 

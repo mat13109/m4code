@@ -2,7 +2,7 @@
 
 ## Windows portable edition
 
-Download a reviewed `m4code-portable` ZIP from your administrator or [build it from source](../../README.md#build-from-source). Extract the complete folder and follow the [portable setup guide](./portable-windows.md) before starting `m4code.exe`. The portable build supports only local OpenCode.
+Download a reviewed `m4code-portable` ZIP from your administrator or [build it from source](../../README.md#build-from-source). Extract the complete folder and follow the [portable setup guide](./portable-windows.md) before starting `m4code.exe`. The portable build supports local OpenCode and [Monolith](./providers-monolith.md).
 
 ## Other builds
 
@@ -23,6 +23,7 @@ Open **Settings → Providers** (web or desktop), select the environment, and en
 | **Grok Build**   | Enable Grok Build and sign in in Settings, or set `CURSOR_API_KEY`.                                                                     | [Grok Build](./providers-grok.md)         |
 | **Antigravity**  | **Set up** on the Welcome page installs Google's CLI (or the managed runtime) and signs in with Google.                                 | [Antigravity](./providers-antigravity.md) |
 | **OpenCode**     | Install [OpenCode](https://opencode.ai) and run `opencode auth login`.                                                                  | [OpenCode](./providers-opencode.md)       |
+| **Monolith**     | Install Node.js 24 and the [Monolith CLI](https://github.com/loicdelaunay/Monolith/releases/latest). Choose a model in Monolith.        | [Monolith](./providers-monolith.md)       |
 | **Kiro**         | Install [Kiro CLI](https://kiro.dev/docs/cli/) and run `kiro-cli login`.                                                                | [Kiro](./providers-kiro.md)               |
 | **Pi**           | Install [Pi](./providers-pi.md) (Node.js 22.19+) and run `pi` → `/login`.                                                               | [Pi](./providers-pi.md)                   |
 | **Muse Code**    | Install [Muse Code](https://dev.meta.ai/docs/muse-code) and run `muse login`.                                                           | [Muse Code](./providers-muse.md)          |
@@ -50,6 +51,7 @@ T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 T3CODE_CLAUDE_PROBE_TIMEOUT_MS=60000 t3 serv
 | Kiro         | `T3CODE_KIRO_PROBE_TIMEOUT_MS`         |
 | fx           | `T3CODE_FX_PROBE_TIMEOUT_MS`           |
 | Pi           | `T3CODE_PI_PROBE_TIMEOUT_MS`           |
+| Monolith     | `T3CODE_MONOLITH_PROBE_TIMEOUT_MS`     |
 | Muse Code    | `T3CODE_MUSE_PROBE_TIMEOUT_MS`         |
 | OpenCode     | `T3CODE_OPENCODE_PROBE_TIMEOUT_MS`     |
 | ACP Registry | `T3CODE_ACP_REGISTRY_PROBE_TIMEOUT_MS` |

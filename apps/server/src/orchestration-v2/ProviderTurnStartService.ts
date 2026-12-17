@@ -1870,7 +1870,26 @@ export const layer: Layer.Layer<
                 { subagentRunIds: stoppedRunIds },
               )).subagents,
             });
+      const tokenCap = yield* handoffTokenCapConfig.pipe(
+        Effect.orElseSucceed(() => DEFAULT_HANDOFF_TOKEN_CAP),
+      );
+      const promptHistory =
+        session.requiresPromptHistory && !run.freshContext
+          ? yield* ContextHandoffService.readPromptHistory(
+              projectionStore,
+              projection,
+              keptAcceptedRunsAfter(contextBoundary - 1),
+              handoffBudget({
+                tokenCap,
+                userText,
+                attachments: promptAttachments,
+                providerThread,
+                nativeContextEstimate: 0,
+              }),
+            )
+          : "";
       const turnContext = [
+        promptHistory,
         !compactionMessageIds().has(run.userMessageId) &&
         previousTurnInterruptedOnFailure({ run, runs: projection.runs, providerTurns })
           ? SERVER_FAILURE_INTERRUPT_NOTE
@@ -1883,9 +1902,6 @@ export const layer: Layer.Layer<
       ]
         .filter((part) => part !== "")
         .join("\n\n");
-      const tokenCap = yield* handoffTokenCapConfig.pipe(
-        Effect.orElseSucceed(() => DEFAULT_HANDOFF_TOKEN_CAP),
-      );
       const handoffContextForThread = (loadedProviderThread: OrchestrationV2ProviderThread) => {
         const measuredContext = latestNativeContextUsage(projection, providerThread);
         const previousSelection =
@@ -1979,7 +1995,7 @@ export const layer: Layer.Layer<
         );
         // Row identity survives recovery; only accepted native input and delivered history occupy the new session.
         const nativeContextEstimate = Effect.gen(function* () {
-          return sameNativeThread
+          return sameNativeThread && !session.requiresPromptHistory
             ? (yield* projectionStore.getTurnStartHistory(input.threadId)).reduce((sum, item) => {
                 const acceptedNatively =
                   item.providerThreadId === providerThread.id &&

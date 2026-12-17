@@ -19114,6 +19114,8 @@
   "f3208165e06efd92": "Przenieś w dół",
   "b6ad307ba765d6f4": "Edytuj nazwę i opcje",
   "082c6baa31baf1c7": "Usuń model niestandardowy",
+  "f264b5fa3cd3a4e0": "Podaj polecenie monolith lub ścieżkę do pliku .mjs. Wymaga Node.js 24 i trybu Pełny dostęp.",
+  "42a29915ea5df70e": "Opcjonalny folder z połączeniami, modelami i uprawnieniami Monolith.",
   "6dd647ab5f06aad0": "Argumenty uruchamiania",
   "1133859d617c8eea": "Ścieżka CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Automatyczne kompaktowanie po",

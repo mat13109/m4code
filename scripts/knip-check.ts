@@ -39,6 +39,7 @@ const EXPORT_WORKSPACES = [
   "packages/provider-deepseek",
   "packages/provider-fx",
   "packages/provider-kiro",
+  "packages/provider-monolith",
   "packages/secret-provider-core",
   "packages/secret-provider-definitions",
   "packages/secret-provider-onepassword",
