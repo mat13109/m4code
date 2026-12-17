@@ -212,7 +212,7 @@ function makeSubcommandEntries(): ReadonlyArray<CliSubcommand | LazySubcommandDe
       name: "up",
       shortDescription: "Set up remote access and the m4code background service.",
       description:
-        "Set up remote access and the m4code background service. Use --lan or --no-lan to choose access without prompting.",
+        "Set up remote access and the m4code background service. Use --lan or --no-lan to choose access without prompting. Without a terminal, a required restart stops running agent turns without asking.",
       load: () => import("./cli/up.ts").then((m) => m.upCommand),
     },
     {

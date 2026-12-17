@@ -305,7 +305,7 @@ export const upCommand = Command.make("up", {
 }).pipe(
   Command.withShortDescription("Set up remote access and the m4code background service."),
   Command.withDescription(
-    "Set up remote access and the m4code background service. Use --lan or --no-lan to choose access without prompting.",
+    "Set up remote access and the m4code background service. Use --lan or --no-lan to choose access without prompting. Without a terminal, a required restart stops running agent turns without asking.",
   ),
   Command.withExamples([
     { command: "t3 up", description: "Choose remote access." },

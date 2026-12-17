@@ -11,11 +11,7 @@ import * as ServerConfig from "../config.ts";
 import { forkParked } from "../serverActivation.ts";
 import { DPOP_REPLAY_MARKER_PREFIX } from "./dpop.ts";
 
-/**
- * A marker only matters while its proof can pass the time check (about 10 minutes
- * for DPoP). After that, the time check rejects a replay by
- * itself.
- */
+// A DPoP proof can pass the time check for about ten minutes. Keep a margin for clock skew.
 export const REPLAY_MARKER_MAX_AGE = Duration.days(1);
 
 /** Prunes only <marker prefix>*.bin, excluding other secrets and temporary files. */

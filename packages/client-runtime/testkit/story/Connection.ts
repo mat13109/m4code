@@ -46,11 +46,6 @@ type DiscoveryPayload = Extract<
   { readonly type: "discoveryUpdated" }
 >["payload"];
 
-type OAuthTokenBehavior =
-  | "ok"
-  | "hang"
-  | { readonly kind: "approval-pending"; readonly traceId: string };
-
 interface HostConnectionContext {
   rememberedSocketCount: number | undefined;
   rememberedSocket: FakeWebSocket | undefined;
@@ -118,25 +113,10 @@ export const Connection = {
     );
   },
 
-  setOAuthTokenBehavior(box: HostRef, behavior: OAuthTokenBehavior): StoryStep {
+  setOAuthTokenBehavior(box: HostRef, behavior: "ok" | "hang"): StoryStep {
     return doStep(`set /oauth/token behavior on ${box.environmentId}`, (state) => {
       const host = state.host(box);
-      if (behavior === "ok") host.setHttpHandler("/oauth/token", undefined);
-      else if (behavior === "hang") host.setHttpHandler("/oauth/token", () => Effect.never);
-      else {
-        host.setHttpHandler("/oauth/token", () =>
-          Effect.succeed(
-            Response.json(
-              {
-                _tag: "EnvironmentConnectApprovalPendingError",
-                code: "connect_approval_pending",
-                traceId: behavior.traceId,
-              },
-              { status: 403 },
-            ),
-          ),
-        );
-      }
+      host.setHttpHandler("/oauth/token", behavior === "hang" ? () => Effect.never : undefined);
     });
   },
 

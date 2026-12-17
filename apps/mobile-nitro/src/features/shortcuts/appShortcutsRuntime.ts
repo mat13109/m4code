@@ -2,6 +2,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";
 
+import { onLocaleChange } from "../../i18n/messages.ts";
 import { parseAppLink } from "../../navigation/appLinks.ts";
 import { activeNavigationRouteAtom, openAppLink } from "../../navigation/rootNavigation.ts";
 import { t3Platform } from "../../platform/native.ts";
@@ -43,13 +44,6 @@ async function saveRecentThreadShortcuts(
   await t3Platform().writeCacheFile(SHORTCUTS_FILE, encodeFile({ version: 1, recents }));
 }
 
-let installedRecents: ReturnType<typeof createRecentThreadShortcuts> | null = null;
-
-/** Republishes current quick actions so localized titles follow the UI language. */
-export function republishAppShortcuts(): void {
-  installedRecents?.republish();
-}
-
 const activeThreadShortcutAtom = Atom.make((get): RecentThreadShortcut | null => {
   const activeRoute = get(activeNavigationRouteAtom);
   if (activeRoute.name !== "Thread" || activeRoute.threadRef === null) return null;
@@ -86,6 +80,7 @@ export function installAppShortcuts(): () => void {
   let unsubscribeThread: (() => void) | null = null;
   let unsubscribeCatalog: (() => void) | null = null;
   let recents: ReturnType<typeof createRecentThreadShortcuts> | null = null;
+  const unsubscribeLocale = onLocaleChange(() => recents?.republish());
 
   // Defer reading persisted recents & publishing shortcuts past cold launch.
   const initTimer = setTimeout(() => {
@@ -98,7 +93,6 @@ export function installAppShortcuts(): () => void {
         } catch {}
       },
     });
-    installedRecents = recents;
     unsubscribeThread = appAtomRegistry.subscribe(
       activeThreadShortcutAtom,
       (active) => recents?.recordActiveThread(active),
@@ -115,7 +109,7 @@ export function installAppShortcuts(): () => void {
 
   return () => {
     clearTimeout(initTimer);
-    if (installedRecents === recents) installedRecents = null;
+    unsubscribeLocale();
     unsubscribeThread?.();
     unsubscribeCatalog?.();
     try {
