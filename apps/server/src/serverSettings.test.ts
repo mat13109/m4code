@@ -667,6 +667,10 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
         const instanceId = ProviderInstanceId.make("antigravity_secrets");
         const saved = yield* service.updateSettings({
           providerInstances: {
+            [ProviderInstanceId.make("deepseek")]: {
+              driver: ProviderDriverKind.make("deepseek"),
+              config: { apiKey: "deepseek-secret" },
+            },
             [instanceId]: {
               driver: ProviderDriverKind.make("antigravity"),
               config: { apiKey: "config-secret" },
@@ -702,6 +706,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("server settings"
           ],
         });
         const values = [
+          "deepseek-secret",
           "config-secret",
           "env-secret",
           "github-secret",

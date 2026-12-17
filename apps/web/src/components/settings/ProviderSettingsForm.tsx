@@ -214,6 +214,14 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
     "Path to the fx binary. All fx instances on this machine share its fx login.",
     msg("Path to the fx binary. All fx instances on this machine share its fx login."),
   ],
+  [
+    "Install DeepSeek Harness on this environment with npm install -g @deepseek-ai/dsh.",
+    msg("Install DeepSeek Harness on this environment with npm install -g @deepseek-ai/dsh."),
+  ],
+  [
+    "Leave blank to use credentials saved in DeepSeek Harness.",
+    msg("Leave blank to use credentials saved in DeepSeek Harness."),
+  ],
   ["Path to the Kiro CLI binary.", msg("Path to the Kiro CLI binary.")],
   [
     "Path to the Muse Code binary on this environment. Sign in with muse login on that host.",
@@ -244,6 +252,7 @@ const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
     "Reaches every repository your Atlassian account can.",
     msg("Reaches every repository your Atlassian account can."),
   ],
+  ["Create an API key", msg("Create an API key")],
   ["Create an API token", msg("Create an API token")],
   [
     "A git.cafe token, used before CAFE_TOKEN and the cafe login, so GitCafe works without the CLI signed in.",

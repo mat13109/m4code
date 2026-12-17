@@ -12,6 +12,7 @@ import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/s
 import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
 import { AcpRegistryAdapterDriver } from "@t3tools/provider-acp-registry/server";
 import { AcpRegistryDriver } from "@t3tools/provider-acp-registry/server/driver";
+import { DeepSeekDriver } from "@t3tools/provider-deepseek/server";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapter,
@@ -35,6 +36,7 @@ import type { ProviderContinuationRequest } from "@t3tools/provider-core/server/
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
 import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveSelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
 import { pendingBackgroundTurnItems } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import * as Deferred from "effect/Deferred";
@@ -837,6 +839,52 @@ describe("AcpRegistryAdapter", () => {
       }).pipe(Effect.provide(layerTest)),
     );
   });
+
+  it.effect("keeps DeepSeek keys and saved logins scoped to the selected account", () =>
+    Effect.gen(function* () {
+      const catalog = yield* AcpRegistrySupport.AcpRegistryCatalog;
+      const inspect = Effect.fnUntraced(function* (id: string, apiKey: string) {
+        let environment: NodeJS.ProcessEnv | undefined;
+        const instance = yield* DeepSeekDriver.create({
+          instanceId: ProviderInstanceId.make(id),
+          displayName: undefined,
+          enabled: true,
+          config: { ...DeepSeekDriver.defaultConfig(), apiKey },
+          environment: [],
+        }).pipe(
+          Effect.provideService(AcpRegistrySupport.AcpRegistryCatalog, {
+            ...catalog,
+            inspect: (_settings, env) => {
+              environment = env;
+              return Effect.succeed({ status: "unconfigured" });
+            },
+          }),
+        );
+        yield* instance.snapshot.refresh;
+        assert.isDefined(environment);
+        assert.isUndefined(environment.DEEPSEEK_BASE_URL);
+        assert.equal(environment.DEEPSEEK_API_KEY, apiKey || undefined);
+        return environment.DSH_HOME;
+      });
+      assert.isUndefined(yield* inspect("deepseek", ""));
+      const primary = yield* inspect("deepseek", "primary-key");
+      const secondary = yield* inspect("deepseek_work", "work-key");
+      assert.isDefined(primary);
+      assert.isDefined(secondary);
+      assert.notEqual(primary, secondary);
+    }).pipe(
+      Effect.provideService(HostProcess.Environment, {
+        DEEPSEEK_API_KEY: "ambient-key",
+        DEEPSEEK_BASE_URL: "https://ambient.invalid",
+        DSH_HOME: "/ambient",
+      }),
+      Effect.provideService(
+        ProviderEventLoggers.ProviderEventLoggers,
+        ProviderEventLoggers.NoOpProviderEventLoggers,
+      ),
+      Effect.provide(layerTest),
+    ),
+  );
 
   // regression: #21618 Claude Agent needs ACP v2 for native background lifecycle
   it.effect("launches Claude Agent on ACP v2 unless its instance environment decides", () =>
