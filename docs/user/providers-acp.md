@@ -1,13 +1,21 @@
 # ACP providers
 
-m4code can run any coding agent from the official [ACP Registry](https://agentclientprotocol.com/get-started/registry) or any local ACP-compatible command. Enable built-in providers such as Codex, Claude, Grok Build, OpenCode, Pi, and Antigravity directly in **Settings → Providers**.
+m4code can run any coding agent from the official [ACP Registry](https://agentclientprotocol.com/get-started/registry) or any local ACP-compatible command. Enable built-in providers such as Codex, Claude, Grok Build, DeepSeek Harness, OpenCode, Pi, and Antigravity directly in **Settings → Providers**.
 
 m4code negotiates ACP v2 preview when supported and falls back to ACP v1 automatically. For `claude-agent-acp`, set `CLAUDE_AGENT_ACP_EXPERIMENTAL_V2=0` in the instance's environment overrides if you need ACP v1.
 
 ## Add an agent
 
 - **From the ACP Registry**: Open **Settings → Providers → Add provider → Show more**, search for an agent compatible with your server, click **Add**, and complete sign-in. Registry agents are third-party code—review an agent's source and license before adding it.
-- **Local ACP command**: Under **Show more → Local ACP command**, enter the executable path/name, literal arguments (one per row—no shell expansion; e.g., `dsh` with `--profile` and `acp`), and a display name.
+- Under **Show more → Local ACP command**, enter the executable name or path, one literal argument per row, and a display name. Arguments do not use shell expansion.
+
+## DeepSeek Harness
+
+1. Install [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) on the machine running m4code with `npm install -g @deepseek-ai/dsh`.
+2. Open **Settings → Providers → Add provider → DeepSeek Harness**. If `dsh` is outside the server’s `PATH`, set **Binary path** to its full path.
+3. Enter a [DeepSeek API key](https://platform.deepseek.com/api_keys), or leave it blank on the default instance to use credentials already saved in DeepSeek Harness. Choose **Add instance**, then pick a model and reasoning level in the composer.
+
+m4code starts `dsh --profile acp` for you. Instances with an API key and additional instances use separate Harness profiles so a saved login cannot override another account’s key. To use a specific existing profile, set `DSH_HOME` in the instance’s environment. Credentials saved there take precedence over the API key field.
 
 ## Installation and updates
 

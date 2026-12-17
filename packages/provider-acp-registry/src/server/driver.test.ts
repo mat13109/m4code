@@ -36,6 +36,7 @@ import { normalizeAcpRegistryLiveConfiguration } from "./probe.ts";
 
 const decodeSettings = Schema.decodeSync(AcpRegistrySettings);
 const identity = {
+  driverKind: AcpRegistryDriver.driverKind,
   instanceId: ProviderInstanceId.make("acpRegistry_test"),
   displayName: "Test ACP",
   accentColor: undefined,

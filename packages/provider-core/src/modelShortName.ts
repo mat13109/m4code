@@ -49,7 +49,9 @@ export function modelShortName(
 }
 
 function withoutFamily(name: string, nativeFamilies: ReadonlyArray<string>): string | undefined {
-  const prefix = FAMILY_PREFIXES.find((candidate) => name.startsWith(candidate));
+  const prefix =
+    nativeFamilies.find((candidate) => name.startsWith(candidate)) ??
+    FAMILY_PREFIXES.find((candidate) => name.startsWith(candidate));
   if (!prefix) return undefined;
   const rest = name.slice(prefix.length).trim();
   const keep = nativeFamilies.includes(prefix)
