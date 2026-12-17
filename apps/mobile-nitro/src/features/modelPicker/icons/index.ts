@@ -15,6 +15,8 @@ import grokLight from "./grok-light.svg";
 import grokDark from "./grok-dark.svg";
 import kiroLight from "./kiro-light.svg";
 import kiroDark from "./kiro-dark.svg";
+import monolithLight from "./monolith-light.svg";
+import monolithDark from "./monolith-dark.svg";
 import museLight from "./muse-light.svg";
 import museDark from "./muse-dark.svg";
 import opencodeLight from "./opencode-light.svg";
@@ -33,6 +35,7 @@ export const providerIcons: Record<string, { light: ImageLoader; dark: ImageLoad
   fx: { light: fxLight, dark: fxDark },
   grok: { light: grokLight, dark: grokDark },
   kiro: { light: kiroLight, dark: kiroDark },
+  monolith: { light: monolithLight, dark: monolithDark },
   muse: { light: museLight, dark: museDark },
   opencode: { light: opencodeLight, dark: opencodeDark },
   openrouter: { light: openrouterLight, dark: openrouterDark },

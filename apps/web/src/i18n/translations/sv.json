@@ -17564,6 +17564,8 @@
   "f3208165e06efd92": "Flytta ned",
   "b6ad307ba765d6f4": "Redigera namn och alternativ",
   "082c6baa31baf1c7": "Ta bort anpassad modell",
+  "f264b5fa3cd3a4e0": "Ange kommandot monolith eller sökvägen till dess .mjs-fil. Kräver Node.js 24 och Full åtkomst.",
+  "42a29915ea5df70e": "Valfri mapp med dina anslutningar, modeller och behörigheter för Monolith.",
   "6dd647ab5f06aad0": "Startargument",
   "1133859d617c8eea": "Sökväg för CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Komprimera automatiskt efter",

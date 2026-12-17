@@ -46,6 +46,7 @@ const workspaceFiles = [
   "packages/provider-cursor/package.json",
   "packages/provider-fx/package.json",
   "packages/provider-kiro/package.json",
+  "packages/provider-monolith/package.json",
   "packages/provider-muse/package.json",
   "packages/provider-opencode/package.json",
   "packages/issue-tracker-jira/package.json",

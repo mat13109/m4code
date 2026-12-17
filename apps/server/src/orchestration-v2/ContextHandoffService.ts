@@ -30,7 +30,7 @@ import {
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
 import { createOrchestrationV2TurnItemVisibility } from "@t3tools/shared/orchestrationV2Timeline";
-import { turnItemsSinceContextBoundary } from "./contextBoundary.ts";
+import { isScheduledFreshRun, turnItemsSinceContextBoundary } from "./contextBoundary.ts";
 import type { ProjectionStoreV2Shape, ProviderSwitchHistoryItem } from "./ProjectionStore.ts";
 
 export class ContextHandoffPrepareError extends Schema.TaggedError<ContextHandoffPrepareError>()(
@@ -152,6 +152,33 @@ export function visibleConversationItems(
 }
 
 type ForkHistorySource = Pick<OrchestrationV2ThreadProjection, "thread" | "runs" | "attempts">;
+
+const PROMPT_HISTORY_LIMIT = 32;
+
+export const readPromptHistory = Effect.fn("orchestrationV2.contextHandoff.readPromptHistory")(
+  function* (
+    projectionStore: Pick<ProjectionStoreV2Shape, "getTurnItemTail">,
+    source: Pick<OrchestrationV2ThreadProjection, "thread" | "runs" | "attempts" | "turnItems">,
+    acceptedRuns: ReadonlyArray<OrchestrationV2Run>,
+    budget: number,
+  ) {
+    if (budget === 0 || acceptedRuns.length === 0) return "";
+    const runIds = acceptedRuns
+      .filter((run) => !isScheduledFreshRun(run, source.turnItems))
+      .slice(-PROMPT_HISTORY_LIMIT)
+      .map((run) => run.id);
+    const tail = yield* projectionStore.getTurnItemTail(source.thread.id, {
+      runIds,
+      types: ["user_message", "assistant_message"],
+      limit: PROMPT_HISTORY_LIMIT,
+    });
+    const messages = visibleConversationItems(source, tail)
+      .toReversed()
+      .flatMap((item) => historicalMessage(item) ?? []);
+    const selected = selectHistory({ messages, coverage: "Recent conversation history", budget });
+    return selected.messages.length === 0 ? "" : renderHistory(selected.messages, selected.context);
+  },
+);
 
 /** Visible rows of `source`'s own runs through `throughRun` since its latest `/clear` boundary. */
 const readOwnHistoryItems = Effect.fn("orchestrationV2.contextHandoff.readOwnHistoryItems")(

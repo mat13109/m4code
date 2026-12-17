@@ -4,6 +4,7 @@ import {
   ProviderDriverKind,
   SERVER_EXIT_CODE_MANAGED_POLICY,
 } from "@t3tools/contracts";
+import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -592,13 +593,16 @@ export const restrictPortablePolicy = Effect.fn("restrictPortablePolicy")(functi
   const limits = document?.limits;
   const providers = limits?.providers;
   const opencode = ProviderDriverKind.make("opencode");
+  const allowedDrivers = [opencode, ProviderDriverKind.make("monolith")].filter(
+    (driver) => providers?.allowedDrivers?.includes(driver) ?? true,
+  );
   if (
     (limits?.clients && !limits.clients.includes("desktop")) ||
-    (providers?.allowedDrivers && !providers.allowedDrivers.includes(opencode))
+    !Arr.isArrayNonEmpty(allowedDrivers)
   ) {
     return yield* new ManagedPolicyFileError({
       path: source,
-      reason: "portable mode requires the desktop client and OpenCode",
+      reason: "portable mode requires the desktop client and either OpenCode or Monolith",
     });
   }
 
@@ -643,10 +647,12 @@ export const restrictPortablePolicy = Effect.fn("restrictPortablePolicy")(functi
         updates: { mode: "off", allowNightly: false },
         providers: {
           ...providers,
-          allowedDrivers: [opencode],
+          allowedDrivers,
           instances: {
             ...providers?.instances,
-            [opencode]: { ...providers?.instances?.[opencode], locked: true },
+            ...(allowedDrivers.includes(opencode)
+              ? { [opencode]: { ...providers?.instances?.[opencode], locked: true } }
+              : {}),
           },
         },
       },

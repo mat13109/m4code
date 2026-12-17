@@ -17715,6 +17715,8 @@
   "f3208165e06efd92": "Descendre",
   "b6ad307ba765d6f4": "Modifier le nom et les options",
   "082c6baa31baf1c7": "Supprimer le modèle personnalisé",
+  "f264b5fa3cd3a4e0": "Indiquez la commande monolith ou le chemin de son fichier .mjs. Node.js 24 et le mode Accès complet sont requis.",
+  "42a29915ea5df70e": "Dossier facultatif contenant vos connexions, modèles et autorisations Monolith.",
   "6dd647ab5f06aad0": "Arguments de lancement",
   "1133859d617c8eea": "Chemin CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Compactage automatique après",

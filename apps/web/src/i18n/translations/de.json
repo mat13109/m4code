@@ -17697,6 +17697,8 @@
   "f3208165e06efd92": "Nach unten",
   "b6ad307ba765d6f4": "Name und Optionen bearbeiten",
   "082c6baa31baf1c7": "Benutzerdefiniertes Modell entfernen",
+  "f264b5fa3cd3a4e0": "Gib den Befehl monolith oder den Pfad zur .mjs-Datei an. Erfordert Node.js 24 und Vollzugriff.",
+  "42a29915ea5df70e": "Optionaler Ordner mit deinen Monolith-Verbindungen, Modellen und Berechtigungen.",
   "6dd647ab5f06aad0": "Startargumente",
   "1133859d617c8eea": "CLAUDE_CONFIG_DIR-Pfad",
   "edc61db5a86061b3": "Automatisch komprimieren nach",

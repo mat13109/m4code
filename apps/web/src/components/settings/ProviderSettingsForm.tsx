@@ -105,6 +105,16 @@ function fieldAcceptsString(
 // also imports. Keyed by that English; text not listed here shows as authored.
 const PACKAGE_FIELD_TEXT: ReadonlyMap<string, string | Msg> = new Map([
   ["Binary path", msg("Binary path")],
+  [
+    "Use the monolith command or the path to its .mjs file. Requires Node.js 24 and Full access.",
+    msg(
+      "Use the monolith command or the path to its .mjs file. Requires Node.js 24 and Full access.",
+    ),
+  ],
+  [
+    "Optional folder with your Monolith connections, models and permissions.",
+    msg("Optional folder with your Monolith connections, models and permissions."),
+  ],
   ["CODEX_HOME path", msg("CODEX_HOME path")],
   ["Shadow home path", msg("Shadow home path")],
   ["Launch arguments", msg("Launch arguments")],

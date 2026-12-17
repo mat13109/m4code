@@ -6,8 +6,8 @@ Use the **m4code-portable** x64 ZIP on a Windows machine where your organization
 
 1. Extract the entire ZIP into a private, writable local folder outside source control and cloud sync.
 2. Have IT block outbound network access for the m4code executable, keeping local loopback available. m4code uses the same executable for the desktop and its server. Update any rule that uses the old executable name or path before launching `m4code.exe`.
-3. Use your organization's approved OpenCode installation and configuration. Restrict its network access separately to the approved model endpoint. Keep provider credentials out of the application ZIP.
-4. Start `m4code.exe`. In **Settings → Providers**, enable OpenCode if necessary and select the approved executable if it isn't on your PATH. Leave its server URL empty. m4code starts a local OpenCode process.
+3. Use your organization's approved OpenCode or Monolith installation and configuration. Restrict its network access separately to the approved model endpoint. Keep provider credentials out of the application ZIP.
+4. Start `m4code.exe`. Open **Settings → Providers**. For OpenCode, select the approved executable and leave its server URL empty. For [Monolith](./providers-monolith.md), select the approved CLI bundle and check its data folder and permissions.
 5. Test with a disposable project first. Check the Windows network logs during startup, a prompt, an attempted browser action, and shutdown. Confirm that m4code has no external traffic and that only approved software contacts the model endpoint.
 
 ## Browser access
@@ -20,12 +20,12 @@ Open **Browser** in a thread’s right panel to preview a local development serv
 
 The app creates a `data` folder next to the executable. It contains m4code's settings, chats, database, logs, caches, and Electron profile. Keep it private. Exit the app before moving the folder or replacing the application files. A missing `data` folder starts a fresh profile. Some saved secrets depend on your Windows account.
 
-Projects stay where you put them. OpenCode and other programs keep their own configuration and storage. Windows can also keep records outside the application folder.
+Projects stay where you put them. OpenCode, Monolith and other programs keep their own configuration and storage. Windows can also keep records outside the application folder.
 
 ## Network restrictions
 
 The portable edition turns off m4code product analytics, feedback uploads, diagnostic tracing, updates, sharing, and remote connections. Its Node and Electron network controls allow local communication. Git processes started by the app inherit a file-only protocol restriction.
 
-OpenCode is the only supported agent. It receives prompts and project context and can send them to its configured provider. m4code does not enforce the provider's destination, inspect plugins, or isolate commands started by an agent or terminal. Local services can also forward data. Use managed network and application controls for those boundaries.
+Both OpenCode and Monolith can send prompts and project context to their configured model endpoints. When using the Monolith CLI bundle, apply the network restrictions to Node.js. m4code does not enforce the provider's destination, inspect plugins, or isolate commands started by an agent or terminal. Local services can also forward data. Use managed network and application controls for those boundaries.
 
 To update, obtain a reviewed portable ZIP and keep your existing `data` folder. A standard m4code release uses different storage and network defaults.

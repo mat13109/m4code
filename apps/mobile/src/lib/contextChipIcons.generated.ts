@@ -49,6 +49,11 @@ export const PROVIDER_CHIP_ICONS: Readonly<
     tintsIcon: false,
     accent: "#9046FF",
   },
+  monolith: {
+    source: require("../../assets/context-chip-icons/provider-monolith.png"),
+    tintsIcon: false,
+    accent: "#F68518",
+  },
   muse: {
     source: require("../../assets/context-chip-icons/provider-muse.png"),
     tintsIcon: false,
