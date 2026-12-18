@@ -116,7 +116,7 @@ private constructor(
     set(value) {
       if (field == value) return
       field = value
-      editor.typeface = loadFontAsset(editor.context, value) ?: Typeface.DEFAULT
+      editor.typeface = bundledTypeface(value) ?: Typeface.DEFAULT
     }
 
   override var lineHeight: Double = 22.0
@@ -403,10 +403,10 @@ internal class ComposerChipSpan(
 
   private fun configurePaints(base: Paint) {
     labelPaint.textSize = base.textSize * 0.92f
-    labelPaint.typeface = chipTypeface
+    labelPaint.typeface = base.typeface?.takeUnless { it == Typeface.DEFAULT } ?: chipTypeface
     labelPaint.color = chipColor
     detailPaint.textSize = base.textSize * 0.80f
-    detailPaint.typeface = chipTypeface
+    detailPaint.typeface = labelPaint.typeface
     detailPaint.color = Color.argb(180, Color.red(chipColor), Color.green(chipColor), Color.blue(chipColor))
   }
 

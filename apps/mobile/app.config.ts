@@ -101,6 +101,13 @@ const iosBundleIdentifier = isIosPersonalTeamBuild
   ? personalTeamBundleIdentifier!
   : variant.iosBundleIdentifier;
 
+const jetBrainsMonoFonts = {
+  regular: "@expo-google-fonts/jetbrains-mono/400Regular/JetBrainsMono_400Regular.ttf",
+  medium: "@expo-google-fonts/jetbrains-mono/500Medium/JetBrainsMono_500Medium.ttf",
+  semibold: "@expo-google-fonts/jetbrains-mono/600SemiBold/JetBrainsMono_600SemiBold.ttf",
+  bold: "@expo-google-fonts/jetbrains-mono/700Bold/JetBrainsMono_700Bold.ttf",
+};
+
 const dmSansFonts = {
   regular: "@expo-google-fonts/dm-sans/400Regular/DMSans_400Regular.ttf",
   medium: "@expo-google-fonts/dm-sans/500Medium/DMSans_500Medium.ttf",
@@ -283,6 +290,7 @@ const config: ExpoConfig = {
       {
         ios: {
           fonts: [
+            ...Object.values(jetBrainsMonoFonts),
             dmSansFonts.regular,
             dmSansFonts.medium,
             dmSansFonts.bold,
@@ -292,6 +300,25 @@ const config: ExpoConfig = {
         },
         android: {
           fonts: [
+            {
+              fontFamily: "JetBrainsMono-Regular",
+              fontDefinitions: [
+                { path: jetBrainsMonoFonts.regular, weight: 400 },
+                { path: jetBrainsMonoFonts.bold, weight: 700 },
+              ],
+            },
+            {
+              fontFamily: "JetBrainsMono-Medium",
+              fontDefinitions: [{ path: jetBrainsMonoFonts.medium, weight: 500 }],
+            },
+            {
+              fontFamily: "JetBrainsMono-SemiBold",
+              fontDefinitions: [{ path: jetBrainsMonoFonts.semibold, weight: 600 }],
+            },
+            {
+              fontFamily: "JetBrainsMono-Bold",
+              fontDefinitions: [{ path: jetBrainsMonoFonts.bold, weight: 700 }],
+            },
             {
               fontFamily: "DMSans-Regular",
               fontDefinitions: [{ path: dmSansFonts.regular, weight: 400 }],

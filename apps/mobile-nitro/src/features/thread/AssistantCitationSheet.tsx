@@ -19,12 +19,12 @@ import { msg } from "gt-i18n";
 import { useMemo, useState } from "react";
 import { MaskedView, renderRoot, Text, TextInput, View, ViewController } from "nitro-ui-renderer";
 
-import monoFont from "../../assets/fonts/MesloLGS-NF-Regular.ttf";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import { resolveHighlightLanguage } from "../../lib/highlightLanguage.ts";
 import { tokenizeCode, type HighlightedToken } from "../../lib/highlights.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { Button } from "../../ui/Button.tsx";
+import { useAppearanceTypography } from "../../ui/fonts.ts";
 import { GroupedSection } from "../../ui/Grouped.tsx";
 import { Icon } from "../../ui/Icon.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
@@ -147,6 +147,7 @@ function FileQuoteLine({
   readonly tokens: readonly HighlightedToken[] | undefined;
   readonly color: string;
 }) {
+  const { monoFont } = useAppearanceTypography();
   const label = (
     <Text font={monoFont} fontSize={12} color={color} numberOfLines={1} ellipsizeMode="tail">
       {text}
@@ -182,6 +183,7 @@ function FileQuoteLine({
 
 export function FileQuoteCard({ record }: { readonly record: ReviewCommentContextRecord }) {
   const theme = useTheme();
+  const { monoFont } = useAppearanceTypography();
   const { lines, code } = fileQuotePreview(record);
   const language = resolveHighlightLanguage({ path: record.filePath });
   const tokens = useMemo(
@@ -230,6 +232,7 @@ export function FileQuoteCard({ record }: { readonly record: ReviewCommentContex
 
 function CitationSheetHost() {
   const target = useAtomValue(sheetTargetAtom);
+  const { monoFont } = useAppearanceTypography();
   const theme = useTheme();
   if (target === null) return null;
   if (target.kind === "file") {

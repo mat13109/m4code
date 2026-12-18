@@ -32,10 +32,10 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.LeadingMarginSpan
 import android.text.style.LineBackgroundSpan
 import android.text.style.LineHeightSpan
+import android.text.style.MetricAffectingSpan
 import android.text.style.ReplacementSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.StyleSpan
-import android.text.style.TypefaceSpan
 import android.util.Base64
 import android.util.Log
 import android.util.LruCache
@@ -47,6 +47,7 @@ import android.view.ViewConfiguration
 import android.text.StaticLayout
 import android.view.accessibility.AccessibilityNodeInfo
 import com.margelo.nitro.app.t3highlights.T3HighlightsNative
+import com.margelo.nitro.app.t3uikit.bundledTypeface
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.callAndForget
 import com.margelo.nitro.renderer.AndroidHost
@@ -478,6 +479,8 @@ private constructor(
           type = parseCssColor(syntaxObj?.optString("type")) ?: 0xFF953800.toInt(),
         )
         MarkdownStyle(
+          bodyTypeface = bundledTypeface(obj.optString("paragraphFontFamily")),
+          codeTypeface = bundledTypeface(obj.optString("codeFontFamily")) ?: Typeface.MONOSPACE,
           bodyFontSize = obj.optDouble("paragraphFontSize", 16.0).toFloat(),
           bodyLineHeight = obj.optDouble("paragraphLineHeight", 23.0).toFloat(),
           bodyColor = bodyColor,
@@ -892,7 +895,7 @@ private constructor(
               image.leadingPx = margin
             }
           }
-          emit(TextSegment(SpannedString(sb), blockImages))
+          emit(TextSegment(SpannedString(sb), blockImages, context.style.bodyTypeface))
         }
         pendingTop = carriedTop
         pendingBars = carriedBars
@@ -1001,6 +1004,7 @@ private constructor(
         languageName(langHint),
         SpannedString(body),
         quoteDepth,
+        style.codeTypeface,
         style.codeBlockFontSize * context.density,
         style.codeBlockColor,
       )
@@ -1645,7 +1649,7 @@ private constructor(
               sb.append(codeText)
               if (padded) sb.append(' ')
               val end = sb.length
-              sb.setSpan(TypefaceSpan("monospace"), start, end, EXCLUSIVE)
+              sb.setSpan(CodeTypefaceSpan(style.codeTypeface), start, end, EXCLUSIVE)
               sb.setSpan(
                 AbsoluteSizeSpan((style.inlineCodeFontSize * density).roundToInt(), false),
                 start,
@@ -1943,6 +1947,8 @@ internal data class SyntaxColors(
 )
 
 internal data class MarkdownStyle(
+  val bodyTypeface: Typeface? = null,
+  val codeTypeface: Typeface = Typeface.MONOSPACE,
   val bodyFontSize: Float = 16f,
   val bodyLineHeight: Float = 23f,
   val bodyColor: Int = 0xFF18181B.toInt(),
@@ -1984,6 +1990,12 @@ internal data class MarkdownStyle(
   companion object {
     val DEFAULT = MarkdownStyle()
   }
+}
+
+// TypefaceSpan accepts a Typeface only from Android 9 onward.
+private class CodeTypefaceSpan(private val face: Typeface) : MetricAffectingSpan() {
+  override fun updateMeasureState(paint: TextPaint) { paint.typeface = face }
+  override fun updateDrawState(paint: TextPaint) { paint.typeface = face }
 }
 
 internal class MarkdownLinkSpan(

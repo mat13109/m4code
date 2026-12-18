@@ -33,11 +33,13 @@ import androidx.exifinterface.media.ExifInterface
 import androidx.fragment.app.FragmentActivity
 import com.caverock.androidsvg.SVG
 import com.google.android.material.button.MaterialButton
+import com.margelo.nitro.renderer.AndroidHost
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -730,7 +732,11 @@ internal object AndroidHitchMonitor {
   }
 }
 
-private val fontAssets = mutableMapOf<String, android.graphics.Typeface>()
+// Markdown prewarms layouts off the main thread.
+private val fontAssets = ConcurrentHashMap<String, android.graphics.Typeface>()
+
+internal fun bundledTypeface(name: String): android.graphics.Typeface? =
+  if (name.startsWith("nitro_font_")) loadFontAsset(AndroidHost.context, name) else null
 
 /**
  * A font imported in JS, by its asset name: a `res/font` entry in a built app, or the file the

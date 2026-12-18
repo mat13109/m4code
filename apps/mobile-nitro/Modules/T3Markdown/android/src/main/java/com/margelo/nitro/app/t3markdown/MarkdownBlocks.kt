@@ -54,6 +54,7 @@ internal sealed class MarkdownSegment {
 internal class TextSegment(
   val text: CharSequence,
   val blockImages: Array<MarkdownImageSpan>,
+  private val typeface: Typeface?,
 ) : MarkdownSegment() {
   @Volatile private var cachedLayout: StaticLayout? = null
   @Volatile private var cachedWidthPx = -1
@@ -97,6 +98,7 @@ internal class TextSegment(
       }
       val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
       paint.density = density
+      paint.typeface = typeface
       paint.textSize = textSizePx
       paint.color = color
       paint.linkColor = linkColor
@@ -148,12 +150,13 @@ internal class CodeSegment(
   val language: String,
   private val text: CharSequence,
   override val quoteDepth: Int,
+  private val typeface: Typeface,
   private val fontSizePx: Float,
   private val color: Int,
 ) : MarkdownSegment() {
   val layout: StaticLayout by lazy {
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
-    paint.typeface = Typeface.MONOSPACE
+    paint.typeface = typeface
     paint.textSize = fontSizePx
     paint.color = color
     val width = ceil(Layout.getDesiredWidth(text, paint)).toInt().coerceAtLeast(1)
@@ -231,6 +234,7 @@ internal class TableSegment(
 ) : MarkdownSegment() {
   val grid: TableGrid by lazy {
     val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
+    paint.typeface = tableStyle.bodyTypeface
     paint.textSize = tableStyle.bodyFontSize * density
     paint.color = tableStyle.bodyColor
     val padH = (tableStyle.tableCellPaddingH * density).roundToInt()

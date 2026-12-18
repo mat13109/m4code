@@ -161,18 +161,11 @@ export type ThemePreference = typeof ThemePreference.Type;
 export const ThemeId = Schema.Literals(MOBILE_THEME_IDS);
 export type ThemeId = MobileThemeId;
 
-export const MobileFontId = Schema.Literals(["system", "dm-sans"]);
+export const MobileFontId = Schema.Literals(["jetbrains-mono", "system", "dm-sans"]);
 export type MobileFontId = typeof MobileFontId.Type;
 
-export const MobileMonoFontId = Schema.Literals(["system", "meslo"]);
+export const MobileMonoFontId = Schema.Literals(["jetbrains-mono", "system", "meslo"]);
 export type MobileMonoFontId = typeof MobileMonoFontId.Type;
-
-export function resolveMobileFontId(
-  preference: MobileFontId | null | undefined,
-  platformOs: string,
-): MobileFontId {
-  return preference ?? (platformOs === "android" ? "dm-sans" : "system");
-}
 
 export const FollowUpBehavior = Schema.Literals(["queue", "steer"]);
 export type FollowUpBehavior = typeof FollowUpBehavior.Type;
@@ -247,8 +240,7 @@ const Preferences = Schema.Struct({
   lightThemeId: ThemeId,
   darkThemeId: ThemeId,
   toolCallVisibility: ToolCallVisibility,
-  /** `null` follows the platform default (`system` on iOS, `dm-sans` on Android). */
-  fontId: Schema.NullOr(MobileFontId),
+  fontId: MobileFontId,
   monoFontId: MobileMonoFontId,
   baseFontSize: Schema.Number,
   /** `null` derives from `baseFontSize`. */
@@ -311,8 +303,8 @@ export const DEFAULT_PREFERENCES: Preferences = {
   lightThemeId: "t3-code",
   darkThemeId: "t3-code",
   toolCallVisibility: "showAll",
-  fontId: null,
-  monoFontId: "system",
+  fontId: "jetbrains-mono",
+  monoFontId: "jetbrains-mono",
   baseFontSize: DEFAULT_BASE_FONT_SIZE,
   codeFontSize: null,
   codeWordBreak: false,
@@ -407,7 +399,7 @@ export function decodePreferences(raw: string | undefined): Preferences {
       record.toolCallVisibility,
       DEFAULT_PREFERENCES.toolCallVisibility,
     ),
-    fontId: fieldOr(Schema.NullOr(MobileFontId), record.fontId, DEFAULT_PREFERENCES.fontId),
+    fontId: fieldOr(MobileFontId, record.fontId, DEFAULT_PREFERENCES.fontId),
     monoFontId: fieldOr(MobileMonoFontId, record.monoFontId, DEFAULT_PREFERENCES.monoFontId),
     baseFontSize: normalizeBaseFontSize(
       typeof record.baseFontSize === "number" ? record.baseFontSize : undefined,

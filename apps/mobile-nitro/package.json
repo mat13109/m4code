@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@effect/atom-react": "catalog:",
+    "@expo-google-fonts/jetbrains-mono": "^0.4.1",
     "@formatjs/intl-displaynames": "catalog:",
     "@formatjs/intl-getcanonicallocales": "catalog:",
     "@formatjs/intl-locale": "catalog:",

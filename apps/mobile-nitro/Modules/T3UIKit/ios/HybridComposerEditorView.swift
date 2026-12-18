@@ -20,7 +20,7 @@ final class HybridComposerEditorView: HybridComposerEditorViewSpec {
   var textColor = "" { didSet { view.setTextColor(cssColor(textColor)) } }
   var placeholderColor = "" { didSet { view.setPlaceholderColor(cssColor(placeholderColor)) } }
   var fontSize: Double = 17 { didSet { view.setTypography(size: fontSize, lineHeight: lineHeight) } }
-  var fontAsset: String = ""
+  var fontAsset = "" { didSet { view.setFontFamily(fontAsset) } }
   var lineHeight: Double = 22 {
     didSet { view.setTypography(size: fontSize, lineHeight: lineHeight) }
   }
@@ -499,6 +499,8 @@ final class ComposerEditorHostView: UIView, UITextViewDelegate, UITextDropDelega
   private var value = ""
   private var tokens: [ChipToken] = []
   private var textColor: UIColor = .label
+  private var fontFamily = ""
+  private var editorFont = UIFont.systemFont(ofSize: 17)
   private var fontSize: CGFloat = 17
   private var lineHeight: CGFloat = 22
   private var isApplyingDocument = false
@@ -621,6 +623,12 @@ final class ComposerEditorHostView: UIView, UITextViewDelegate, UITextDropDelega
     applyPlaceholder()
   }
 
+  func setFontFamily(_ family: String) {
+    fontFamily = family
+    applyTypography()
+    rebuild()
+  }
+
   func setTypography(size: Double, lineHeight: Double) {
     fontSize = CGFloat(size)
     self.lineHeight = CGFloat(lineHeight)
@@ -738,7 +746,9 @@ final class ComposerEditorHostView: UIView, UITextViewDelegate, UITextDropDelega
 
   private func attachmentString(_ token: ChipToken) -> NSAttributedString {
     let color = cssColor(token.chip.color) ?? textColor
-    let font = UIFont.systemFont(ofSize: fontSize, weight: .medium)
+    let medium = fontFamily.replacingOccurrences(of: "-Regular", with: "-Medium")
+    let font = UIFont(name: medium, size: fontSize)
+      ?? UIFont.systemFont(ofSize: fontSize, weight: .medium)
     let image = renderChip(token.chip, color: color, font: font)
     let attachment = ComposerTextAttachment(
       token: token, image: image, baselineOffset: font.ascender - image.size.height)
@@ -810,15 +820,15 @@ final class ComposerEditorHostView: UIView, UITextViewDelegate, UITextDropDelega
     paragraph.minimumLineHeight = lineHeight
     paragraph.maximumLineHeight = lineHeight
     return [
-      .font: UIFont.systemFont(ofSize: fontSize), .foregroundColor: textColor,
+      .font: editorFont, .foregroundColor: textColor,
       .paragraphStyle: paragraph,
     ]
   }
 
   private func applyTypography() {
-    let font = UIFont.systemFont(ofSize: fontSize)
-    textView.font = font
-    placeholderLabel.font = font
+    editorFont = UIFont(name: fontFamily, size: fontSize) ?? UIFont.systemFont(ofSize: fontSize)
+    textView.font = editorFont
+    placeholderLabel.font = editorFont
     if textView.markedTextRange == nil { textView.typingAttributes = baseAttributes() }
     lastContentSize = CGRect(x: -1, y: -1, width: -1, height: -1)
     applyPlaceholder()

@@ -1,5 +1,7 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/jetbrains-mono/wght-italic.css";
 
 /* Resizing changes this value every frame. Only width consumers opt into inheriting it. */
 @property --resizable-width {
@@ -232,9 +234,11 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
    default stacks are mirrored in `appearanceFonts.ts`. */
 @theme {
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
+    "JetBrains Mono Variable", "JetBrains Mono", -apple-system, BlinkMacSystemFont,
+    "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono:
-    ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    "JetBrains Mono Variable", "JetBrains Mono", "SF Mono", "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", monospace;
 }
 
 @theme inline {
@@ -2177,10 +2181,10 @@ code {
 }
 
 /* Outside markers paint past the padding box, so the gutter must fit `0. `,
-   measured per font in appearanceFonts. ChatMarkdown widens it inline for
+   measured for custom fonts in appearanceFonts. ChatMarkdown widens it inline for
    multi-digit markers; setting it here stops a nested ol inheriting that. */
 :is(.chat-markdown, .composer-tiptap) ol {
-  --list-gutter: max(1.25rem, var(--list-marker-sans, 0px));
+  --list-gutter: max(1.25rem, var(--list-marker-sans, 3ch));
   padding-inline-start: var(--list-gutter, 1.25rem);
   list-style-type: decimal;
 }
