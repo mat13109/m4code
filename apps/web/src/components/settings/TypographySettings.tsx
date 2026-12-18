@@ -18,11 +18,9 @@ import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings"
 import { isMacPlatform } from "../../lib/utils";
 import { Input } from "../ui/input";
 import {
-  DEFAULT_CODE_FONT_STACK,
-  DEFAULT_SANS_FONT_STACK,
+  DEFAULT_FONT_FAMILY,
   isFontFamilyAvailable,
   isMonospaceFamily,
-  resolveDefaultFamilyLabel,
   resolveTerminalFontPreference,
   resolveTerminalFontSizePreference,
   TYPOGRAPHY_ADVANCED_STORAGE_KEY,
@@ -44,42 +42,17 @@ import {
   useSearchableSetting,
 } from "./settingsSearch";
 
-let fontDefaultFamilies: { readonly sans: string | null; readonly code: string | null } | undefined;
-
-function resolveFontDefaultFamilies() {
-  if (fontDefaultFamilies !== undefined) return fontDefaultFamilies;
-  const families = {
-    sans: resolveDefaultFamilyLabel(DEFAULT_SANS_FONT_STACK) ?? null,
-    code: resolveDefaultFamilyLabel(DEFAULT_CODE_FONT_STACK) ?? null,
-  };
-  if (document.fonts.status === "loaded") fontDefaultFamilies = families;
-  return families;
-}
-
-function useFontDefaultFamilies() {
-  const gt = useGT();
-  const settings = useScopedSettings();
-  const [defaults] = useState(resolveFontDefaultFamilies);
-  const sans = defaults.sans ?? gt`System default`;
-  return {
-    sans,
-    code: defaults.code ?? gt`System monospace`,
-    interfaceFamily: settings.fontFamilySans.trim() || sans,
-  };
-}
-
 function InterfaceFontRow({ preview }: { preview?: ReactNode }) {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
-  const defaults = useFontDefaultFamilies();
   return (
     <FontFamilySettingsRow
       {...searchableSetting("interface-font")}
       resetLabel={gt`Reset interface font to default`}
       description={gt`Everything outside code blocks and the terminal.`}
-      defaultFamily={defaults.sans}
+      defaultFamily={DEFAULT_FONT_FAMILY}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilySans}
       value={settings.fontFamilySans}
       onValueChange={(fontFamilySans) => updateSettings({ fontFamilySans })}
@@ -107,13 +80,12 @@ function PromptFontRow() {
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
-  const defaults = useFontDefaultFamilies();
   return (
     <FontFamilySettingsRow
       {...searchableSetting("prompt-font")}
       resetLabel={gt`Reset prompt font to default`}
       description={gt`Only the box you write prompts in. Mono works well here.`}
-      defaultFamily={defaults.interfaceFamily}
+      defaultFamily={settings.fontFamilySans.trim() || DEFAULT_FONT_FAMILY}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyComposer}
       value={settings.fontFamilyComposer}
       onValueChange={(fontFamilyComposer) => updateSettings({ fontFamilyComposer })}
@@ -151,14 +123,13 @@ function CodeFontRow({
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
-  const defaults = useFontDefaultFamilies();
   return (
     <FontFamilySettingsRow
       {...searchableSetting("code-font")}
       {...(title !== undefined ? { title } : {})}
       resetLabel={resetLabel ?? gt`Reset code font to default`}
       description={description ?? gt`Code blocks, diffs, and file previews.`}
-      defaultFamily={defaults.code}
+      defaultFamily={DEFAULT_FONT_FAMILY}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyCode}
       value={settings.fontFamilyCode}
       onValueChange={(fontFamilyCode) => updateSettings({ fontFamilyCode })}
@@ -187,13 +158,12 @@ function TerminalFontRow() {
   const searchableSetting = useSearchableSetting();
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
-  const defaults = useFontDefaultFamilies();
   return (
     <FontFamilySettingsRow
       {...searchableSetting("terminal-font")}
       resetLabel={gt`Reset terminal font to default`}
       description={gt`Terminal output, independent from code blocks and diffs.`}
-      defaultFamily={defaults.code}
+      defaultFamily={DEFAULT_FONT_FAMILY}
       defaultValue={DEFAULT_UNIFIED_SETTINGS.fontFamilyTerminal}
       value={settings.fontFamilyTerminal}
       onValueChange={(fontFamilyTerminal) => updateSettings({ fontFamilyTerminal })}

@@ -10,12 +10,13 @@ import {
   MIN_PROMPT_FONT_SIZE,
 } from "@t3tools/contracts";
 
-export const DEFAULT_SANS_FONT_STACK =
-  '-apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif';
+export const DEFAULT_FONT_FAMILY = "JetBrains Mono";
+const DEFAULT_FONT_FACES = `"${DEFAULT_FONT_FAMILY} Variable", "${DEFAULT_FONT_FAMILY}"`;
+const DEFAULT_SANS_FONT_STACK = `${DEFAULT_FONT_FACES}, -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif`;
 
-// Some engines map `ui-monospace` to a proportional font, so prefer concrete names.
-export const DEFAULT_CODE_FONT_STACK =
-  '"SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace';
+// Canvas needs concrete names before the generic monospace fallback.
+export const DEFAULT_CODE_FONT_FACES = `${DEFAULT_FONT_FACES}, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono"`;
+const DEFAULT_CODE_FONT_STACK = `${DEFAULT_CODE_FONT_FACES}, monospace`;
 
 export const TYPOGRAPHY_ADVANCED_STORAGE_KEY = "t3code:typography-advanced";
 
@@ -40,12 +41,13 @@ export function resolveTerminalFontSizePreference(input: {
 function quoteFontFamilyName(name: string): string {
   const bare = name.trim();
   if (bare.length === 0) return "";
+  if (bare === DEFAULT_FONT_FAMILY) return DEFAULT_FONT_FACES;
   if (/^(['"]).*\1$/.test(bare)) return bare;
   if (/^[a-zA-Z][a-zA-Z0-9-]*$/.test(bare)) return bare;
   return `"${bare.replaceAll('"', "")}"`;
 }
 
-function cssFontFamilies(input: string): string | null {
+export function cssFontFamilies(input: string): string | null {
   const families = input
     .split(",")
     .map(quoteFontFamilyName)
@@ -88,10 +90,12 @@ export function applyAppearanceFontVariables(
     }
   }
 
-  const markerWidth = probeWidth(
-    appearanceFontStack(preferences.sans, DEFAULT_SANS_FONT_STACK),
-    LIST_MARKER_PROBE_TEXT,
-  );
+  const markerWidth = preferences.sans.trim()
+    ? probeWidth(
+        appearanceFontStack(preferences.sans, DEFAULT_SANS_FONT_STACK),
+        LIST_MARKER_PROBE_TEXT,
+      )
+    : null;
   if (markerWidth === null) {
     root.style.removeProperty("--list-marker-sans");
   } else {
@@ -203,107 +207,6 @@ export function isMonospaceFamily(family: string): boolean {
   } catch {
     return true;
   }
-}
-
-const SANS_GENERIC_CANDIDATES = [
-  "Segoe UI",
-  "Roboto",
-  "Noto Sans",
-  "Ubuntu",
-  "Cantarell",
-  "DejaVu Sans",
-  "Liberation Sans",
-  "Helvetica Neue",
-  "Arial",
-] as const;
-const MONO_GENERIC_CANDIDATES = [
-  "Menlo",
-  "Consolas",
-  "Cascadia Mono",
-  "DejaVu Sans Mono",
-  "Ubuntu Mono",
-  "Liberation Mono",
-  "Noto Sans Mono",
-  "Roboto Mono",
-  "Monaco",
-  "Courier New",
-] as const;
-
-const GENERIC_PROBE_TEXT = "RagIl10O@ fjord quiz";
-
-// Canvas generic-family mappings can differ from CSS, so measure the DOM.
-function measureDomProbeWidth(fontFamily: string): number | null {
-  try {
-    const body = document.body;
-    if (!body) return null;
-    const span = document.createElement("span");
-    span.style.cssText =
-      "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font-size:100px;";
-    span.style.fontFamily = fontFamily;
-    span.textContent = GENERIC_PROBE_TEXT;
-    body.appendChild(span);
-    const width = span.getBoundingClientRect().width;
-    span.remove();
-    return width > 0 ? width : null;
-  } catch {
-    return null;
-  }
-}
-
-function widthsMatch(left: number, right: number): boolean {
-  return Math.abs(left - right) < 0.01;
-}
-
-function resolveGenericFamilyLabel(generic: string): string | null {
-  const lower = generic.toLowerCase();
-  if (lower === "serif") return null;
-  const monoLike = lower === "ui-monospace" || lower === "monospace";
-  const genericWidth = measureDomProbeWidth(generic);
-  if (genericWidth === null) return null;
-  for (const candidate of monoLike ? MONO_GENERIC_CANDIDATES : SANS_GENERIC_CANDIDATES) {
-    if (!isFontFamilyAvailable(candidate)) continue;
-    const candidateWidth = measureDomProbeWidth(`"${candidate}"`);
-    if (candidateWidth !== null && widthsMatch(genericWidth, candidateWidth)) {
-      return candidate;
-    }
-  }
-  // Unnameable Apple faces need -apple-system metrics to distinguish the UI face from SF Mono.
-  if (/mac|iphone|ipad|ipod/i.test(navigator.platform)) {
-    const systemWidth = measureDomProbeWidth("-apple-system");
-    if (systemWidth !== null && widthsMatch(genericWidth, systemWidth)) return "SF Pro";
-    return monoLike ? "SF Mono" : "SF Pro";
-  }
-  return null;
-}
-
-// Synthetic Apple labels are not necessarily available as named CSS families.
-export function displayFontFamily(family: string): string {
-  const label = family
-    .trim()
-    .replace(/^(['"])(.*)\1$/, "$2")
-    .trim()
-    .toLowerCase();
-  if (label === "sf pro") return appearanceFontStack(family, DEFAULT_SANS_FONT_STACK);
-  if (label === "sf mono") return DEFAULT_CODE_FONT_STACK;
-  return cssFontFamilies(family) ?? "";
-}
-
-export function resolveDefaultFamilyLabel(stack: string): string | null {
-  for (const raw of stack.split(",")) {
-    const family = raw.trim().replace(/^(['"])(.*)\1$/, "$2");
-    if (family.length === 0) continue;
-    if (
-      /^(system-ui|sans-serif|serif|monospace|ui-monospace|-apple-system|BlinkMacSystemFont)$/i.test(
-        family,
-      )
-    ) {
-      const resolved = resolveGenericFamilyLabel(family);
-      if (resolved !== null) return resolved;
-      continue;
-    }
-    if (isFontFamilyAvailable(family)) return family;
-  }
-  return null;
 }
 
 export interface InstalledFontFamiliesResult {

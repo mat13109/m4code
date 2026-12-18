@@ -305,7 +305,7 @@ class T3ComposerEditorView(context: Context, appContext: AppContext) : ExpoView(
 
   fun setFontFamily(fontFamily: String) {
     chipTypeface = T3ContextChip.typefaceFor(fontFamily)
-    editor.typeface = if (fontFamily.contains("Mono", ignoreCase = true)) {
+    editor.typeface = if (fontFamily == "monospace" || fontFamily == "ui-monospace") {
       Typeface.MONOSPACE
     } else {
       ReactFontManager.getInstance().getTypeface(fontFamily, Typeface.NORMAL, context.assets)
@@ -521,7 +521,7 @@ class T3ComposerEditorView(context: Context, appContext: AppContext) : ExpoView(
       x >= minOf(left, right) && x <= maxOf(left, right)
   }
 
-  private var chipTypeface = T3ContextChip.typefaceFor("DMSans-Regular")
+  private var chipTypeface = T3ContextChip.typefaceFor("JetBrainsMono-Regular")
 
   private fun applyTokenSpans() {
     val editable = editor.text ?: return

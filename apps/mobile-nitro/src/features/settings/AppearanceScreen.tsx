@@ -75,7 +75,13 @@ interface FontChoice<Id extends string> {
   readonly detail?: string | Msg;
 }
 
+const jetBrainsMono = {
+  id: "jetbrains-mono",
+  label: msg({ context: "font choice: the JetBrains Mono typeface name" })`JetBrains Mono`,
+} as const;
+
 const FONT_CHOICES: ReadonlyArray<FontChoice<MobileFontId>> = [
+  jetBrainsMono,
   {
     id: "system",
     label: msg({ context: "font choice: the device's own system font" })`System`,
@@ -86,6 +92,7 @@ const FONT_CHOICES: ReadonlyArray<FontChoice<MobileFontId>> = [
 ];
 
 const MONO_FONT_CHOICES: ReadonlyArray<FontChoice<MobileMonoFontId>> = [
+  jetBrainsMono,
   {
     id: "system",
     label: msg({ context: "font choice: the device's own system font" })`System`,

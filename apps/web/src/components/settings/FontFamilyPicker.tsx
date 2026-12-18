@@ -4,7 +4,7 @@ import { T, useGT } from "gt-react";
 import { CheckIcon } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
-  displayFontFamily,
+  cssFontFamilies,
   isMonospaceFamily,
   queryInstalledFontFamilies,
 } from "../../appearanceFonts";
@@ -167,7 +167,10 @@ export function FontFamilyPicker({
     return (
       <ComboboxItem hideIndicator index={index} key={item} value={item}>
         <div className="flex w-full min-w-0 items-center justify-between gap-2">
-          <span className="min-w-0 truncate" style={{ fontFamily: displayFontFamily(family) }}>
+          <span
+            className="min-w-0 truncate"
+            style={{ fontFamily: cssFontFamilies(family) ?? undefined }}
+          >
             {family}
           </span>
           <span className="flex shrink-0 items-center gap-1.5">

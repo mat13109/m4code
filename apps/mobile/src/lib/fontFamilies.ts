@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 
-export type MobileFontId = "system" | "dm-sans";
-export type MobileMonoFontId = "system" | "meslo";
+export type MobileFontId = "jetbrains-mono" | "system" | "dm-sans";
+export type MobileMonoFontId = "jetbrains-mono" | "system" | "meslo";
 
 export interface MobileFontFamilies {
   readonly regular: string;
@@ -18,6 +18,12 @@ const SYSTEM_MONO_FAMILY = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 // A system family has one name for every weight, so text picks its weight with fontWeight;
 // MesloLGS NF does too (app.config.ts maps its weights). Keep bundled names aligned with app.config.ts.
 export const MOBILE_FONT_FAMILIES: Readonly<Record<MobileFontId, MobileFontFamilies>> = {
+  "jetbrains-mono": {
+    regular: "JetBrainsMono-Regular",
+    medium: "JetBrainsMono-Medium",
+    semibold: "JetBrainsMono-SemiBold",
+    bold: "JetBrainsMono-Bold",
+  },
   system: {
     regular: SYSTEM_FAMILY,
     medium: SYSTEM_FAMILY,
@@ -33,19 +39,24 @@ export const MOBILE_FONT_FAMILIES: Readonly<Record<MobileFontId, MobileFontFamil
 };
 
 export const MOBILE_MONO_FONT_FAMILIES: Readonly<Record<MobileMonoFontId, string>> = {
+  "jetbrains-mono": MOBILE_FONT_FAMILIES["jetbrains-mono"].regular,
   system: SYSTEM_MONO_FAMILY,
   meslo: "MesloLGS-NF-Regular",
 };
 
-export const DEFAULT_MOBILE_FONT_ID: MobileFontId = Platform.OS === "ios" ? "system" : "dm-sans";
-export const DEFAULT_MOBILE_MONO_FONT_ID: MobileMonoFontId = "system";
+export const DEFAULT_MOBILE_FONT_ID: MobileFontId = "jetbrains-mono";
+export const DEFAULT_MOBILE_MONO_FONT_ID: MobileMonoFontId = "jetbrains-mono";
 
 export function resolveMobileFontId(value: unknown): MobileFontId {
-  return value === "system" || value === "dm-sans" ? value : DEFAULT_MOBILE_FONT_ID;
+  return value === "jetbrains-mono" || value === "system" || value === "dm-sans"
+    ? value
+    : DEFAULT_MOBILE_FONT_ID;
 }
 
 export function resolveMobileMonoFontId(value: unknown): MobileMonoFontId {
-  return value === "system" || value === "meslo" ? value : DEFAULT_MOBILE_MONO_FONT_ID;
+  return value === "jetbrains-mono" || value === "system" || value === "meslo"
+    ? value
+    : DEFAULT_MOBILE_MONO_FONT_ID;
 }
 
 export function resolveFontFamilyVariables(

@@ -3,6 +3,9 @@ import { Atom } from "effect/reactivity";
 import { Platform } from "nitro-ui-core";
 import { type FontAsset, setDefaultTextFonts } from "nitro-ui-renderer";
 
+import jetBrainsMonoRegular from "@expo-google-fonts/jetbrains-mono/400Regular/JetBrainsMono_400Regular.ttf";
+import jetBrainsMonoMedium from "@expo-google-fonts/jetbrains-mono/500Medium/JetBrainsMono_500Medium.ttf";
+import jetBrainsMonoBold from "@expo-google-fonts/jetbrains-mono/700Bold/JetBrainsMono_700Bold.ttf";
 import dmSansRegular from "../assets/fonts/DMSans_400Regular.ttf";
 import dmSansMedium from "../assets/fonts/DMSans_500Medium.ttf";
 import dmSansBold from "../assets/fonts/DMSans_700Bold.ttf";
@@ -12,7 +15,6 @@ import { preferencesAtom } from "../state/preferences.ts";
 import { appAtomRegistry } from "../state/registry.ts";
 import {
   resolveAppearance,
-  resolveMobileFontId,
   type MobileFontId,
   type MobileMonoFontId,
   type ResolvedAppearance,
@@ -34,27 +36,44 @@ const SYSTEM_UI_NAME = Platform.OS === "ios" ? "System" : "sans-serif";
 const SYSTEM_MONO_NAME = Platform.OS === "ios" ? "ui-monospace" : "monospace";
 
 export const UI_FONT_ASSETS: Readonly<Record<MobileFontId, UiFontAssets>> = {
+  "jetbrains-mono": {
+    regular: jetBrainsMonoRegular,
+    medium: jetBrainsMonoMedium,
+    bold: jetBrainsMonoBold,
+  },
   system: { regular: undefined, medium: undefined, bold: undefined },
   "dm-sans": { regular: dmSansRegular, medium: dmSansMedium, bold: dmSansBold },
 };
 
 export const MONO_FONT_ASSETS: Readonly<Record<MobileMonoFontId, FontAsset | undefined>> = {
+  "jetbrains-mono": jetBrainsMonoRegular,
   system: undefined,
   meslo: mesloRegular,
 };
 
+// Android loads bundled faces by asset id. CoreText looks them up by PostScript name.
+function nativeFontName(asset: FontAsset, postScriptName: string) {
+  return Platform.OS === "android" ? asset : postScriptName;
+}
+
 export const NATIVE_UI_FONT_NAMES: Readonly<Record<MobileFontId, NativeFontNames>> = {
+  "jetbrains-mono": {
+    regular: nativeFontName(jetBrainsMonoRegular, "JetBrainsMono-Regular"),
+    medium: nativeFontName(jetBrainsMonoMedium, "JetBrainsMono-Medium"),
+    bold: nativeFontName(jetBrainsMonoBold, "JetBrainsMono-Bold"),
+  },
   system: { regular: SYSTEM_UI_NAME, medium: SYSTEM_UI_NAME, bold: SYSTEM_UI_NAME },
   "dm-sans": {
-    regular: "DMSans-Regular",
-    medium: "DMSans-Medium",
-    bold: "DMSans-Bold",
+    regular: nativeFontName(dmSansRegular, "DMSans-Regular"),
+    medium: nativeFontName(dmSansMedium, "DMSans-Medium"),
+    bold: nativeFontName(dmSansBold, "DMSans-Bold"),
   },
 };
 
 export const NATIVE_MONO_FONT_NAMES: Readonly<Record<MobileMonoFontId, string>> = {
+  "jetbrains-mono": NATIVE_UI_FONT_NAMES["jetbrains-mono"].regular,
   system: SYSTEM_MONO_NAME,
-  meslo: "MesloLGS-NF-Regular",
+  meslo: nativeFontName(mesloRegular, "MesloLGS-NF-Regular"),
 };
 
 const registeredAssets = new Set<string>();
@@ -71,14 +90,11 @@ function registerAssetOnce(asset: FontAsset | undefined): void {
 
 /** Lazily registers bundled custom fonts with CoreText so native markdown/diff/terminal views resolve them. */
 export function ensureFontsRegistered(fontId: MobileFontId, monoFontId: MobileMonoFontId): void {
-  if (fontId === "dm-sans") {
-    registerAssetOnce(dmSansRegular);
-    registerAssetOnce(dmSansMedium);
-    registerAssetOnce(dmSansBold);
-  }
-  if (monoFontId === "meslo") {
-    registerAssetOnce(mesloRegular);
-  }
+  const ui = UI_FONT_ASSETS[fontId];
+  registerAssetOnce(ui.regular);
+  registerAssetOnce(ui.medium);
+  registerAssetOnce(ui.bold);
+  registerAssetOnce(MONO_FONT_ASSETS[monoFontId]);
 }
 
 export interface AppearanceTypography {
@@ -100,8 +116,7 @@ export interface AppearanceTypography {
 export const appearanceTypographyAtom = Atom.make((get): AppearanceTypography => {
   const preferences = get(preferencesAtom);
   const appearance = resolveAppearance(preferences);
-  const fontId = resolveMobileFontId(preferences.fontId, Platform.OS);
-  const monoFontId = preferences.monoFontId;
+  const { fontId, monoFontId } = preferences;
   ensureFontsRegistered(fontId, monoFontId);
   const key = `${appearance.baseFontSize}:${appearance.codeFontSize}:${appearance.terminalFontSize}:${appearance.isCodeFontSizeCustom ? 1 : 0}${appearance.isTerminalFontSizeCustom ? 1 : 0}:${appearance.codeWordBreak ? 1 : 0}:${fontId}:${monoFontId}`;
   return {

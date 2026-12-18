@@ -10,6 +10,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
 import android.text.TextPaint
+import com.margelo.nitro.app.t3uikit.bundledTypeface
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -621,6 +622,7 @@ private class ReviewDiffTypefaces(
 
   companion object {
     private fun resolveFamily(name: String, fallback: Typeface): Typeface {
+      bundledTypeface(name)?.let { return it }
       val trimmed = name.trim().lowercase()
       return when {
         trimmed.isEmpty() || trimmed == "system" || trimmed == "sans-serif" -> fallback

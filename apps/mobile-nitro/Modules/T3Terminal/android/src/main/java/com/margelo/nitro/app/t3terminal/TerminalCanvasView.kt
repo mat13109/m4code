@@ -16,6 +16,7 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.widget.OverScroller
+import com.margelo.nitro.app.t3uikit.bundledTypeface
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -29,6 +30,7 @@ private class TerminalTypefaces(family: String) {
 
   companion object {
     private fun resolveMonoFamily(name: String): Typeface {
+      bundledTypeface(name)?.let { return it }
       val trimmed = name.trim().lowercase()
       return when {
         trimmed.isEmpty() || trimmed == "ui-monospace" || trimmed == "monospace" || trimmed == "menlo" ->

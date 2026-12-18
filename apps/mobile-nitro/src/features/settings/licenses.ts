@@ -146,6 +146,14 @@ export const NITRO_LICENSES: ReadonlyArray<LicenseEntry> = [
     ].join("\n"),
   },
   {
+    key: "jetbrains-mono",
+    name: "JetBrains Mono",
+    version: "Google Fonts",
+    license: "OFL-1.1",
+    source: "https://github.com/JetBrains/JetBrainsMono",
+    noticeText: oflNotice("Copyright 2020 The JetBrains Mono Project Authors."),
+  },
+  {
     key: "dm-sans",
     name: "DM Sans",
     version: "Google Fonts",

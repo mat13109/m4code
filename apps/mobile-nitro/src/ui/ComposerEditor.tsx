@@ -4,12 +4,7 @@ import {
   ComposerEditorView as NativeComposerEditorView,
 } from "app-t3uikit";
 import { useLayoutEffect, useRef, useState } from "react";
-import {
-  type FontAsset,
-  registerView,
-  type SharedViewProps,
-  viewPropsSetters,
-} from "nitro-ui-renderer";
+import { registerView, type SharedViewProps, viewPropsSetters } from "nitro-ui-renderer";
 
 export type { ComposerChip, ComposerEditorState };
 
@@ -108,8 +103,7 @@ export interface ComposerEditorProps extends Pick<SharedViewProps, "layout" | "s
   readonly textColor: string;
   readonly placeholderColor: string;
   readonly fontSize: number;
-  /** The app font for the draft and placeholder (Android); the system face when omitted. */
-  readonly font?: FontAsset | undefined;
+  readonly fontFamily: string;
   readonly lineHeight: number;
   readonly contentInsetVertical: number;
   readonly editable: boolean;
@@ -202,7 +196,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
       textColor={props.textColor}
       placeholderColor={props.placeholderColor}
       fontSize={props.fontSize}
-      {...(props.font === undefined ? {} : { fontAsset: props.font })}
+      fontAsset={props.fontFamily}
       lineHeight={props.lineHeight}
       contentInsetVertical={props.contentInsetVertical}
       editable={props.editable}

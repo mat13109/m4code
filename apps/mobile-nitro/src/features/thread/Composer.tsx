@@ -595,7 +595,7 @@ export const Composer = memo(function Composer(props: {
   };
 }) {
   const theme = useTheme();
-  const { uiFonts } = useAppearanceTypography();
+  const { nativeUiFonts } = useAppearanceTypography();
   const m = useMessages();
   const sides = useThreadContentInsets();
   const splitExpanded = useIsSplitExpanded();
@@ -1709,7 +1709,7 @@ export const Composer = memo(function Composer(props: {
                 textColor={theme.foreground}
                 placeholderColor={theme.secondary}
                 fontSize={FONT_SIZE}
-                font={uiFonts.regular}
+                fontFamily={nativeUiFonts.regular}
                 lineHeight={LINE_HEIGHT}
                 contentInsetVertical={TEXT_INSET}
                 editable={editable}
