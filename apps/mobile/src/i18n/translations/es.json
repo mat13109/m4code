@@ -7397,6 +7397,11 @@
     ["account"],
     " · aún no hay proyectos vinculados. Vincula uno a un proyecto de Jira para listar sus issues."
   ],
+  "0b09bc46b88344cf": [
+    "Conectado como ",
+    ["account"],
+    " · aún no hay proyectos vinculados. Vincula uno a un proyecto de Plane para listar sus issues."
+  ],
   "38eeb45ad3f80152": [
     [
       "count",

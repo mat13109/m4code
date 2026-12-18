@@ -54,7 +54,10 @@ import {
   type TrackerIssueDetail,
   type TrackerIssueLink,
 } from "@t3tools/source-control-core/server/IssueTracker";
-import { asIssueTrackerAccount } from "@t3tools/source-control-core/server/IssueTrackerHost";
+import {
+  asIssueTrackerAccount,
+  IssueTrackerAccount,
+} from "@t3tools/source-control-core/server/IssueTrackerHost";
 import { parseUrl } from "@t3tools/shared/url";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
@@ -263,8 +266,10 @@ const make = Effect.gen(function* () {
     if (binding === undefined) return [];
     const api = yield* registry.get(binding.tracker);
     if (api === null || !isStandaloneIssueTracker(api)) return [];
-    const host = api.standalone.host;
     const accountId = binding.accountId ?? null;
+    const host = api.accountHost
+      ? yield* Effect.provideService(api.accountHost, IssueTrackerAccount, accountId)
+      : api.standalone.host;
     return issueTrackerBindingScopes(binding).map((scope) => ({
       tracker: binding.tracker,
       host,
@@ -377,15 +382,15 @@ const make = Effect.gen(function* () {
    * A project with no binding for a standalone tracker, the No project included, serves its
    * references with the environment's credential. The tracker decides what the account may change.
    */
-  const requireStandaloneProject = (
+  const requireStandaloneProject = Effect.fn("IssueService.requireStandaloneProject")(function* (
     ref: IssueScopeRef,
     api: StandaloneIssueTrackerApi,
-  ): Effect.Effect<SupportedProject & { readonly writable: boolean }, IssueError> => {
-    const host = ref.host?.trim().toLowerCase();
-    if (host !== undefined && host !== api.standalone.host) {
-      return Effect.fail(new IssueUnavailableError({ reason: "tracker-unsupported" }));
+  ): Effect.fn.Return<SupportedProject & { readonly writable: boolean }, IssueError> {
+    const host = api.accountHost ? yield* api.accountHost : api.standalone.host;
+    if (ref.host !== undefined && ref.host.trim().toLowerCase() !== host) {
+      return yield* new IssueUnavailableError({ reason: "tracker-unsupported" });
     }
-    return projects.getShell(ref.projectId).pipe(
+    return yield* projects.getShell(ref.projectId).pipe(
       Effect.mapError(
         (cause) =>
           new IssueOperationError({
@@ -404,14 +409,14 @@ const make = Effect.gen(function* () {
               // No binding names an account, so the tracker's first one serves.
               accountId: null,
               tracker: ref.tracker,
-              host: api.standalone.host,
+              host,
               scope: ref.scope.trim(),
               writable: true,
             }),
         }),
       ),
     );
-  };
+  });
 
   /**
    * The project whose checkout and credentials serve a reference, and whether the reference is
@@ -996,7 +1001,7 @@ const make = Effect.gen(function* () {
           return yield* new IssueUnavailableError({ reason: "tracker-unsupported" });
         }
         const served = yield* requireStandaloneProject(
-          { projectId: preferredProjectId, tracker, scope: link.scope },
+          { projectId: preferredProjectId, tracker, host: link.host, scope: link.scope },
           standalone.api,
         );
         const issue = yield* served.api

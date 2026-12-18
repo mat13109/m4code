@@ -612,7 +612,7 @@ describe("IssueService with a standalone tracker", () => {
           detail: reason,
           ...(retryAt === undefined ? {} : { retryAt }),
         });
-      const twoAccounts = (overrides: Partial<IssueTrackerApi>) =>
+      const twoAccounts = (overrides: Partial<StandaloneIssueTrackerApi>) =>
         makeService({
           projects: [project({ id: "work" }), project({ id: "home" })],
           trackers: [fakeStandaloneTracker(overrides)],
@@ -653,6 +653,18 @@ describe("IssueService with a standalone tracker", () => {
       expect(calls).toEqual(["second second-next"]);
       const ref = { tracker: LINEAR, scope: "ENG", key: "ENG-1", projectId: "home" as ProjectId };
       expect(yield* service.detail(ref)).toMatchObject({ title: "second" });
+
+      const hosted = yield* twoAccounts({
+        accountHost: Effect.map(asWhom, (account) => `https://${account}.test/acme`),
+      });
+      expect(yield* hosted.projectScope(ref.projectId)).toMatchObject({
+        host: "https://second.test/acme",
+      });
+      expect(
+        yield* Effect.flip(
+          hosted.comment({ ...ref, host: "https://first.test/acme", body: "Follow up" }),
+        ),
+      ).toMatchObject({ reason: "tracker-unsupported" });
 
       // A link resolves through the account whose workspace it names, whichever is preferred.
       expect(

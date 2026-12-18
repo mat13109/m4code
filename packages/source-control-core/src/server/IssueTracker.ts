@@ -230,6 +230,8 @@ export interface IssueTrackerCredential {
  */
 export interface StandaloneIssueTrackerApi extends IssueTrackerApi {
   readonly standalone: StandaloneIssueTrackerDescriptor;
+  /** A self-hosted tracker can serve a different host per account. Reads only saved settings. */
+  readonly accountHost?: Effect.Effect<string>;
   /** Retains the workspace identity so canonical URLs can disambiguate repeated scope keys. */
   readonly parseIssueUrl: (url: URL) => (IssueLink & { readonly workspace: string }) | null;
   /**
@@ -239,6 +241,7 @@ export interface StandaloneIssueTrackerApi extends IssueTrackerApi {
   readonly probeCredential: (credential: IssueTrackerCredential) => Effect.Effect<
     {
       readonly account: string;
+      readonly host?: string;
       /** What the tracker's issue URLs name the credential's workspace by, where they name one. */
       readonly workspace?: string | undefined;
       readonly scopes: ReadonlyArray<IssueTrackerScope>;
