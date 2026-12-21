@@ -2,7 +2,7 @@
 
 ## Windows portable edition
 
-Download a reviewed `m4code-portable` ZIP from your administrator or [build it from source](../../README.md#build-from-source). Extract the complete folder and follow the [portable setup guide](./portable-windows.md) before starting `m4code.exe`. The portable build supports local OpenCode and [Monolith](./providers-monolith.md).
+Download a reviewed `m4code-portable` ZIP from your administrator or [build it from source](../../README.md#build-from-source). Extract the complete folder and follow the [portable setup guide](./portable-windows.md) before starting `m4code.exe`. The portable build allows all built-in [providers](#providers) by default. Install and sign in to your provider's CLI separately because m4code itself can only connect to loopback addresses.
 
 ## Other builds
 

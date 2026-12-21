@@ -42,7 +42,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
     }),
   );
 
-  it.effect("limits portable mode to local providers and denies telemetry", () =>
+  it.effect("allows every driver by default in portable mode and respects managed limits", () =>
     Effect.gen(function* () {
       const driver = ProviderDriverKind.make("opencode");
       const id = ProviderInstanceId.make("opencode");
@@ -62,7 +62,10 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         }),
       );
       assert.deepEqual(policy.summary?.limits?.clients, ["desktop"]);
-      assert.deepEqual(policy.summary?.limits?.providers?.allowedDrivers, [driver, monolith]);
+      assert.isUndefined(policy.summary?.limits?.providers?.allowedDrivers);
+      for (const { driverKind } of BUILT_IN_DRIVERS) {
+        assert.isTrue(policy.providers.isDriverAllowed(driverKind), driverKind);
+      }
       assert.equal(policy.summary?.limits?.telemetry, false);
       assert.equal(policy.summary?.limits?.updates?.mode, "off");
       assert.isFalse(policy.settings.defaults.enableAgentBrowserAccess);
@@ -72,32 +75,26 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
       assert.notProperty(settings.providerInstances[id]?.config ?? {}, "serverUrl");
       assert.deepEqual(settings.providerInstances[monolithId]?.config, { binaryPath: "cli.mjs" });
 
-      for (const allowed of [driver, monolith]) {
-        const restricted = yield* restrictPortablePolicy({
-          source: "/test/policy.json",
-          document: {
-            schemaVersion: 1,
-            organization: "Example Corp",
-            limits: {
-              providers: { allowedDrivers: [allowed, ProviderDriverKind.make("codex")] },
-            },
-          },
-        });
-        assert.deepEqual(restricted.document.limits?.providers?.allowedDrivers, [allowed]);
-      }
-
-      const conflict = yield* restrictPortablePolicy({
+      const codex = ProviderDriverKind.make("codex");
+      const restricted = yield* restrictPortablePolicy({
         source: "/test/policy.json",
         document: {
           schemaVersion: 1,
           organization: "Example Corp",
-          limits: { providers: { allowedDrivers: [ProviderDriverKind.make("codex")] } },
+          limits: { providers: { allowedDrivers: [codex] } },
         },
+      });
+      const managed = yield* ManagedPolicy.fromDocument(restricted.source, restricted.document);
+      assert.deepEqual(managed.summary?.limits?.providers?.allowedDrivers, [codex]);
+      assert.isTrue(managed.providers.isDriverAllowed(codex));
+      assert.isFalse(managed.providers.isDriverAllowed(driver));
+      assert.isFalse(managed.providers.isDriverAllowed(monolith));
+
+      const conflict = yield* restrictPortablePolicy({
+        source: restricted.source,
+        document: { ...restricted.document, limits: { clients: ["remote"] } },
       }).pipe(Effect.flip);
-      assert.include(
-        conflict.reason,
-        "requires the desktop client and either OpenCode or Monolith",
-      );
+      assert.include(conflict.reason, "requires the desktop client");
     }),
   );
 
