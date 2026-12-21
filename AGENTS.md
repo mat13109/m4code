@@ -99,6 +99,8 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 
 ## Documentation
 
+Whenever your work adds, changes or removes a user-visible difference from upstream T3 Code, update [Differences from T3 Code](./README.md#differences-from-t3-code) in the same change. Cover new features, removed capabilities and changed defaults. Give both the upstream and m4code defaults when they differ, and identify any platform or edition limits. After an upstream sync, remove entries that no longer differ.
+
 Most code changes do not need an internal documentation change. Agents can read the code.
 
 - `docs/internals/` is for architectural decisions and their reasons, constraints that span components, and implementation traps that are hard to discover from the source. Before adding a paragraph, ask what a maintainer would get wrong without it. If reading the relevant code answers the question, leave it out.

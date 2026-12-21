@@ -8,27 +8,48 @@
 
 **m4code is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) maintained by [mat13109](https://github.com/mat13109).** It is independent of T3 Tools, Inc. and has no affiliation with or endorsement from that company.
 
-## M4 sauce
+## Differences from T3 Code
 
-- [x] Custom m4code branding and icon
-- [x] Configurable thread list position (left by default, with a right option)
-- [x] Configurable thread details panel visibility (open by default)
+### Additions
 
-## Windows portable edition
+- [DeepSeek Harness](./docs/user/providers-acp.md#deepseek-harness) and [Monolith](./docs/user/providers-monolith.md) are built-in providers. Both start disabled. Enable either in **Settings → Providers**. Monolith requires **Full access**.
+- Connect [self-hosted Plane](./docs/user/source-control.md#issues) in **Settings → Source control & issues → Plane** to browse and edit issues or link them to threads.
+- On web and desktop, use **Settings → Appearance** to put the [thread list](./docs/user/thread-sidebar.md#sidebar-layout-and-organization) on the left (default) or right and start with [thread details](./docs/user/thread-sidebar.md#usage-limits-subagents-and-thread-details) open (default) or closed. Each thread remembers when you show or hide its details.
+- m4code has its own branding, icon, app ID and [release page](https://github.com/mat13109/m4code/releases). The [Windows portable edition](#windows-portable-edition) runs from an extracted ZIP.
 
-- [x] Portable Windows build with a local `data` directory
-- [x] Telemetry and analytics disabled
-- [x] Automatic updates disabled
-- [x] All built-in [providers](./docs/user/install.md#providers) allowed by default
-- [x] Loopback-only application networking
-- [x] Remote connections and sharing disabled
-- [x] Embedded browser with local-only previews
-- [x] Agent browser access disabled by default
-- [x] No separate Chromium download
+### Changed defaults
 
-Extract the entire x64 ZIP to a writable private folder. If you're [migrating from T3 Code](#migrate-from-t3-code), copy your data before launching `m4code.exe`. The app keeps settings, chats, logs, caches and its Electron profile in `data` beside the executable. Close the app before moving the folder. When upgrading, keep the existing `data` directory.
+| Setting                                                   | T3 Code                   | m4code                                         |
+| --------------------------------------------------------- | ------------------------- | ---------------------------------------------- |
+| Interface and monospace fonts on web, desktop and mobile  | Vary by platform          | JetBrains Mono for both                        |
+| [Agent feedback](./docs/user/telemetry.md#agent-feedback) | When I ask                | Off                                            |
+| Agent browser access                                      | On                        | On in standard builds, off in Windows portable |
+| `t3 up --yes` on a new machine                            | T3 Connect when available | Local access only                              |
+| [Standard desktop profile](#to-a-standard-desktop-build)  | `t3code-v2`               | `m4code-v2`                                    |
 
-The portable build restricts the app to loopback and disables telemetry, updates, sharing and remote connections. The embedded browser can preview loopback pages. Agent browser access defaults to off and can be changed in **Settings → Browser**. Provider CLIs, terminal commands, and other child programs have their own network access. Configure your approved provider and enforce the network rules described in the [Windows portable guide](./docs/user/portable-windows.md) before opening a project.
+Standard builds still send [product usage data](./docs/user/telemetry.md#disable-telemetry) by default. Agent feedback is a separate setting.
+
+### Remote access and sharing
+
+m4code removes T3 Connect sign-in, the hosted relay and the `t3 connect` command. Standard builds still support [direct connections](./docs/user/remote-access.md) over LAN, Tailscale and SSH. To pair a device over your LAN, run `t3 up --lan` followed by `t3 pair`.
+
+- Guest links and offline webhook delivery are unavailable. [Webhook senders](./docs/user/project-settings.md#webhook-automations) and [outside agents](./docs/user/outside-agents.md) need a direct route to your server.
+- Mobile clients no longer offer agent push notifications, Live Activities or the Agent Activity widget. They no longer upload crash reports or connection traces to the relay.
+- m4code rejects [managed policies](./docs/user/managed-policy.md#roll-out-a-policy) containing the retired `limits.connect` key, even when set to `false`. Administrators can validate a policy with m4code's `t3 policy check policy.json` before migrating.
+
+### Windows portable edition
+
+The Windows x64 ZIP keeps settings, chats, logs, caches and the Electron profile in `data` beside `m4code.exe`. It doesn't install the `t3` command on your `PATH`.
+
+- **Networking is limited to loopback.** Remote connections, sharing and linked environments are disabled. Git processes started by m4code can use only the `file` protocol.
+- **All built-in providers are allowed by default** unless [managed policy](./docs/user/managed-policy.md#providers) restricts them. Install and sign in to your provider CLI separately. OpenCode uses its local CLI.
+- **The embedded browser previews local pages only.** It needs no separate Chromium download and disables cookie imports and remote tunnels. You can enable agent access in **Settings → Browser**. Ctrl-click an HTTP or HTTPS link to open it in your default Windows browser.
+- **Telemetry and automatic updates are disabled.** This includes product analytics, diagnostic exports, agent feedback and provider update checks.
+- Other disabled features include hosted source control integrations, voice transcription, device control, custom frontends, the MCP gateway, webhook triggers and custom worktree layout commands.
+
+Extract the entire ZIP to a private, writable folder. If you're [migrating from T3 Code](#migrate-from-t3-code), copy your data before launching `m4code.exe`. Close the app before moving the folder and keep `data` when upgrading.
+
+Provider CLIs, terminal commands and your Windows browser have their own network access. Follow the [Windows portable guide](./docs/user/portable-windows.md) before opening a project.
 
 ## Migrate from T3 Code
 
