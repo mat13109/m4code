@@ -4,7 +4,6 @@ import {
   ProviderDriverKind,
   SERVER_EXIT_CODE_MANAGED_POLICY,
 } from "@t3tools/contracts";
-import * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -591,19 +590,19 @@ export const restrictPortablePolicy = Effect.fn("restrictPortablePolicy")(functi
   const source = installed?.source ?? "Portable mode";
   const document = installed?.document;
   const limits = document?.limits;
-  const providers = limits?.providers;
-  const opencode = ProviderDriverKind.make("opencode");
-  const allowedDrivers = [opencode, ProviderDriverKind.make("monolith")].filter(
-    (driver) => providers?.allowedDrivers?.includes(driver) ?? true,
-  );
-  if (
-    (limits?.clients && !limits.clients.includes("desktop")) ||
-    !Arr.isArrayNonEmpty(allowedDrivers)
-  ) {
+  if (limits?.clients && !limits.clients.includes("desktop")) {
     return yield* new ManagedPolicyFileError({
       path: source,
-      reason: "portable mode requires the desktop client and either OpenCode or Monolith",
+      reason: "portable mode requires the desktop client",
     });
+  }
+
+  const providers = limits?.providers;
+  const instances = { ...providers?.instances };
+  const opencode = ProviderDriverKind.make("opencode");
+  if (providers?.allowedDrivers?.includes(opencode) ?? true) {
+    // Keep OpenCode on its local CLI by locking the server URL.
+    instances[opencode] = { ...instances[opencode], locked: true };
   }
 
   const settings = { ...document?.settings };
@@ -645,16 +644,7 @@ export const restrictPortablePolicy = Effect.fn("restrictPortablePolicy")(functi
         webhookTasks: false,
         browserCookieImport: false,
         updates: { mode: "off", allowNightly: false },
-        providers: {
-          ...providers,
-          allowedDrivers,
-          instances: {
-            ...providers?.instances,
-            ...(allowedDrivers.includes(opencode)
-              ? { [opencode]: { ...providers?.instances?.[opencode], locked: true } }
-              : {}),
-          },
-        },
+        providers: { ...providers, instances },
       },
     },
   };

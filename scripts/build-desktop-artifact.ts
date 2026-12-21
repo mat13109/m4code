@@ -4063,7 +4063,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     private: true,
     packageManager: rootPackageJson.packageManager,
     description: portable
-      ? "m4code portable desktop for local OpenCode and Monolith"
+      ? "m4code portable desktop for coding agents"
       : "m4code desktop for coding agents",
     license: "MIT",
     homepage: "https://github.com/mat13109/m4code",
