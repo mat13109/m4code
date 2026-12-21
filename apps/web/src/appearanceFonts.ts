@@ -15,7 +15,7 @@ const DEFAULT_FONT_FACES = `"${DEFAULT_FONT_FAMILY} Variable", "${DEFAULT_FONT_F
 const DEFAULT_SANS_FONT_STACK = `${DEFAULT_FONT_FACES}, -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif`;
 
 // Canvas needs concrete names before the generic monospace fallback.
-export const DEFAULT_CODE_FONT_FACES = `${DEFAULT_FONT_FACES}, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono"`;
+const DEFAULT_CODE_FONT_FACES = `${DEFAULT_FONT_FACES}, "SF Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono"`;
 const DEFAULT_CODE_FONT_STACK = `${DEFAULT_CODE_FONT_FACES}, monospace`;
 
 export const TYPOGRAPHY_ADVANCED_STORAGE_KEY = "t3code:typography-advanced";

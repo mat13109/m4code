@@ -528,7 +528,8 @@ final class ComposerEditorHostView: UIView, UITextViewDelegate, UITextDropDelega
     textView.textContainerInset = .zero
     textView.textContainer.lineFragmentPadding = 0
     textView.isScrollEnabled = false
-    textView.alwaysBounceVertical = false
+    textView.bounces = false
+    textView.contentInsetAdjustmentBehavior = .never
     textView.showsVerticalScrollIndicator = true
     // Scrolling a long draft must not drag the keyboard away; the feed above owns that gesture.
     textView.keyboardDismissMode = .none
@@ -1070,7 +1071,7 @@ final class ComposerEditorHostView: UIView, UITextViewDelegate, UITextDropDelega
     {
       needsSelectionReveal = false
       textView.layoutIfNeeded()
-      if let selection = textView.selectedTextRange {
+      if let selection = textView.selectedTextRange, selection.isEmpty {
         textView.scrollRectToVisible(textView.caretRect(for: selection.end), animated: false)
       }
     }

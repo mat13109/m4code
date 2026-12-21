@@ -23,11 +23,6 @@
   "ece7c59acc26a52f": "Resolvendo deltas",
   "72ff7998c0bc5796": "Fazendo checkout dos arquivos",
   "f999afca00c8768e": "Travado",
-  "13928ac4199e27ce": [["organization"], " gerencia as atualizações do m4code."],
-  "ae66332a24f53cf5": [
-    ["organization"],
-    " gerencia as atualizações do m4code. Só é possível instalar versões estáveis."
-  ],
   "78f24f0bffc911e5": [["organization"], " limita as threads a Supervisionado."],
   "3d01047596ba4f86": [["organization"], " limita as threads a Aceitar edições automaticamente."],
   "82c17aed007413e9": [["organization"], " limita as threads a Auto."],
@@ -57,13 +52,6 @@
     ["organization"],
     " não permite comandos de layout de worktree de projetos."
   ],
-  "9859d0a9a302b045": [
-    "Prepara o contexto enquanto o agente trabalha com ",
-    ["providers"],
-    ". No ",
-    ["openCode"],
-    ", as alterações entram em vigor na próxima vez que o m4code iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
-  ],
   "5d32a2f2dc3fa825": "Usar padrão",
   "9166fb07e13f1ba7": "Quando você voltar",
   "6df173423afc9e8e": "Antes de o cache expirar (beta)",
@@ -71,7 +59,6 @@
   "173fdc5b4643db9d": "Não instalado nesta máquina.",
   "844111bf06abda7b": "Precisa de acesso ao Keychain para ler os cookies.",
   "5200d1e06ba2b6af": "Não há chave de criptografia no seu Keychain. Entre nesse navegador uma vez e tente novamente.",
-  "55ae2644456b4d00": "Dê ao m4code Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente novamente.",
   "0014fd338f658c7e": "Feche o navegador primeiro para que o banco de dados de cookies possa ser lido.",
   "a9c9b92f663fa340": "Não é possível importar deste navegador nesta plataforma.",
   "d8429a8868b599d8": "Não foi possível acessar o keyring do sistema. Verifique se o keyring da área de trabalho está em execução e desbloqueado e tente novamente.",
@@ -219,12 +206,6 @@
   "883d489d2c10e9c0": ["Aceito para ", ["machine"]],
   "9438f05ee269d191": "Recusado",
   "d507ee6caf81d7fd": "Fechado",
-  "a377ca7b792b1265": "O macOS pode incluir os agentes locais e suas ferramentas no uso de memória do m4code.",
-  "169768e9c091ef6e": [
-    "Os agentes locais e suas ferramentas usam cerca de ",
-    ["usage"],
-    ". O macOS pode incluir essa memória no total do m4code."
-  ],
   "cd1f04ec5213bc69": ["fechou esta issue como ", ["reason"]],
   "37e7b53aa3d58048": "fechou esta issue",
   "1dde5015333c008e": "reabriu esta issue",
@@ -1364,46 +1345,6 @@
       {
         "one": ["Tentou enviar ", ["count"], " mensagem"],
         "other": ["Tentou enviar ", ["count"], " mensagens"]
-      }
-    ]
-  ],
-  "5b023158fd48c3b9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Escreveu ", ["count"], " relatório de feedback do m4code"],
-        "other": ["Escreveu ", ["count"], " relatórios de feedback do m4code"]
-      }
-    ]
-  ],
-  "a66e826354819346": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou escrever ", ["count"], " relatório de feedback do m4code"],
-        "other": ["Tentou escrever ", ["count"], " relatórios de feedback do m4code"]
-      }
-    ]
-  ],
-  "ffd7e6dde19c896a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Pesquisou ferramentas do m4code ", ["count"], " vez"],
-        "other": ["Pesquisou ferramentas do m4code ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "4e3e4f7e2ade352b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou pesquisar ferramentas do m4code ", ["count"], " vez"],
-        "other": ["Tentou pesquisar ferramentas do m4code ", ["count"], " vezes"]
       }
     ]
   ],
@@ -2708,6 +2649,15 @@
   "b069ded57ef01684": "Revisar os textos de boas-vindas",
   "01f591cca48d38b4": "Atualizar o editor para a nova API",
   "10205cfa484b5416": "Descobrir por que a barra lateral pula ao redimensionar a janela na tela dividida",
+  "cbf47c59b0ae22c4": "Conectado",
+  "a41f942a5d5544d7": "Precisa de login",
+  "c7b3ae5f93e6f973": "Outros servidores",
+  "e68dd637d9cfef4e": "O Gateway MCP está desativado, então você não pode fazer login aqui.",
+  "ebdbdde697bb064d": "O Gateway MCP está desativado, então os agentes não usam estes logins.",
+  "8fe865d8891b046f": "O Gateway MCP está desativado. Ative-o em Labs para usar logins aqui.",
+  "d6064ab3de2ceb9b": "Esquecer esta tentativa de envio?",
+  "95f6e6eb39eb739a": "A entrega não foi confirmada. A mensagem original ainda pode chegar.",
+  "5862b59a59f2ffb3": "Seu rascunho ficará aqui. Se você esquecer esta tentativa, o próximo envio iniciará outro chat lateral.",
   "df4fdf30955a7955": "Compactando antes de o cache expirar…",
   "01072a167f10eb08": "Compactando…",
   "cd7b04b6cf312a8e": "Compactado automaticamente antes de o cache expirar",
@@ -2734,7 +2684,16 @@
   "fa8574804caba656": ["Dormindo em ", ["step"]],
   "2f83677044ff3a39": ["Na fila de ", ["pool"]],
   "9857884318f5d36c": ["Executa ", ["run"]],
-  "b587ba15d20394a8": [["count"], " execuções em andamento"],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " execução em andamento"],
+        "other": [["count"], " execuções em andamento"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "Aguardando",
   "3f4c4394275ba960": ["Aguardando ", ["step"]],
   "96e261ec462ae465": "Concluída",
@@ -2747,25 +2706,15 @@
     ["host"],
     "."
   ],
-  "80fa8fc9f4563094": [
-    "Este cliente exige um servidor mais recente. Atualize o m4code em ",
-    ["host"],
-    " para se conectar."
-  ],
   "061db4286660c980": "Este dispositivo está offline",
-  "04a56fb1891423fd": [["host"], " usa uma versão antiga do m4code"],
   "1264a8595d7f54c0": "O relógio deste dispositivo está errado",
-  "0d966bff909fe55e": ["O m4code em ", ["host"], " enviou uma resposta inesperada"],
   "b55a208cde6310e5": [["host"], " não respondeu a tempo"],
   "0e7c41f9168ff3d4": "Este dispositivo não conseguiu preparar a conexão",
-  "19c4b0db578da765": "Conecte este dispositivo à internet. O m4code se reconecta sozinho.",
-  "48974a54fbd0b8b2": ["Atualize o m4code em ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Ative data e hora automáticas neste dispositivo e em ",
     ["host"],
     " e tente novamente."
   ],
-  "3a5d142e58b1f8f9": "Reinicie o m4code neste dispositivo.",
   "a06bdd94d9a766d7": [
     "Se continuar falhando, remova ",
     ["host"],
@@ -2778,10 +2727,8 @@
     ["host"],
     "."
   ],
-  "3ac3b8284ca1b832": ["Verifique se o m4code está em execução em ", ["host"], "."],
   "908211dc25baaa25": "Tente novamente. Se continuar falhando, copie o diagnóstico.",
   "d794ec1b0592d85a": "Este dispositivo",
-  "8e4104420962630c": ["m4code em ", ["host"]],
   "19525502f7f9d83d": "Causa",
   "142615b813f083e3": "Status HTTP",
   "5097e97ca9105f0b": "Tentativas",
@@ -2795,13 +2742,6 @@
   "1a0b465bc6ae14a6": [["host"], " não respondeu em nenhuma rota salva."],
   "f5ab5f07f6647836": ["O perfil de conexão ", ["connectionId"], " não está disponível."],
   "1b71a62f4551088c": ["A credencial de conexão ", ["connectionId"], " não está disponível."],
-  "2a2874648a6e9d2d": [
-    "Este endereço agora executa outra instalação do m4code (",
-    ["actual"],
-    ", não ",
-    ["expected"],
-    "). Remova esta conexão e adicione-a novamente."
-  ],
   "6a7eefcdebd51956": "A credencial do ambiente é inválida.",
   "0a923bdf389555ac": "A credencial do ambiente não concede o acesso necessário.",
   "b554ce38015db36b": "O ambiente rejeitou a solicitação de autenticação.",
@@ -2822,7 +2762,6 @@
     ],
     ")."
   ],
-  "c37292fb85a667a4": ["O m4code em ", ["host"], " estava ocupado demais para responder."],
   "8abbb805af80b2a5": "Os detalhes de pareamento são inválidos.",
   "f0d1a3ad1f6a872f": [
     "Esse endereço leva a ",
@@ -2832,12 +2771,6 @@
   "9e0bfb0117e752dd": "A URL do ambiente é inválida.",
   "78b74c9039fcde9a": "Só é possível editar ambientes bearer salvos.",
   "3aebd53b885b54da": "A credencial bearer salva não está disponível.",
-  "61d975773ba250ed": [
-    "Atualize o m4code em ",
-    ["host"],
-    " manualmente; ele não consegue se atualizar sozinho."
-  ],
-  "3f9c269b78a1c62c": [["host"], " não voltou em uma versão compatível do m4code."],
   "967e098b5f1cd486": "Disponível",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Conectando...",
@@ -2983,6 +2916,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' excede o limite de anexo de ", ["size"], "."],
+  "b4761d662bed1fc9": "Não é possível criar um fork a partir da última resposta.",
   "2cab5cc58b8bf952": "As versões das ferramentas de dispositivo não foram verificadas.",
   "faf9a54c3da0cfa0": "Hub de dispositivos",
   "dd60f32ec278b01d": "Ferramentas do agente",
@@ -3001,7 +2935,6 @@
   "805d4132c9755233": "As versões não foram verificadas. Reconecte o host e verifique as versões.",
   "ee8f10f9673d9aa2": "Atualização pendente. As ferramentas necessárias serão instaladas automaticamente no próximo uso. O host precisa de acesso à rede; uma instalação antiga não é usada como alternativa.",
   "97ecf466ac79272d": "As ferramentas necessárias são instaladas automaticamente quando preciso. Verificar as versões não instala nem inicia nada.",
-  "02683ad8023a5463": "O servidor m4code deste ambiente escolhe as versões das ferramentas de dispositivo para si e para seus hosts SSH. Atualize esse servidor para receber versões mais novas; atualizar só o navegador ou o app móvel não atualiza um servidor remoto.",
   "eb6ece736b73c30b": "Não há um assinante DPoP disponível para autorizar a solicitação ao ambiente.",
   "1cc3606699b32265": "Não foi possível criar a prova de autorização da solicitação ao ambiente.",
   "80f2e896f90df81a": "O ambiente não está conectado.",
@@ -3214,11 +3147,6 @@
     ["account"],
     " · nenhum projeto vinculado ainda. Vincule um a um projeto do Jira para listar as issues dele."
   ],
-  "0b09bc46b88344cf": [
-    "Conectado como ",
-    ["account"],
-    " · nenhum projeto vinculado ainda. Vincule um a um projeto do Plane para listar as issues dele."
-  ],
   "38eeb45ad3f80152": [
     [
       "count",
@@ -3273,8 +3201,6 @@
   "94e485621988ab44": ["Caminho: ", ["path"]],
   "ff56417bdb195448": ["Ambiente: ", ["environment"]],
   "d4c2ae84e841347e": ["Isto remove ", ["count"], " entradas de projeto agrupadas."],
-  "b6aa3f27cc520d79": "Essas threads e as threads arquivadas são excluídas do m4code. As sessões do provedor são mantidas.",
-  "08f3d04f1df63076": "As threads arquivadas são excluídas do m4code. As sessões do provedor são mantidas.",
   "bebcd316dae945d9": "Isto remove apenas as entradas do projeto, não os arquivos no disco.",
   "35dbd4fa0d95b57e": "As outras entradas deste projeto agrupado não são afetadas.",
   "0e54bead1984a4c7": "Esta ação não pode ser desfeita.",
@@ -3339,7 +3265,6 @@
     "."
   ],
   "bea831d808c58a30": "Falha ao atualizar o servidor:",
-  "9ff44e8f12b0b88e": "Ferramentas do m4code",
   "4794fd5ae2302a97": ["Sempre permitidas: ", ["count"]],
   "7d58eea9b7b3617b": "Não foi possível sincronizar os dados do ambiente.",
   "1f18ce565b54190e": [
@@ -3503,10 +3428,6 @@
   "b194c0c461e28712": ["Feedback enviado para a OpenAI.\n\nID da thread: `", ["feedbackId"], "`"],
   "a1dbcb6bfbe48af8": ["Não foi possível enviar o feedback para a OpenAI.\n\n", ["errorMessage"]],
   "4f6f8b15315d1da7": "Ocorreu um erro.",
-  "7c3356f5c9b20257": "<1min",
-  "be0b1613de92e6ea": [["count"], "min"],
-  "2623428ac6566efa": [["count"], "h"],
-  "0494da6b334ce1dc": [["count"], "d"],
   "99176868269d7231": "Mais",
   "768276567a03861e": "Concluir",
   "9d8419ae066f8832": "Reordenar",
@@ -3535,7 +3456,6 @@
   "86fd5e56fce46f08": "Hook configurado",
   "983f531acc51c3c2": "Por que estou recebendo esta pergunta?",
   "2f74dfe54d8347e3": "O acesso total ignora as aprovações, mas uma regra de pergunta nas configurações do próprio agente corresponde a esta ação, então ele ainda pergunta. Remova ou restrinja essa regra para parar esses pedidos.",
-  "f4d08400697886a6": "O acesso total ignora as aprovações, mas o agente ainda para em algumas verificações de segurança próprias que nenhuma configuração ignora, como uma exclusão cujo caminho ele não consegue verificar. O m4code não consegue desativá-las, então confira a solicitação e aprove se for o que você espera.",
   "1c7d050a23500052": [
     [
       "count",
@@ -3779,11 +3699,19 @@
   "9993eae2878cea04": "Compactando o contexto",
   "652d49a870f94e28": ["Contexto compactado de ", ["before"], " → ", ["after"], " tokens"],
   "16c02d4e869171fd": "Contexto compactado",
+  "5ef0f0c490befdec": ["Recusado · ", ["label"]],
+  "dd7a0e610bf902ea": ["Interrompido · ", ["label"]],
+  "9853fc48123a72bc": ["Falha · ", ["label"]],
   "72161971be7a78f6": "Executando comando",
   "0ab0a23e9ef2d537": "Comando com falha",
   "f1a5c9265c6696b0": "Comando recusado",
   "0e2fac3a29f00795": "Comando interrompido",
   "88a050751d858e0e": "Comando executado",
+  "07376fb60aafbb40": ["Recusado · ", ["path"]],
+  "fab434b13ad60559": ["Interrompido · ", ["path"]],
+  "ab679a5ba95bf9b2": ["Falha ao criar ", ["label"]],
+  "ff98175d9ea0ed3b": ["Falha ao editar ", ["label"]],
+  "2c35be7a859941f0": ["Criando ", ["label"]],
   "c86bded629290a45": [
     [
       "count",
@@ -3866,7 +3794,6 @@
     ]
   ],
   "55be5bf2ac6ed38e": [["first"], " e ", ["second"]],
-  "b3b574a4fc90cc14": [["items"], " e ", ["last"]],
   "645318050ff9cf71": "Raciocínio",
   "fa44b4c161a9e427": ["Raciocínio (×", ["count"], ")"],
   "db156f54150910d9": [
@@ -4324,90 +4251,6 @@
       }
     ]
   ],
-  "7497f3d835569bbe": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Criou threads do m4code",
-        "declined": "Recusou-se a criar threads do m4code",
-        "failed": "Falha ao criar threads do m4code",
-        "inProgress": "Criando threads do m4code",
-        "other": "Criando threads do m4code",
-        "stopped": "Parou de criar threads do m4code"
-      }
-    ]
-  ],
-  "29842bd0bf07a334": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Iniciou uma thread do m4code",
-        "declined": "Recusou-se a iniciar uma thread do m4code",
-        "failed": "Falha ao iniciar uma thread do m4code",
-        "inProgress": "Iniciando uma thread do m4code",
-        "other": "Iniciando uma thread do m4code",
-        "stopped": "Parou de iniciar uma thread do m4code"
-      }
-    ]
-  ],
-  "e7b2172e670e1960": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Listou threads do m4code",
-        "declined": "Recusou-se a listar threads do m4code",
-        "failed": "Falha ao listar threads do m4code",
-        "inProgress": "Listando threads do m4code",
-        "other": "Listando threads do m4code",
-        "stopped": "Parou de listar threads do m4code"
-      }
-    ]
-  ],
-  "dd57e5a84bd61a7a": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Leu uma thread do m4code",
-        "declined": "Recusou-se a ler uma thread do m4code",
-        "failed": "Falha ao ler uma thread do m4code",
-        "inProgress": "Lendo uma thread do m4code",
-        "other": "Lendo uma thread do m4code",
-        "stopped": "Parou de ler uma thread do m4code"
-      }
-    ]
-  ],
-  "a021d93e88e36145": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Enviou para uma thread do m4code",
-        "declined": "Recusou-se a enviar para uma thread do m4code",
-        "failed": "Falha ao enviar para uma thread do m4code",
-        "inProgress": "Enviando para uma thread do m4code",
-        "other": "Enviando para uma thread do m4code",
-        "stopped": "Parou de enviar para uma thread do m4code"
-      }
-    ]
-  ],
-  "e9ef3556ab682482": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Aguardou uma thread do m4code",
-        "declined": "Recusou-se a aguardar uma thread do m4code",
-        "failed": "Falha ao aguardar uma thread do m4code",
-        "inProgress": "Aguardando uma thread do m4code",
-        "other": "Aguardando uma thread do m4code",
-        "stopped": "Parou de aguardar uma thread do m4code"
-      }
-    ]
-  ],
   "f4dc2a76137673b2": [
     [
       "status",
@@ -4433,20 +4276,6 @@
         "inProgress": "Atualizando esperas em segundo plano",
         "other": "Atualizando esperas em segundo plano",
         "stopped": "Parou de atualizar esperas em segundo plano"
-      }
-    ]
-  ],
-  "08b60d174895b60b": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Pediu a interrupção de uma thread do m4code",
-        "declined": "Recusou-se a interromper uma thread do m4code",
-        "failed": "Falha ao interromper uma thread do m4code",
-        "inProgress": "Interrompendo uma thread do m4code",
-        "other": "Interrompendo uma thread do m4code",
-        "stopped": "Parou de interromper uma thread do m4code"
       }
     ]
   ],
@@ -5094,20 +4923,6 @@
       }
     ]
   ],
-  "cce725d4661927bb": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Atualizou os metadados da thread do m4code",
-        "declined": "Recusou-se a atualizar os metadados da thread do m4code",
-        "failed": "Falha ao atualizar os metadados da thread do m4code",
-        "inProgress": "Atualizando os metadados da thread do m4code",
-        "other": "Atualizando os metadados da thread do m4code",
-        "stopped": "Parou de atualizar os metadados da thread do m4code"
-      }
-    ]
-  ],
   "4324218013bcca9f": [
     [
       "status",
@@ -5472,34 +5287,6 @@
       }
     ]
   ],
-  "edc39ac2213d369d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Escreveu feedback do m4code",
-        "declined": "Recusou-se a escrever feedback do m4code",
-        "failed": "Falha ao escrever feedback do m4code",
-        "inProgress": "Escrevendo feedback do m4code",
-        "other": "Escrevendo feedback do m4code",
-        "stopped": "Parou de escrever feedback do m4code"
-      }
-    ]
-  ],
-  "ecfd581e23ab3a11": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Pesquisou ferramentas do m4code",
-        "declined": "Recusou-se a pesquisar ferramentas do m4code",
-        "failed": "Falha ao pesquisar ferramentas do m4code",
-        "inProgress": "Pesquisando ferramentas do m4code",
-        "other": "Pesquisando ferramentas do m4code",
-        "stopped": "Parou de pesquisar ferramentas do m4code"
-      }
-    ]
-  ],
   "946012c2d263ccd3": "Pensando",
   "e9425ec49c42b470": "Raciocínio",
   "547f96861c267f10": "Leu o arquivo",
@@ -5619,20 +5406,7 @@
   "b6696b946a92478c": [["name"], " (setup, ao concluir)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (ao concluir)"],
-  "ea4f8fa5dfd41478": [
-    "Este prompt tem mais de ",
-    ["maxLength"],
-    " caracteres, então o m4code não o abriu."
-  ],
-  "b2a7405e77841f8f": "Este prompt tinha apenas caracteres ocultos e pode ser malicioso. O m4code não o abriu.",
-  "86d07d74333bde0d": "Este link aponta para um pull request que o m4code não consegue ler.",
   "7e2a2a42f64ae9aa": "Este link não tem prompt.",
-  "0ca180219e537db6": "Este link aponta para um repositório que o m4code não consegue ler.",
-  "82fb54e35ccc1aa9": [
-    "Depois que você parar, ",
-    ["environment"],
-    " envia a gravação para o OpenRouter. O OpenRouter escolhe quem executa seu modelo. O m4code solicita retenção zero de dados; sua conta do OpenRouter pode permitir retenção por segurança."
-  ],
   "3dddfb8a85fbfab9": [
     "Depois que você parar, ",
     ["environment"],
@@ -5676,15 +5450,8 @@
   "40c8e225eed10ca7": "Atualizar uma tarefa agendada",
   "0e50139ae52e8574": "Excluir uma tarefa agendada",
   "426e688beafeafb5": "Pedir um segredo",
-  "44f2ba278e67e2e6": "Criar threads do m4code",
-  "eba707afc939c5ea": "Iniciar uma thread do m4code",
-  "7841ecf0e1d67cea": "Listar threads do m4code",
-  "62135615e27e5363": "Ler uma thread do m4code",
-  "e23e34a4cafdf6fb": "Enviar para uma thread do m4code",
-  "d9d27b133fec2de6": "Aguardar uma thread do m4code",
   "6c0f36e93d8e8707": "Parar um workflow",
   "ad9eee7524568002": "Atualizar esperas em segundo plano",
-  "fee79a218653aec9": "Interromper uma thread do m4code",
   "c2df5bdda884d8bc": "Transferir a thread para um worktree do git",
   "d27ed5407327d529": "Obter o status do worktree da thread",
   "fc504215ae399b8d": "Obter o status do navegador de pré-visualização",
@@ -5731,7 +5498,6 @@
   "b8f026420851a65e": "Pesquisar o conteúdo das threads",
   "5f92fd5ae0997594": "Ler transferências de threads",
   "51dba0dc3fafe4af": "Organizar uma thread",
-  "518d5f5926c0320e": "Atualizar os metadados da thread do m4code",
   "bfe15d7f26aa7012": "Listar os branches do workspace",
   "509b376752a0aaac": "Listar as abas de pré-visualização",
   "289a225a6b746ff3": "Fechar uma aba de pré-visualização",
@@ -5785,6 +5551,7 @@
   "68a6002c522ab033": ["Leu um arquivo e mais ", ["count"]],
   "27b24e3e8eaada60": ["Leu ", ["path"], " e mais ", ["count"]],
   "1eda8f0046341481": ["Leu ", ["path"]],
+  "9934be8a15d616f3": [["amount"], " (parcial)"],
   "730cbd27813906fc": [
     [
       "count",
@@ -6102,7 +5869,6 @@
   "6d29eb163aa86dc7": ["Expira em ", ["duration"]],
   "33097b99f6ffff3b": "O arquivo não está disponível neste computador.",
   "5e082ee6394012c0": "Não foi possível arrastar o arquivo",
-  "a81214a0e7cbc800": "Versões incompatíveis. Tente sincronizar o cliente e o servidor na mesma versão do m4code.",
   "5a9071da109c45cb": "Esse arquivo de tema não é um JSON válido.",
   "891e0ec4c7b45484": "Tema do VS Code",
   "a7bcc4ed3e4e3383": "Esse tema do VS Code não tem a cor \"editor.background\", então não há base para criar uma paleta.",
@@ -6445,7 +6211,6 @@
   "a3bf0c85c10be78d": "Chats paralelos não podem iniciar chats paralelos.",
   "809d0e3585ae77f9": "Threads de subagentes não podem iniciar chats paralelos.",
   "2bf8fbd744403f7e": "Os chats paralelos ainda não estão prontos. Tente novamente em instantes.",
-  "21de13ad7599d5e5": "Atualize o servidor do m4code deste ambiente para usar chats paralelos.",
   "7ce4baaec52762dd": "Volte para a janela principal para iniciar um chat paralelo.",
   "04c97ae61f290b83": "Os chats paralelos começam após a primeira mensagem.",
   "48b6684ebd5e0190": "Disponível quando o worktree da thread estiver configurado.",
@@ -6512,7 +6277,6 @@
   "7ad1ff3a368cfe88": "Nova thread em...",
   "571ffaa4bc0b1432": "Nova thread sem projeto",
   "9a9813c9ac981d18": "Fazer a triagem de um problema",
-  "2ff93890f92a2b6b": "Um agente investiga um problema do m4code e ajuda a abrir uma issue",
   "f6386ab1adfc0f0a": "Localizar na thread atual",
   "0a11016604287688": "Localizar na página do navegador",
   "1e4799a24780496c": "Copiar link do prompt",
@@ -6528,7 +6292,6 @@
   "5e80a98bcdfca4b7": "Abrir pasta do WSL",
   "62b66356b58cb841": "Abrir pull requests",
   "6e63446be265174c": "Abrir issues",
-  "c819167d003f9319": "Usar o m4code em outro app (MCP)",
   "c4a57796810f295b": "Abrir workflows",
   "cb786d50180baabf": "Abrir uso",
   "43bf8f748f083289": "Focar a próxima área do workspace",
@@ -6805,7 +6568,6 @@
   "2c7dd1701c1e4878": "O provedor gravou o conteúdo do arquivo sem um diff.",
   "7af7238975f15a8f": "Carregando código...",
   "0b9f7b7a24d4faf3": ["Máquina, ", ["label"]],
-  "601e38dbadead506": "Ambiente do m4code",
   "6f06b922ea9c03e7": "Máquina fora deste app",
   "ad68fc61081a248e": "VM na nuvem",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -7123,6 +6885,7 @@
   "f1f3d81d2a97f0ed": "Inicializando...",
   "463a465f7da99e88": "Inicializar Git",
   "f138b297bd462725": "Opções de ações do Git",
+  "2f138fe15b316411": "Carregando totais",
   "52a49c91029053f0": "Pasta",
   "49ab62abc64e7594": "Branch padrão",
   "105f99a4e5b6c362": "Arquivos",
@@ -7137,16 +6900,13 @@
   "809d74fd98dd8b0f": "Fazer checkout do branch de feature e continuar",
   "cfb1a85746fe42a4": "Dando estrela…",
   "567b7f461cf778d0": "Obrigado pela estrela!",
-  "28e38576e1db7378": "Isso ajuda muito o m4code a crescer.",
   "3c5be802ccc64b05": "Abrir o GitHub",
-  "609183da00f36931": "Está gostando do m4code?",
   "99020a2649fd8ba8": "Dê uma estrela no GitHub para nos contar!",
   "0bd1b8f50cb4b363": "Dar estrela no GitHub",
   "a9c009ddc444e832": "Dispensar",
   "6df5a5badc04a75a": "Este computador está desligado",
   "ae659281075cedc6": "Nenhum computador conectado",
   "3ad17519c118edf8": "Ligue-o novamente ou conecte outro computador.",
-  "cf22e2cbbce1eb6e": "Seus agentes rodam no seu computador. Inicie o m4code nele primeiro.",
   "0e2f68b7c6915c72": "Abrir Ambientes",
   "83be7aade7ff6360": "Conectado",
   "ec21b232e0eacd4a": "Entrar",
@@ -7492,7 +7252,6 @@
   "d71dae2d1974f886": ["Pressione ", ["shortcut"], " de novo para sair"],
   "95edd468c7119d8f": "Não foi possível reabrir a visualização",
   "158a785cabe10dda": "Painel do workspace",
-  "029588d481e2cf1d": "As pré-visualizações no navegador só estão disponíveis no app para desktop do m4code.",
   "0391227db64b87f9": "Os terminais só estão disponíveis a partir de uma thread de projeto.",
   "102c7f0fb471514a": "Os arquivos só estão disponíveis com um projeto aberto.",
   "f50dec606ae09c8d": "O diff só está disponível para threads do servidor em repositórios Git.",
@@ -7609,11 +7368,6 @@
   "a44c52a5872e5f6a": "Falha ao copiar o comando de atualização para a área de transferência.",
   "d301890d58e8e79d": "A API da área de transferência não está disponível ao copiar o comando de reinicialização.",
   "2bf4d5fc40e2f0fa": "Falha ao copiar o comando de reinicialização para a área de transferência.",
-  "778c286ddb9ac75b": [
-    "Atualizar os apps para desktop do m4code em ",
-    ["servers"],
-    "? Eles serão fechados e reabertos nessas máquinas."
-  ],
   "4b615738deb70c94": "Atualizar tudo",
   "fcd997c4fbc229c5": "Comando de atualização copiado",
   "8b21f11b7c0996f8": "Comando de reinício copiado",
@@ -7632,11 +7386,6 @@
     "` usando o mesmo subcomando e as mesmas opções. Isso não atualiza um comando t3 instalado."
   ],
   "bb3c0629dd10fa7b": "Não foi possível copiar o comando de atualização",
-  "2e956e2b5fa9f3ea": [
-    "Atualizar o app para desktop do m4code que executa ",
-    ["serverLabel"],
-    "? Ele será fechado e reaberto nessa máquina."
-  ],
   "791034d8f578b489": "Copiar comando de atualização",
   "e57d9acafee56822": "Copiar comando de reinício",
   "bbcecf4812943489": "Atualizar",
@@ -7713,6 +7462,7 @@
   "58be89b53188dea6": "Isso apaga permanentemente o histórico de conversa desta thread.",
   "2713f967f437f01d": "Falha ao excluir a thread",
   "2a75a0477e58f02c": ["Projetos: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Pesquisar projetos",
   "c5411f9b4e5753a8": "Pesquisar projetos...",
   "a39800db88f2d5c6": ["Configurações do projeto ", ["project"]],
@@ -7744,6 +7494,7 @@
   "08ff4b5e32bc46b8": "Nenhum projeto correspondente.",
   "6392f9e0f61ae70c": "Nenhum projeto ainda",
   "19df05d390e2c3ae": "Mostrar todos os projetos",
+  "2c9a9539e606d4fd": "Nenhuma thread nos ambientes selecionados",
   "84fa7d3765db7e84": "Nenhuma thread ainda",
   "5a1318ba39deca58": [
     {
@@ -8352,9 +8103,6 @@
   "d8b012879dd4aea8": ["Imagem anexada, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Contexto indisponível, ", ["label"]],
   "37f1cbba3275d771": "Esta instalação usa a arquitetura correta.",
-  "bd37979857a446c3": "Este Mac tem Apple Silicon, mas o m4code ainda está rodando a versão Intel pelo Rosetta. Baixe a atualização disponível para mudar para a versão nativa para Apple Silicon.",
-  "375765e1421b20e0": "Este Mac tem Apple Silicon, mas o m4code ainda está rodando a versão Intel pelo Rosetta. Reinicie para instalar a versão para Apple Silicon baixada.",
-  "98b3aacde7d2b964": "Este Mac tem Apple Silicon, mas o m4code ainda está rodando a versão Intel pelo Rosetta. A próxima atualização do app vai substituí-la pela versão nativa para Apple Silicon.",
   "58403ab5a809153d": [
     "A atualização ",
     ["version"],
@@ -8379,12 +8127,6 @@
   "da7dbb06eb0521bc": "Atualizado",
   "1d45e88138b4a837": "Atualização pronta para baixar",
   "f44a122983fb1952": "Atualização pronta para instalar",
-  "e3836b8dd2f65a09": [
-    "Instalar a atualização ",
-    ["version"],
-    " e reiniciar o m4code?\n\nAs tarefas em execução serão interrompidas. Verifique se está tudo pronto antes de continuar."
-  ],
-  "7c953b7f12c8e6c1": "Instalar a atualização e reiniciar o m4code?\n\nAs tarefas em execução serão interrompidas. Verifique se está tudo pronto antes de continuar.",
   "592fa6b64e637926": "Atualizações automáticas não estão disponíveis nesta versão.",
   "21f3082feec7a4a3": "Atualizações indisponíveis",
   "785d723afe13e35d": "Verificar atualizações",
@@ -8510,18 +8252,6 @@
     "Esse host leva a ",
     ["label"],
     ", outra máquina. Adicione-a como um ambiente próprio."
-  ],
-  "099a0c53b91c0e72": [
-    ["label"],
-    " roda o m4code ",
-    ["serverVersion"],
-    ", mas este desktop está na versão ",
-    ["appVersion"],
-    ", e aquele servidor não conseguiu aceitar o pareamento. Reinicie o servidor m4code em ",
-    ["label"],
-    " para que ele rode a ",
-    ["appVersion"],
-    " e tente novamente."
   ],
   "584160a2f4e6cbc8": ["Não foi possível carregar a credencial principal do desktop: ", ["cause"]],
   "a35015b99f6767d7": "Ambientes SSH só estão disponíveis no app para desktop.",
@@ -8696,7 +8426,6 @@
     ["error"],
     " Ele vai aparecer na barra lateral quando este cliente se atualizar."
   ],
-  "4c1171caafcf483a": "O m4code não conseguiu adicionar o projeto.",
   "fb68ae7ea4686b5e": "Conecte o ambiente selecionado e tente novamente.",
   "12c17fc60b42a941": ["Conecte ", ["environment"], " e tente novamente."],
   "03a98c96b3759e56": [["title"], " no ambiente atual"],
@@ -8734,7 +8463,6 @@
     ["command"],
     " em um terminal naquela máquina."
   ],
-  "910111d10830fdc0": "O m4code não conseguiu abrir uma nova thread.",
   "6e01e12de3f3f856": "Esta máquina não pode iniciar threads sem projeto.",
   "2154e532c4f5d9e7": "Iniciando a triagem…",
   "73a5d7d37a9886ae": "Ações de thread indisponíveis",
@@ -8749,6 +8477,17 @@
   "3b890173a6021412": "Atualize o servidor deste ambiente para reordenar as threads ativas.",
   "54604e3f4e62f601": ["Desafixar o grupo \"", ["name"], "\"?"],
   "a7c968e6e1d16e87": "As threads do grupo sairão da seção de fixadas.",
+  "7bac7ac07f4f49f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Desafixar ", ["count"], " thread?"],
+        "other": ["Desafixar ", ["count"], " threads?"]
+      }
+    ]
+  ],
+  "d6c1accd646153b4": "Essas threads sairão da seção de fixadas.",
   "d1b05dce314d9c1e": "Desafixar a thread \"esta thread\"?",
   "d76787f796274a3c": ["Desafixar a thread \"", ["title"], "\"?"],
   "6695b76e97426e7a": "A thread sairá da seção de fixadas.",
@@ -8965,7 +8704,6 @@
     " para alterar as configurações."
   ],
   "886648d451e3a22e": "A pré-visualização é exclusiva do desktop",
-  "7a6debaf7d66770c": "Abra o m4code no app para desktop para usar a pré-visualização no app.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -9124,16 +8862,6 @@
   ],
   "c54cc9c75db9dc58": "Aprove apenas um login que você acabou de iniciar.",
   "e9f4b93c4ec30453": "Código de login",
-  "018cbe0c78714b7a": [
-    "Obtenha um em Usar o m4code em outro app (MCP), Configurações → Compartilhamento ou com",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "t3 auth pairing create"
-    },
-    " nesta máquina."
-  ],
   "49e3cf16b3ac3e5f": "Acesso",
   "9699d255b374e215": "O que ele pode fazer",
   "86f5769278f5fa4d": "Além da leitura, ele pode iniciar, enviar mensagens e parar threads, e nenhuma delas pode rodar com mais do que o modo que você escolher.",
@@ -9180,6 +8908,11 @@
   "984c25ffcae69300": "Adicionar backend",
   "08570ee0982df89d": "Pareando...",
   "3bbae7c96b6cbfc3": "Abrir app",
+  "b2df1f5aabfaddb7": "Adicionar à mensagem",
+  "27418c5d14b935cf": "Use letras, dígitos e sublinhados, começando com uma letra ou sublinhado.",
+  "706af922fb7e59d9": "Esta mensagem já tem uma chave com esse nome.",
+  "cabc718fa1a5c436": "Valor",
+  "34aabf4a37fed1e5": "Adicionar um segredo",
   "4ece402ab42212cd": [["seconds"], "s"],
   "8e4c1631604e90ae": [["minutes"], "min ", ["seconds"], "s"],
   "bd43ef78050fc7b2": [["hours"], "h ", ["minutes"], "min"],
@@ -9241,10 +8974,13 @@
   "d3287679a6193a80": "Executando",
   "2188eee8f81b0f51": "Abrir subagente",
   "b90e87f4b7125237": "Detalhes",
-  "16dc67f5429d8bae": "Trabalho em segundo plano",
+  "d95c0ec500affcbd": "Ocultar",
+  "a3a757da09429992": "Trabalho em segundo plano",
   "cd4d7b3556bc9fdf": "A imagem colada ainda não terminou de ser copiada. Cole novamente em instantes.",
   "3a630343c380cc91": "A saída do terminal não pode ser adicionada à resposta de uma pergunta.",
   "f18898795b277134": "Responda ou dispense a pergunta primeiro e depois adicione ao chat.",
+  "f375755981ab2e2b": "Resolva os nomes de chave duplicados antes de enviar.",
+  "32137d14e14a2f21": "Proteja ou remova as chaves pendentes antes de enviar.",
   "8178a60ae9696668": "Atualize este servidor para enviar arquivos com respostas a perguntas",
   "ed9c6eb7c5321dcf": "Anexe novamente o arquivo interrompido ou remova-o",
   "9c1fd8d1616cfe23": "Anexe novamente os arquivos interrompidos ou remova-os",
@@ -9266,6 +9002,8 @@
   "bbe74fb72b580e54": "Não foi possível adicionar a pasta",
   "3d8f1885a3a44cc6": "Só é possível referenciar pastas em um servidor rodando neste computador",
   "06b27eebdd3f33be": "Não foi possível abrir o seletor de pastas",
+  "107939c6a1f8b95e": "Esta resposta exige uma seleção. Confira as chaves coladas no rascunho depois de responder.",
+  "ceb38970ff933095": "Não foi possível proteger todas as chaves. Tente novamente.",
   "e09777ac514010b6": "Carregando o contexto da thread…",
   "479375e8d537cea3": [
     [
@@ -9298,6 +9036,8 @@
   "dda50387fe076103": "Escolha um projeto acima para iniciar uma thread",
   "94722bcbd8fb621e": "Ative um provedor nas Configurações para enviar uma mensagem",
   "aa043d5d3cbc027c": "Usar prompt sugerido",
+  "6f4555929091e289": "Proteger chave",
+  "c26bcadea290b1d5": ["Proteger todas (", ["count"], ")"],
   "f8f53a7be3e36bb7": [
     "Mudar para",
     " ",
@@ -9396,11 +9136,13 @@
   ],
   "a13e3bbafd7c8946": "Anexar arquivos",
   "0ebf9046d78c81e0": "Anexar arquivos ou uma pasta",
+  "6b9a9acebe42c1e4": "Anexar",
+  "e5c66582b2bd9e12": "Anexar arquivos ou um segredo",
   "3e04fb123bbf31b4": "Não foi possível salvar o anexo do rascunho localmente, e ele pode se perder ao navegar.",
   "81709882b9996586": "Anexar arquivos",
-  "4b560e8031503fc3": "Anexar arquivos ou uma pasta",
   "5f1018e6ac1d0b37": "Arquivos…",
   "5170ee5a3814cc69": "Pasta…",
+  "faa1b39d65f7cb62": "Segredo…",
   "7f8baa751c911108": "Detalhes do aviso",
   "40a8b4e2270637a2": ["Mostrar título completo: ", ["title"]],
   "2deeb2e7526036bb": "Mostrar detalhes do título",
@@ -9812,7 +9554,6 @@
   "1b701d046029f013": "Não foi possível abrir o arquivo no navegador",
   "e302f2ff8b95e12b": "Falha ao copiar o caminho relativo",
   "62464c2e857ca14f": "Falha ao copiar o caminho completo",
-  "b0f0eb1ac68d5dc8": "API da área de transferência indisponível.",
   "c0da2587fc795ced": "Pré-visualizar mídia",
   "ca22903258f8a238": "Abrir no navegador integrado",
   "46377bad527326ed": "Baixar",
@@ -9868,16 +9609,13 @@
       "v": "v"
     }
   ],
-  "f5844f438d3cc799": ["Desativar ", ["server"], " para os agentes no m4code"],
   "247271111f0b1553": ["Entrar em ", ["server"]],
   "44217ed844aab32e": ["Não pedir novamente para entrar em ", ["server"]],
   "7833bb766b06f6d4": "Não perguntar novamente",
   "34866ffe6c166212": "Desativar",
   "f43fa890850a3e27": "Desativado",
   "6e033e6754f40bdd": "Ativar",
-  "06763c5050feceac": "Servidores das configurações dos seus agentes. Adicionar um copia para o m4code sem alterar os arquivos deles.",
   "03266c0790a8be16": ["Você entrou em ", ["server"]],
-  "3260375569715a96": [["server"], " precisa de login no m4code"],
   "40444c5493b45927": "O agente precisa deste login para usar o servidor. Você vai concluí-lo no seu navegador.",
   "8aecbd38f1facf71": "Aprove o acesso no navegador. Depois ele abre uma página que pode não carregar: copie o endereço dessa página e cole aqui.",
   "2281dc87b05d4a4c": "Iniciando o login…",
@@ -9919,28 +9657,9 @@
   "af6bc7ae73374c91": "Carregando o histórico de trabalho",
   "015a485547489ae6": "Nenhuma mensagem ainda",
   "70267e0b78c1df51": "Envie uma mensagem para iniciar a conversa.",
-  "8c2d81e40e6a8454": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    {
-      "t": "ArrowRightIcon",
-      "i": 3
-    },
-    {
-      "i": 4,
-      "v": "v"
-    },
-    " tokens"
-  ],
-  "1ef62b9636671aea": [
-    "Contexto compactado de ",
+  "34cd7ecdba15034c": "Contexto compactado",
+  "6e66ea25a61c51a4": [
+    "(",
     {
       "i": 1,
       "v": "v"
@@ -9953,12 +9672,9 @@
       "i": 3,
       "v": "v"
     },
-    " tokens"
+    " tokens)"
   ],
   "5e304d3afa0b58f1": "Interrompido por um redirecionamento",
-  "4e3942af3dfcf2dc": "Sincronizar o minimapa com o áudio do sistema",
-  "73b77a70fe8f8de2": "Quando visível, o minimapa acompanha automaticamente todo o áudio deste dispositivo, incluindo chamadas e alertas. É preciso acessar a tela para iniciar. O vídeo para imediatamente. O áudio fica neste dispositivo e nunca é salvo.",
-  "823d3d690f50920d": "Não foi possível iniciar a sincronização com o áudio do sistema. Verifique as permissões de acesso à tela e ao áudio do sistema.",
   "a060187e70ab99ff": "Novo modelo",
   "9c02cb24883723b8": "Novo",
   "6be60e9733a1cef6": "Remover dos favoritos",
@@ -10040,6 +9756,11 @@
   "c49793ad30124210": "Maximizar painel",
   "624adfca6a962529": ["Restaurar tamanho do painel (", ["shortcut"], ")"],
   "045ede436cff0fe1": ["Maximizar painel (", ["shortcut"], ")"],
+  "e899a947a2091ee6": "Nome da chave",
+  "0754bbb9be3c7dbc": "Colar como está",
+  "9b20df3e21a3d401": "Renomear",
+  "8cbef9d49220e19b": "Nome de chave duplicado",
+  "8322e484448eb9c1": "Substituir a existente",
   "6235ffd3f9e6e53e": "A API da área de transferência não está disponível ao copiar o plano.",
   "b2087513c8c98673": "Falha ao copiar o plano para a área de transferência.",
   "4ec45d8f95fdcfe2": "Não foi possível copiar o plano",
@@ -10174,14 +9895,12 @@
   "0a390286be34ef82": "Salvando",
   "aa48b4d278b7fae5": "Editando no editor de mensagens",
   "49414ffb9aed57ab": "Remover da fila",
-  "eb9e7215b4300bd4": "Enviado pelo m4code",
   "ded43a280aed9f20": "Abrir thread",
   "7635dd64bbbe10ec": "Abrir automação",
   "6f0e108a57a89d78": "Pull requests indisponíveis",
-  "978fa1170fbdd411": "Atualize o servidor do m4code deste ambiente para navegar pelos pull requests.",
   "9d4dd7d1d3c2c1bf": "Issues indisponíveis",
-  "66eebd3702382f77": "Atualize o servidor do m4code deste ambiente para navegar pelas issues.",
   "d11234c744676a1e": ["Mostrar ", ["label"]],
+  "fe7cbb7c366db384": "A chave completa aparecerá no rascunho e, se você o enviar, no histórico do chat.",
   "993dcd04611f9571": "Salvar com segurança",
   "c4e024a0269050de": ["Excluir o chat paralelo \"", ["title"], "\"?"],
   "a64b88f40d61fcbb": "Isso apaga permanentemente o histórico dele.",
@@ -10350,7 +10069,6 @@
       }
     ]
   ],
-  "84abaaf04253aea5": "O trabalho espera por uma CPU livre ou pelo disco, então os agentes ficam lentos.",
   "74e11fa4858279e7": "Memória",
   "1c528b5b00db717f": [["available"], " disponíveis"],
   "2a38ecc77815d9a8": "Os agentes ficam esperando enquanto o sistema libera memória.",
@@ -10916,7 +10634,6 @@
   "75cdbffdefbbae3a": "Modo Ultrafast ativado",
   "79c3a186139f8c86": "Modo Fast ativado",
   "a772b49a38a3db40": "O que deu errado?",
-  "dfeec67508e827c4": "O agente lê os logs e o código-fonte do m4code aqui e pergunta antes de aplicar uma correção ou publicar qualquer coisa.",
   "b29e1856c4aab31f": "Esta máquina",
   "275a97b4af3c6482": "Copiar comando para um terminal",
   "e7588632064e0364": "Copiado",
@@ -10931,6 +10648,7 @@
       }
     }
   ],
+  "08e4f118ba567126": "Aguardando nova tentativa",
   "46119b67f9a0235a": ["Retoma ", ["time"]],
   "d476966d0432c477": ["Renovado ", ["time"]],
   "48ccf4190b671dc7": ["Renova ", ["time"]],
@@ -11163,6 +10881,8 @@
   "8adb8d5bf0dd8021": "Carga da máquina",
   "65ffeb57c792abf4": "Linhagem e conversas paralelas",
   "be81ceabbb653b72": ["Editando ", ["label"]],
+  "0f8f5455c3cd666f": ["Criou ", ["label"]],
+  "e33b2780c2056117": ["Editou ", ["label"]],
   "42f51f3ddf0d05fa": ["Pesquisando ", ["label"], " na web"],
   "d5e49858274cf431": ["Pesquisando ", ["label"]],
   "d68b45e475008816": [["text"], " Mais na thread."],
@@ -11270,8 +10990,10 @@
   "0eb20c05c6f7254f": "O limite de anexos foi atingido.",
   "ee0fa654072fd5eb": "O rascunho rejeitou este anexo (duplicado ou limite de anexos atingido).",
   "9b9e4718603d7ee4": "Trocar o modelo de resposta desta thread",
+  "d081e3732b61a373": "Adicionar uma chave ou senha, mantida fora do chat",
   "7622fc5f36567f48": "Fazer uma pergunta paralela em um novo chat paralelo",
   "fc03ea4f0b8998b7": "Igual a /side",
+  "18617c48ad63b6fb": "Criar fork a partir da última resposta",
   "cdba0f49a3696806": "Iniciar uma nova sessão; as mensagens anteriores continuam visíveis",
   "5b64e8bec77304dd": "Executar comando do provedor",
   "e9be2b28ba668425": ["Skill ", ["scope"]],
@@ -11350,6 +11072,7 @@
   "742ce4cd7cd769fd": "Alguns anexos não foram restaurados",
   "6ca648b265e746d8": "O item guardado pode voltar",
   "989a6088ad746efc": "O armazenamento do navegador rejeitou a exclusão, então este prompt pode reaparecer após recarregar.",
+  "fca93266dde179b4": "Proteja ou remova as chaves pendentes antes de guardar o rascunho.",
   "b345a9b725d6628f": "Guarde novamente quando o chip carregar.",
   "eb62502ae9bd9efb": "Ainda comprimindo uma imagem colada.",
   "007822d7fd32df98": "Guarde novamente quando a compressão terminar.",
@@ -11474,7 +11197,6 @@
   "491887c4084c9d9a": "Não foi possível desconectar o servidor",
   "edf6969e56e3b571": "Falha ao desconectar.",
   "bc57fdef2cf44507": ["Servidor ", ["environment"]],
-  "80f02063598b388c": "servidor",
   "d64269d2c1506700": "Oculta as threads deste servidor. Ative-o novamente em Ambientes.",
   "a6528cf818473317": [["environment"], " está se reconectando"],
   "03f60bfa49fac05f": [["environment"], " está offline"],
@@ -11530,19 +11252,6 @@
   "be40f211fbbc30c2": "Falha no pedido de verificação SSH.",
   "525b4957642458df": "Este pedido de verificação SSH expirou. Tente conectar novamente.",
   "f76ea65218a25f9f": "Verificação SSH necessária",
-  "d8dbcc301f3855af": [
-    "Informe a senha ou o código de verificação exigido por",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "v": "v"
-      }
-    },
-    ". O m4code repassa sua resposta ao processo SSH local e a mantém na memória para reutilizar com este host. O m4code não a grava no disco."
-  ],
   "1c26f62937f27d39": "Chaves SSH podem substituir uma senha, mas seu servidor ainda pode exigir um código de verificação.",
   "542ef10ed251b050": "O comando de dobrar atingiu o tempo limite.",
   "f3e4e502366e1243": "Não foi possível mudar a posição da dobra.",
@@ -11942,6 +11651,7 @@
   "56d3f4a265db57b9": "Atualizando…",
   "17b6d4a362afabc4": "Atualizar arquivos",
   "3e7ac644de5ef747": "Pesquisar arquivos",
+  "fa7de5b27d4622aa": "Abrir em uma nova aba",
   "c505637f45050dc1": "Abrir pré-visualização",
   "9b06e8601b5b3727": "Copiar menção",
   "b0e67819483ba238": "Falha ao copiar a menção",
@@ -12270,6 +11980,7 @@
   "6040bfe66c32b5d2": "Falha na consulta ao workspace.",
   "ba30c99f384b47e2": ["'", ["path"], "' não existe."],
   "889dc706634b035f": "Não foi possível carregar a pasta.",
+  "fd0322cdd77dacec": "Preparando o download do arquivo…",
   "5b1c5de444b1e917": "Não foi possível baixar o arquivo",
   "0f6d03b1323bca27": "Algo deu errado. Tente novamente.",
   "bbb158c9f8808458": "Não foi possível publicar o comentário",
@@ -12549,7 +12260,6 @@
   "4c55f95d7bf70897": "Não foi possível ler as configurações",
   "a88b5d1676f9a308": "Ainda conectando",
   "a57764994115b134": "Não foi possível carregar suas configurações salvas.",
-  "8507281841253c2f": "O m4code não conseguiu confirmar este workspace.",
   "cc423ba542c74378": "Recarregar",
   "148cf2b3cf1dc68a": "A API da área de transferência não está disponível ao copiar o código de login.",
   "462408c0af7ee994": "Não foi possível copiar o código de login para a área de transferência.",
@@ -12748,16 +12458,6 @@
   ],
   "e91952ce5869d80c": "agora",
   "216ab7514aea1d61": "Começar sem agente",
-  "2c65438030a013b4": [
-    "O m4code coleta dados de uso do produto pseudonimizados para melhorar o app. Para recusar, consulte a",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "política de privacidade"
-    },
-    "."
-  ],
   "3ea437f214bc0c1d": "Voltar",
   "b33f35083757b42c": [
     "Consulte a",
@@ -12782,14 +12482,6 @@
   "41c978af6006ea19": "Mais agentes no ACP Registry",
   "2e2db5059c528f47": "Navegar",
   "53d6f3510e1d2505": "Traga seus projetos",
-  "57a19c7fbbc0a621": [
-    "O m4code pode ler seu histórico de sessões do ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " para encontrar as pastas em que você trabalhou e seus remotos git."
-  ],
   "f38cfff76578bff1": "Encontrar meus projetos",
   "1c90379ba4454864": "Mostrar também minhas estatísticas de uso desses agentes, o que pode ler o login deles para verificar limites",
   "2b05cda909713662": [
@@ -12905,7 +12597,6 @@
   ],
   "ea8745cfdf25286d": "Limpar cookies",
   "2f7b5572591cd41e": "Limpar cache",
-  "9a40c77491525260": "A pré-visualização só está disponível no app para desktop do m4code.",
   "4c3c081c81a78125": "Pareie este cliente novamente com acesso à pré-visualização para controlar as pré-visualizações no navegador.",
   "62b5ae473fdf126c": ["Remover ", ["url"], " do histórico"],
   "88520f583bd9918c": "Ocultar detalhes",
@@ -12974,7 +12665,6 @@
   "b0a1af4e89b4e8f3": "Não foi possível capturar o elemento escolhido",
   "41ac21fdaa637d6d": "A anotação foi mantida sem a captura de tela.",
   "9549a160004549ab": "A página não carregou. Escolher elementos fica indisponível até a página renderizar",
-  "ec940ea4ff288328": "Esta aba está aberta no app para desktop do m4code.",
   "f106196e1bc1a00a": "Não foi possível destacar a pré-visualização",
   "0e3e43dd1a4b9723": "Pré-visualização flutuante do navegador",
   "8e68e7854bab1b9f": "Fechar a pré-visualização destacada",
@@ -13005,34 +12695,14 @@
   "38227f5b6b4c543f": "Abrir este prompt",
   "167cf684e9d85641": "Ele abre como rascunho. Nada roda até você pressionar Enviar.",
   "7c0f0bd5e505a698": "Abrir esta thread",
-  "285f3d5df1d955d6": "Ela abre no m4code se você estiver conectado à máquina em que ela roda.",
   "cbc73ea0c2e9b6cb": "Abre uma das suas threads.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repositório ", ["repository"]],
   "cd186c9e57ca07aa": ["Modelo ", ["model"]],
-  "723d579389b4f994": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [
-          "O m4code removeu ",
-          ["count"],
-          " caractere oculto. Leia o prompt antes de enviá-lo."
-        ],
-        "other": [
-          "O m4code removeu ",
-          ["count"],
-          " caracteres ocultos. Leia o prompt antes de enviá-lo."
-        ]
-      }
-    ]
-  ],
   "0dbc4480080a386e": "Abrir no app",
   "60abb7032bfcfda5": "Abrir no app para desktop",
   "74da45ffb53c3ab1": "Este prompt tinha caracteres ocultos e pode ser malicioso",
   "2053d7c11214c657": "Continuar aqui",
-  "8bcf92e517a28080": "Obter o m4code",
   "d2e48075c05360e5": "Lembrar minha escolha",
   "f3498c9e655a4498": [
     "O link pediu ",
@@ -13047,7 +12717,6 @@
     " não oferece aqui, então o modelo padrão dele será usado."
   ],
   "4b20f4873b1cf837": "Nenhuma das suas máquinas pode iniciar uma thread sem projeto agora.",
-  "f8db952381228a8f": "Esta máquina não pode clonar a partir de um link. Atualize o m4code nela ou clone o repositório pela paleta de comandos.",
   "d15324f768b3e25e": "O clone começou, mas o projeto não apareceu.",
   "59be9c259fa76f57": ["Clonando ", ["repository"]],
   "1fe57bd1a1dcff23": "Abra este link de novo quando o clone terminar.",
@@ -13264,6 +12933,12 @@
       }
     }
   ],
+  "8ee720af9d54a762": "Prévia indisponível",
+  "21143872c444ccc5": "Não foi possível carregar os artefatos",
+  "8a1f9bbe21d7c3c8": "Anterior",
+  "5eb8c8980296dbfb": "Próximo",
+  "c317fa79a76d4963": "Código-fonte",
+  "552a619e54d5a384": "Nenhum artefato para esta revisão",
   "92bb23bf0e906311": ["Este branch está desatualizado em relação a ", ["baseBranch"], "."],
   "03183bdbc98d63e5": [
     [
@@ -13310,6 +12985,7 @@
       }
     ]
   ],
+  "ddadb39f4b251309": [["count"], "+ arquivos"],
   "f192df1431dc553d": ["vistos no ", ["app"]],
   "b220feac2662ad6e": "vistos",
   "5ed25b84783d8069": "Estas marcações ficam aqui, não no host",
@@ -13644,6 +13320,7 @@
   "024ec064a9f0b185": "Guia",
   "74e3163daa24f352": "Linha do tempo",
   "260d3f90ee2189e8": "Código",
+  "fbbc0fcfaa7c13a2": "Artefatos",
   "2b93a48530141456": "Não foi possível copiar o comando de checkout",
   "3024842038c65a19": [
     "A API da área de transferência não está disponível ao copiar a referência ",
@@ -14730,7 +14407,6 @@
   "a29603c0eaad2794": "Pesquise pull requests ou label:bug",
   "15ee8bc75c1646fe": "Selecione um pull request primeiro",
   "73b5306b70c02abc": "Carregando os pull requests…",
-  "4b8da9221414da1c": "Atualize seus servidores do m4code para navegar pelos pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Mostrando os últimos pull requests carregados."],
   "0dbb6316a2cd3f42": "Atualizando os pull requests",
   "46980a32845968e2": "Carregando mais",
@@ -15160,7 +14836,6 @@
   "20f3cb39c1f669d7": "Não foi possível desativar o provedor ACP",
   "47d6ece51d3ebbb2": "Não foi possível sair do agente ACP",
   "d625821545e3ae43": "Sessões nativas",
-  "d24c7508f0ede0df": "Retome conversas do próprio agente como threads do m4code.",
   "e516960215bf709e": "Adicione um projeto antes de importar sessões.",
   "8b3cdd5bc557db66": "Saindo",
   "5271f62a8c9e39ef": "Sair",
@@ -15322,8 +14997,6 @@
   "3030dbd27556b44d": "Igual ao chat",
   "6e884c1f8bd20472": "Palavra",
   "355a2fee28a2a337": "Barras",
-  "e0c4fc8cc786e4a7": "Esquerda",
-  "7bbf1c541e32aeda": "Direita",
   "9d870d19f23c6721": "Só os temas integrados mostram arte, então este tema mostra a pílula de versão.",
   "054c67007b708d88": "Só os temas integrados mostram arte.",
   "ad0aa38ee9fe8b32": "Escolha como os ambientes Dev e Nightly são identificados.",
@@ -15344,17 +15017,15 @@
   "1c8dbd99150e8f2e": "Redefinir a largura da pré-visualização HTML para o padrão",
   "42f01328ce4aba60": "Largura da pré-visualização HTML",
   "c940675f5257fa3a": "Igual ao chat (padrão)",
-  "2d2c845e0de7a66f": "Mostra o painel ao lado do chat quando há espaço. Cada thread lembra se você abriu ou fechou o painel.",
-  "2a6b46e04d053393": "Restaurar a visibilidade padrão dos detalhes da thread",
-  "8b8240e41e0285ac": "Escolha em qual lado da janela exibir a barra lateral de threads.",
-  "4aab53619b3d71c4": "Redefinir a posição da lista de threads para o padrão",
-  "d7afc369bc913c73": "Esquerda (padrão)",
   "00364d9cedf7c909": "Mostra o esforço de raciocínio no editor de mensagens pelo nome, como Alto, ou como barras.",
   "8945d4f46f6f548f": "Redefinir a exibição do esforço para o padrão",
   "ed11c79aa6b8865d": "Exibição do esforço",
   "09e3374ce6e149d0": "Palavra (padrão)",
+  "45b09710cf223ed7": "Oculta na tela os e-mails, endereços IP e chaves de API detectados. Alguns detalhes podem continuar visíveis. O texto enviado e copiado permanece inalterado.",
   "b39959839820cb3f": "Formata matemática em LaTeX, como $x^2$ ou \\[x^2\\], nas mensagens e nas pré-visualizações de Markdown. O editor de mensagens mantém o código TeX editável.",
   "fbf55f7b88a7ed01": "Redefinir a renderização de matemática para o padrão",
+  "a81738c75c1f0847": "Modo de transmissão",
+  "2b918a120ee107fa": "streaming compartilhamento de tela privacidade segredos",
   "742e09370bcf1022": "Renderizar matemática",
   "d63c0bde4186681f": "Define a velocidade de abertura e fechamento dos painéis.",
   "a7bf434e6b31c8fd": "Duração da animação dos painéis",
@@ -15544,8 +15215,6 @@
   "cd5e05a529847cb4": "Não foi possível abrir as Configurações do Sistema. Tente Permitir novamente.",
   "47fc369e9a4a7dd4": "Acesso Total ao Disco",
   "a7d90441942c4c42": ["Ler os cookies do ", ["browser"], " para esta importação."],
-  "c11eb5caefe35643": "O acesso ainda é necessário. Se você acabou de permitir, feche e reabra o m4code e tente importar novamente.",
-  "c1f64cc7eccbe3b1": "Se o acesso não for atualizado depois que você permitir, feche e reabra o m4code e tente importar novamente.",
   "e4955b221bd7c8ed": "Você atingiu o limite de perfis. Escolha um perfil existente para importar.",
   "85ad4f28189b521f": "De",
   "d61bde17529b8cf1": "Para",
@@ -15622,21 +15291,6 @@
     " está aberto, então os cookies dele ainda não podem ser lidos. Feche-o e continue."
   ],
   "33e46d95a6e43975": "Já fechei",
-  "8f8db2444cb4553b": [
-    "Permita que o m4code leia os cookies do ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "774a9d2809cc60c0": [
-    "Para importar cookies do ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ", o m4code precisa de Acesso Total ao Disco. Ative-o nas Configurações do Sistema e volte para concluir a importação. Você pode revogá-lo depois que a importação terminar."
-  ],
   "defcbc970d66a405": [
     "Importar do ",
     {
@@ -15686,7 +15340,6 @@
   "23c1cb8450787fa4": "Preparando as alterações…",
   "e5303c69b96c06dc": "Revisar alterações",
   "c2ab637b0bf64772": "Conectando ao seu desktop…",
-  "1d236c35b315c1da": "Reinicie o m4code para concluir a conexão do seu atalho.",
   "85474a0da7454f91": "Use o arquivo de configuração de atalhos do seu desktop. Um --config personalizado ou NIRI_CONFIG pode mudar o local dele.",
   "b62fb1454a000d47": "Use o arquivo de configuração de atalhos do seu desktop. No Omarchy, use seu próprio arquivo de bindings, não os padrões dele.",
   "1fea9b88e86bfcea": ["Backup: ", ["path"]],
@@ -15700,10 +15353,8 @@
   "256a718904049152": "Atalho",
   "8e69f303e7e62311": "Pressione seu atalho. Esc cancela.",
   "8ab8ef3dc5c9ccbe": "Só estas alterações serão salvas. Vamos manter um backup.",
-  "63b9a027f67fd9a8": "Permita que o m4code leia as configurações do seu desktop. Você revisa qualquer alteração aqui antes de salvar.",
   "0f3ce8b38a3b806f": "Solução de problemas",
   "b472a7b2482b54bf": "Arquivo de configuração",
-  "54f6ad59fd32bb4d": "O m4code também lê os arquivos incluídos por este arquivo.",
   "527020f2ae8b43af": [
     "Vinculado a ",
     {
@@ -15716,15 +15367,6 @@
   "e1fcc4b74faaae02": "Remover atalho…",
   "efa55bbb1d3aa45e": "Revisar alterações",
   "3e02b74615e20d82": "Configuração manual",
-  "a5b7d2190a9e41f8": [
-    "Desative a captura no m4code para pará-la. Remova o atalho de ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "para liberar as teclas."
-  ],
   "4bf700ad94c0c486": "Já adicionei o atalho",
   "cfbbe439fd61d6dd": "Conta do ChatGPT a conectar",
   "b0f535667fb1e651": "Reconectar o ChatGPT",
@@ -15733,7 +15375,6 @@
   "647aa17e2ff223b1": "Remover conexão",
   "182883a609f139c2": "Continuar com o ChatGPT",
   "6b9b6ebc5d641bc1": "Seu plano do ChatGPT está conectado",
-  "a05725faaeadd8da": "O uso elegível no m4code usa seu plano do ChatGPT. Gerencie o uso compartilhado e as configurações de créditos no ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -15748,12 +15389,20 @@
   "e2965944edd98775": "Não foi possível instalar o t3",
   "53d25c6a8148e181": "Não foi possível remover o t3",
   "c5e4d388ae5d901d": "Não foi possível adicionar o t3 ao PATH",
-  "6ffb30e8b23f6784": [
-    "Outro t3 em ",
+  "985671631c3dd1db": [
+    "Instalado no WSL (",
+    ["distro"],
+    ") em ",
     ["path"],
-    " roda primeiro em um novo terminal. Remova-o para usar o do m4code."
+    ". Abra um novo terminal do WSL para usá-lo."
   ],
-  "dea0ca732dd7049a": "Execute o CLI do m4code como `t3` em qualquer terminal.",
+  "b5de56eab5cea1d8": [
+    "Instalado no WSL (",
+    ["distro"],
+    ") em ",
+    ["path"],
+    ", que ainda não está no seu PATH. Adicione a pasta dele ao PATH para executar `t3`."
+  ],
   "497204e7b2dfae2d": ["Instalado em ", ["path"], ". Abra um novo terminal para usá-lo."],
   "08a21c563e58a6e1": [
     "Instalado em ",
@@ -15862,10 +15511,7 @@
   "73e395d4cb08ad28": "Instalando o Codex.",
   "2d911c334e9f2a0d": "Verificando o Codex.",
   "cbbe7293960a5d6f": ["Usando o Codex instalado · v", ["version"], "."],
-  "c9b3cc8c2f305b45": ["Gerenciado pelo m4code · v", ["version"], "."],
   "ce84e0c74d921247": "Usando o Codex instalado.",
-  "ed990342c0127b15": "Gerenciado pelo m4code.",
-  "ada3724531cd8202": "O m4code baixa e gerencia o Codex para você.",
   "66f98835467ce801": "Concluindo o login...",
   "222f13f4adfb81ed": ["Continue como ", ["email"], " na OpenAI."],
   "ba40572040ee5f0f": "Conclua o login no seu navegador.",
@@ -15886,7 +15532,6 @@
   "06356117a40f80ea": "Reconectar conta",
   "564d9e9e3de4ea8d": "Não foi possível ler o status da configuração do Codex. Reconecte e tente novamente.",
   "9a12ec418f919ea5": "Caminho do binário",
-  "dc88a3a2b9693dec": "Selecionado pelo m4code.",
   "5154ad8f04662671": "Caminho do binário do Codex",
   "3dade534f028d632": "Não foi possível ler o caminho do runtime",
   "9fe8ab688d5a67b8": "Caminho do CODEX_HOME",
@@ -15908,11 +15553,9 @@
     },
     "."
   ],
-  "60bd09383a58c8b8": "Se o login não voltar ao m4code, cole a URL da página final do localhost.",
   "90f46dbf8782cfde": "Conectar",
   "2c2103f711ffceb5": "Tente entrar pelo navegador",
   "f2400365e53495c3": "Outras formas de conectar",
-  "c3d97deb6ddc4a16": "Use o m4code para desktop para voltar automaticamente",
   "ee07cdc25d1562d0": "Atualizar o Codex",
   "c4e68ca143d1cb28": "Trocar de conta",
   "d356add77d113720": "Desconectar",
@@ -16018,7 +15661,6 @@
   "4b3ae2362abf9fda": "Backend do WSL",
   "40054beb65cb31c5": "(padrão)",
   "d239ed7c6e542da6": "Só WSL",
-  "de95a30549cbc6da": "Executa só o backend do WSL. O m4code reinicia quando isto muda.",
   "ba3bf51fa2a6ae22": "Executar só o WSL",
   "6a8d63ab52d247dd": "Usa o Tailscale Serve para expor este backend por uma URL HTTPS do MagicDNS.",
   "98d6a6eacdf5ff2b": "Ativar o Tailscale HTTPS",
@@ -16045,7 +15687,6 @@
   "a353886ba6693ab7": "Clientes autorizados",
   "320abbac2c297ca3": "Ativar o acesso à rede?",
   "e3f8e8aa11137a18": "Desativar o acesso à rede?",
-  "5062c0fd945333ad": "Permita que seus outros dispositivos se conectem ao m4code pela rede. Pareie os dispositivos para dar acesso a eles. O m4code será reiniciado.",
   "cbe80eca0e698d0a": "Reiniciar e ativar",
   "2628614d596fcd69": "Reiniciar e desativar",
   "a2d5eb6f5a1d67ea": "Desativar o WSL e voltar para o Windows?",
@@ -16054,12 +15695,7 @@
   "25514bc3306419ab": "Iniciar o backend do WSL",
   "05274816cd0b8669": "Executar só o backend do WSL?",
   "c3e67c8230a47a12": "Reativar o backend do Windows?",
-  "1aed44bcae42e0df": "O m4code será reiniciado no backend do Windows. As threads e os projetos abertos no WSL ficam seguros dentro da distro e voltam a ficar disponíveis quando você reativar o WSL.",
-  "2960bcda7af87f0f": "O backend do WSL vai parar. As threads e os projetos abertos no WSL ficam seguros dentro da distro, mas ficam indisponíveis no m4code até você reativar o WSL.",
-  "e313aae1e15ac776": "O m4code vai reiniciar o backend do WSL na nova distro. As sessões ainda em execução na distro atual serão interrompidas.",
   "bf5ef5a44a36a059": "Executar o backend do WSL junto com o do Windows ou parar o backend do Windows e usar só o WSL? Você pode mudar isso depois nas Configurações.",
-  "82973e330759ae23": "O m4code será reiniciado e vai iniciar só o backend do WSL. Seus projetos do lado do Windows ficarão inacessíveis até você desativar isso.",
-  "ffaf1b87812bdb8e": "O m4code será reiniciado e vai reativar o backend do Windows junto com o WSL.",
   "033c5775e5fb5b00": "Usar só o WSL",
   "c920939b5c6dd8af": "Executar os dois backends",
   "81c78109f4ae0e38": "Mudar para o Windows",
@@ -16089,10 +15725,8 @@
   "5efa21c55ba2ac54": "Esta conexão pode criar links de acesso, mas não pode ver os clientes autorizados.",
   "40335d08877bc746": "Aplicando…",
   "84fc63fcbcce915e": "Desativar o Tailscale HTTPS?",
-  "20bc94102d3c1882": "O m4code vai reiniciar o backend local sem o Tailscale Serve.",
   "336b538d6e55ed78": "Reiniciando…",
   "cd7ad8d91a063d09": "Configurar o Tailscale HTTPS?",
-  "1fea9231d7fbc192": "O m4code vai reiniciar o backend local com o Tailscale Serve ativado e pedir ao Tailscale para encaminhar o tráfego HTTPS para este backend.",
   "2a0148ea9068a814": "Porta HTTPS",
   "7f4f2ba57d3d1c76": "Informe uma porta de 1 a 65535.",
   "82af9c66caf2f40c": "Endpoint HTTPS",
@@ -16124,17 +15758,7 @@
   "60edca873aeab5aa": "Estes bancos de dados ainda retêm o espaço liberado pela limpeza do histórico. Execute o comando em cada máquina para recuperá-lo. Isso reinicia o serviço em segundo plano. Feche o app desktop antes se ele hospedar o ambiente.",
   "63e94f9165c2d8be": [["amount"], " em ", ["environment"]],
   "5e566004b35a229c": ["Recuperando ", ["amount"], " em ", ["environment"]],
-  "62717dddb8602f4c": [
-    "O m4code nessa máquina reinicia e volta em cerca de ",
-    ["minutes"],
-    " min."
-  ],
   "891e6a0042a5823d": ["Não foi possível recuperar espaço em ", ["environment"]],
-  "691c9c0f99b91367": [
-    "Reinicia o m4code nessa máquina. Ele ficará offline por cerca de ",
-    ["minutes"],
-    " min."
-  ],
   "127d03b4d22e1c7e": ["A última tentativa falhou: ", ["reason"]],
   "2b083cdcf213ce2f": "Recuperar",
   "32441d85d8403ba4": "Copiar comando",
@@ -16150,19 +15774,6 @@
       "v": "v"
     },
     "?"
-  ],
-  "51a7d0db98c8867a": [
-    "O m4code em ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " para, recria o banco de dados e inicia novamente. Ele ficará offline por cerca de ",
-    {
-      "i": 2,
-      "v": "v"
-    },
-    " min. Os agentes em execução param quando ele reiniciar."
   ],
   "c56b618d212bf018": "Reiniciar e recuperar",
   "2f712bd044f73b7d": "Verificando ambientes…",
@@ -16270,7 +15881,6 @@
   "e2ac02a6e1c73828": ["Falha ao enviar ", ["signal"], "."],
   "ce6972cd8f367f64": ["Não foi possível enviar ", ["signal"]],
   "ffdd21efa04271ce": "O processo já foi encerrado",
-  "6de02952098b03c7": "O processo não é filho do m4code Server. Ele pode já ter sido encerrado.",
   "ed33043f6024489c": "Conecte um ambiente para ver o diagnóstico.",
   "09dcfad3da6317c4": "Verificando acesso ao diagnóstico…",
   "3eb589386105b027": "Processos ativos",
@@ -16285,7 +15895,6 @@
   "d489f6ab9a0ef0cd": "Histórico de recursos",
   "2f19f17367b3ab23": "Atualizar histórico de recursos",
   "cb4cf9fd738f6d4d": "Tempo de CPU",
-  "c415ecb092ed36e9": "Tempo aproximado de CPU ativa do processo raiz do servidor m4code e seus descendentes na janela selecionada. Ele só cresce enquanto os processos amostrados usam CPU, e amostras antigas saem conforme a janela avança.",
   "683c45c1912cd9de": "Amostras",
   "c3b9d0afcb711282": "Amostras de processos mantidas em memória pelo servidor. O servidor só coleta amostras enquanto o diagnóstico está aberto, e isso é zerado quando o servidor reinicia.",
   "6fc1033f8bf7f4ed": "Intervalo",
@@ -16746,9 +16355,6 @@
   "82af8a0e0d14fc69": "URL de pesquisa personalizada",
   "31d7676b713825e4": "Use %s onde entram os termos de pesquisa.",
   "a34a786b38317a5a": "Informe uma URL http ou https que contenha %s. Até lá, as pesquisas usam o DuckDuckGo.",
-  "1a737a3c3871a4ab": "Clicar em um link de pull request o abre no m4code. Desative para abrir links de pull request como qualquer outro link, no seu host git.",
-  "4952ff96945b11ec": "Redefinir \"Abrir pull requests no m4code\" para o padrão",
-  "90ca4d31fad84eaa": "Abrir pull requests no m4code",
   "62017ef7b25bf4cd": "Configurações de dispositivo não salvas em todos os ambientes",
   "1fa14cc049b3d8bc": ["Não foi possível atualizar ", ["environments"], "."],
   "b54d5742ca89d371": "Atualizar",
@@ -16973,9 +16579,9 @@
   "7654e172ff3b2511": "Não foi possível remover o atalho de teclado",
   "f8c163a469780599": "O atalho de teclado não foi removido.",
   "0d1271defa812dae": "Abrir keybindings.json",
+  "7baeba88b961ec4c": "Configuração do ambiente inteiro. Selecione Todos os projetos para alterá-la.",
   "ba861fd9cbf4595e": "Conecte um ambiente para alterar os atalhos de teclado.",
   "d2579ef5c9a5da83": "Esta conexão pode ver os atalhos de teclado, mas não alterá-los.",
-  "5ac3ca18180e02eb": "O m4code ainda não reconhece esta condição. Ela pode ser salva, mas talvez não corresponda a menos que o runtime a forneça.",
   "be1f3ea0fa490562": "O atalho correspondente mais recente vence quando as duas condições se aplicam.",
   "bc73d7a0c9ccc021": "Corrija a expressão acima para continuar editando visualmente.",
   "7189314b73d9fe61": "Não atribuído",
@@ -16987,8 +16593,6 @@
   "67b629d0f2dcabdb": "Quando eu pedir",
   "7649181bd2173f19": "Automático",
   "a0027242afc82925": "Os agentes não enviam feedback para a equipe do T3.",
-  "9625f1bcb9c35686": "Quando você pede, os agentes mostram um breve relatório sobre o m4code e o enviam para a equipe do m4code se você aprovar.",
-  "1291115db9cc9309": "Os agentes também relatam por conta própria os problemas que encontram no m4code, como uma ferramenta do m4code que falhou.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Agrupa as threads da barra lateral em pastas de projeto. As threads fixadas ficam no topo, e Adiadas e Concluídas ficam abaixo das pastas.",
   "36cb362e5532a52c": "Desativar a barra lateral sem graça",
@@ -17002,7 +16606,6 @@
   "ce10c93218c1a0df": "Tinge um grupo de threads e suas threads com a cor do ícone do grupo.",
   "76d55f86413808ad": "Fundo com a cor do grupo",
   "0fe6e693462795bc": "beta grupo threads tom cor fundo destaque barra lateral tint colour background",
-  "c24a6e11d6f375b7": "Execute workflows de várias etapas a partir de arquivos na pasta workflows da pasta m4code deste servidor. Abra-os pela paleta de comandos. Enquanto estiver desativado, nada dessa pasta é executado; as execuções aguardam até que seja ativado novamente.",
   "1c1929d5704758d3": "Ambientes vinculados",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "Quantas execuções ignoradas cada workflow mantém no histórico. Execuções ignoradas mais antigas são excluídas; execuções que fizeram algo são sempre mantidas.",
@@ -17012,32 +16615,11 @@
   "8c876bf61f962449": "Mostra uma próxima mensagem prevista no editor vazio após um turno, nos provedores que oferecem suporte. Tab a usa na web e no desktop, Espaço no celular. Cada uma é uma requisição extra em cache no seu plano. Threads abertas podem precisar ser reiniciadas para aplicar uma mudança.",
   "ab8c13ed56c1c28b": "Sugerir próximo prompt",
   "bfe8496c33b2169d": "Compactação em segundo plano",
-  "d428e6ec95d3ff65": "Os agentes acessam servidores MCP HTTP pelo m4code, que faz o login neles e mantém o login fora da configuração do agente. Servidores conectados em outro lugar fazem login de novo aqui. Threads abertas mudam quando o agente reinicia.",
   "889c35cc22f62748": "Gateway MCP",
   "a9a30551ce8c448f": "Hosts de dispositivos Simlock",
-  "14a5f5561d19523b": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta m4code home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
   "eaa192350a5a77de": "Checkout rápido de worktree",
   "c883c4e2a030429c": "As máquinas selecionadas usam modos diferentes de feedback dos agentes.",
   "81db114dcfa23e26": "Feedback dos agentes",
-  "8dedbadbe0495e73": [
-    "Permite que o painel Dispositivo reserve simuladores e emuladores do seu próprio pool",
-    " ",
-    {
-      "t": "a",
-      "i": 1,
-      "c": "Simlock"
-    },
-    ",",
-    " ",
-    "adicionado em",
-    " ",
-    {
-      "t": "Link",
-      "i": 2,
-      "c": "Dispositivos"
-    },
-    ". Recurso alfa que pode mudar ou quebrar. O m4code nunca instala o Simlock."
-  ],
   "3836976622328d61": "O que os agentes daqui podem fazer lá",
   "b20c269e7ad96f42": "Um agente nunca recebe lá mais acesso do que o próprio modo dele aqui. Abaixo do acesso total, ele só pode alterar threads iniciadas por este vínculo, não as threads, projetos ou configurações daquela máquina.",
   "3aea27773d2ebc38": "Outro endereço…",
@@ -17123,7 +16705,6 @@
   "03860d65c4052ab5": "Verificando quais máquinas já estão vinculadas…",
   "6ae265d3fb660da8": "Não foi possível carregar os ambientes vinculados",
   "0b6c86f601844b68": "Nenhum ambiente vinculado",
-  "dc0da0134107619c": "Vincule outra máquina que rode o m4code, como uma VPS, para que os agentes daqui possam iniciar e conduzir threads lá.",
   "193ef0f7d070bed2": [["via"], " não conseguiu obter um código de pareamento de ", ["target"]],
   "bd3cdefd7c725f7f": "Informe o endereço e um código de pareamento dessa máquina.",
   "0e731b3862330fb5": "Não foi possível vincular o ambiente",
@@ -17154,11 +16735,6 @@
     " também termina se ele responder."
   ],
   "0c2beb684fd0c722": [["label"], " não respondeu"],
-  "f917e8e53dd74b79": [
-    "Revogue \"m4code · …\" em Compartilhamento e acesso de ",
-    ["label"],
-    " para encerrar a sessão lá também."
-  ],
   "135dc50eb50cd920": "Não foi possível esquecer o vínculo",
   "130e51beb6cf5aad": "Vincular um ambiente",
   "122c3e355699e69d": "Os agentes daqui poderão então iniciar threads lá, enviar mensagens e aguardá-las. Ele aparece em Clientes autorizados em Compartilhamento e acesso daquele ambiente, onde pode ser revogado.",
@@ -17175,25 +16751,19 @@
   "0437f14dc850d81d": ["Preferência de carga de ", ["environment"]],
   "a49a651079f9664d": "Novas threads em projetos compartilhados começam na máquina com mais CPU e memória livres, ponderado pela preferência de cada máquina.",
   "eee9cceb562f819c": "Não foi possível alterar esta configuração.",
-  "1ab989984526b433": "Executa agentes neste computador. Desative para usar o m4code só com ambientes remotos.",
   "6dae9abc78e31699": "Desativado. Os agentes só rodam em ambientes remotos.",
   "c876a52d35e9bda6": "Ambiente local",
   "98f22d2462790e6b": "Desativar o ambiente local?",
   "b0923967c1b81c03": "Ativar o ambiente local?",
-  "67f92d2a482fd982": "O m4code vai reiniciar sem executar um servidor neste computador. Agentes e terminais em execução aqui vão parar, e outros dispositivos não poderão mais se conectar a este computador. Seus projetos, histórico e ambientes remotos não são afetados.",
-  "c9bf35c25b96957c": "O m4code vai reiniciar e voltar a executar um servidor neste computador.",
   "ad4c0dc7cb149010": "Reiniciar e desativar",
   "6cf55bab5d92fa90": "Reiniciar e ativar",
   "46d479d1b152442f": [["server"], " salvo"],
   "d4a54e392cc7b9aa": [["server"], " adicionado"],
   "f59c4eab59b5c8dd": "Adicionar um servidor MCP",
   "d3262164682ff1f5": ["Editar ", ["server"]],
-  "890e66207903463e": ["Adicionar ", ["server"], " ao m4code"],
-  "5535f5b4c19811a3": "Como o m4code o acessa",
   "b9c4c7d3dfe7987e": "Registro do cliente",
   "e97d4e7821636f8b": "Salvo. Digite para substituir.",
   "29dd981bf838aad1": "Só se o cliente tiver um",
-  "48a5ba5e2211d96d": ["O m4code não mantém estas configurações: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Nome do cabeçalho",
   "1894118c5ac15892": "Nome da variável",
   "3bcdb4aa83c99ebf": "Valor",
@@ -17201,7 +16771,6 @@
   "9d81377ebcc1ad8c": ["Valor de ", ["name"]],
   "305dbd9eab931373": "Remover cabeçalho",
   "a8f1086a51ee475d": "Remover variável",
-  "643febd767383856": "Todo agente o recebe do m4code. A configuração do próprio agente continua como está.",
   "c6441dec648218e1": "Todo agente deste ambiente o recebe.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Argumentos, um por linha",
@@ -17221,15 +16790,12 @@
   "8bc4b2121710b2ea": "Registro do cliente",
   "5f35cdb6701a255d": "Automático",
   "503855211a14e0ae": "Manual",
-  "cc9533dc6f147b3a": "Use um cliente que você registrou no servidor, para servidores como os do Google que não deixam o m4code registrar um.",
-  "f9167eb1ecb2f156": "O m4code registra um cliente sozinho quando o servidor faz login com OAuth e permite isso.",
   "43c1f0f9ff920a00": "ID do cliente",
   "c684ff9c409fc8c0": "Segredo do cliente",
   "2645be659a9140fb": "Emissor, se não for o do servidor",
   "7cdd2d273988c65d": "Endpoint de token, se não estiver no endereço do emissor",
   "ef9d2fa913e924e7": "Este servidor MCP não existe mais.",
   "27b44316eab62b46": "Adicionar servidor",
-  "51e15806ec750dd7": "O m4code já tem um servidor com este nome.",
   "d5ae1220fef464ca": "Use letras minúsculas, dígitos, - e _, começando com uma letra.",
   "b8f689eb90bde889": "Digite o comando que inicia o servidor.",
   "5997d8db800cf069": "Digite a URL do servidor.",
@@ -17687,8 +17253,6 @@
   "f3208165e06efd92": "Mover para baixo",
   "b6ad307ba765d6f4": "Editar nome e opções",
   "082c6baa31baf1c7": "Remover modelo personalizado",
-  "f264b5fa3cd3a4e0": "Use o comando monolith ou o caminho para o arquivo .mjs. Requer Node.js 24 e Acesso total.",
-  "42a29915ea5df70e": "Pasta opcional com suas conexões, modelos e permissões do Monolith.",
   "6dd647ab5f06aad0": "Argumentos de inicialização",
   "1133859d617c8eea": "Caminho do CLAUDE_CONFIG_DIR",
   "edc61db5a86061b3": "Compactar automaticamente após",
@@ -17723,19 +17287,15 @@
   "99fa02dff9a66a37": "Executável neste ambiente. Para agentes do registro, substitui o executável da distribuição mantendo os argumentos e o ambiente dele.",
   "1bcc50cc8d8214f3": "ID opcional do método de autenticação ACP. Por padrão, o primeiro método gerenciado pelo agente é selecionado.",
   "cea6169a06d7fac8": "Caminho do binário fx. Todas as instâncias do fx nesta máquina compartilham o login do fx.",
-  "bb72394ad71da986": "Instale o DeepSeek Harness neste ambiente com npm install -g @deepseek-ai/dsh.",
-  "df8b7c4c5184ab30": "Deixe em branco para usar as credenciais salvas no DeepSeek Harness.",
   "49c842ce00271970": "Caminho do binário da CLI do Kiro.",
   "8c50f508a32ef536": "Caminho do binário do Muse Code neste ambiente. Entre com muse login nesse host.",
   "55c5e772a15a272b": "Caminho do binário do OpenCode.",
-  "45430dea71509930": "Deixe em branco para o m4code iniciar o servidor quando necessário.",
   "85ed7d87f9d82e97": "Armazenado separadamente no host.",
   "05100e67460b0231": "Caminho do binário do agente de código Pi.",
   "0cd1d572e8d4d0de": "Argumentos de CLI adicionais passados ao pi --mode rpc no início da sessão.",
   "5de5b5e2925cbf52": "Restrito a um repositório, projeto ou workspace. Crie-o nas configurações do Bitbucket desse item.",
   "9e5b039959e38eb3": "Com um token de API em vez de um token de acesso.",
   "6a1b4100eb1d93cb": "Acessa todos os repositórios que sua conta Atlassian acessa.",
-  "fa067df1e4efdbb9": "Criar uma chave de API",
   "f747f15315fb3022": "Criar um token de API",
   "733db4a56e82c7a4": "Um token do git.cafe, usado antes de CAFE_TOKEN e do cafe login, para que o GitCafe funcione sem login na CLI.",
   "cac6fd72a138de86": "ex.: --chrome",
@@ -17778,7 +17338,6 @@
   "e466d65f3252de93": ["Não foi possível atualizar o ", ["provider"]],
   "f3d22b20bb1626fd": "Não foi possível iniciar o comando de atualização do provedor.",
   "bf8dc75bfb03ff52": "Não foi possível atualizar a instância do provedor",
-  "64060f2367738296": "Este ambiente não suporta esta configuração. Atualize o m4code nele.",
   "169deb753849aaea": ["Remover a instância do provedor ", ["provider"], "?"],
   "c7cbf68c5346e288": "Não foi possível excluir a instância do provedor",
   "e2b388715f77b641": "Provedor excluído, mas os arquivos gerenciados permanecem",
@@ -17855,7 +17414,6 @@
   "e91d7f236678f00d": ["Roteamento de pull requests de ", ["environment"]],
   "ae4761ddc038b102": "As máquinas em que você confia aqui podem ler dados de PRs pelo acesso ao controle de versão umas das outras. Ative nas duas máquinas. \"Ler e agir\" pode usar permissões mais amplas que as da máquina dona delas. Isso vale só para este dispositivo.",
   "add9fe899cdbb545": "Conecte-se a este ambiente para renomeá-lo.",
-  "3c4eb387599cb412": "Atualize o m4code neste ambiente para renomeá-lo.",
   "d9b307729a2ddeaf": "Nome da máquina",
   "7a5b4572ef7aeae7": "Renomear ambiente",
   "5316e9d9a5da0eb9": [["value"], "s"],
@@ -17880,7 +17438,6 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Utilitário do Electron",
   "3cbac41eddac50a5": "Monitor",
-  "9958c24bea4d21e3": "Processo do m4code",
   "addc78bb457301d6": "Bytes de armazenamento",
   "dbcb24b060cb8669": "Bytes lógicos",
   "002cdca641ce0cb6": "Todos os bytes de E/S",
@@ -18014,7 +17571,6 @@
   "cd6fd6913adfa373": "Contagem",
   "4d05417a58dd4fc2": "Nenhuma E/S instrumentada do aplicativo foi registrada ainda.",
   "ca04162de1fbce83": "Atualizar snapshot de telemetria",
-  "a974dd723a832d4f": "Consumo do sistema m4code",
   "68adbf70a881158a": "Contadores nativos ao vivo do servidor, provedores, terminais, processos do desktop e do próprio monitor.",
   "d8aa38c63052c605": "Tentar o monitor novamente",
   "1486685f8451aff4": "Estado do host",
@@ -18031,7 +17587,6 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Bytes lógicos por operação",
-  "1b4fa7ba42320760": "Os contadores nativos identificam qual processo está lendo ou gravando. Estes contadores no nível do aplicativo identificam operações conhecidas do m4code para que picos de processos possam ser correlacionados com caminhos específicos de persistência e log.",
   "7df42b68a7c35187": ["Reconectando: ", ["error"]],
   "03c0131f9b8891fe": ["Falha na conexão: ", ["error"]],
   "217b8df0fc8e3f8c": "A API da área de transferência não está disponível ao copiar a URL do MCP.",
@@ -18054,7 +17609,6 @@
       }
     ]
   ],
-  "f70a165d53f38510": ["servidor ", ["label"]],
   "7c16da895b8f6c2a": "Atualizar",
   "b0c86b3130480d20": ["Desligar ", ["label"]],
   "84cc62623bcaa084": ["Ligar ", ["label"]],
@@ -18179,7 +17733,6 @@
   "4f24fa4f183c947d": "Intervalo inválido",
   "20ff7cde5d7004c3": "Informe um intervalo de pelo menos um minuto.",
   "5e234c337a1af33b": "\"Uma vez\" não está disponível aqui",
-  "812fe4745c3d817b": "Este ambiente roda uma versão antiga do m4code. Atualize-o para agendar uma tarefa única ou escolha outro agendamento.",
   "99799e968e7056d2": "O caminho do checkout é obrigatório",
   "cab08d42617e77cc": "Informe o caminho do checkout em que executar.",
   "e9cb2528597b7ea5": "Não foi possível salvar a tarefa agendada",
@@ -18320,16 +17873,8 @@
   "64f4418aeb64d5dc": "Adicione uma conta do 1Password e escolha-a como origem de uma variável de provedor.",
   "89f807b5e63060fe": "Alternar visibilidade da conta",
   "c65abbd37077ac5b": ["Provedor sem suporte (", ["kind"], ")"],
-  "5f48b5e7589a168c": [
-    "Atualize o m4code em ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " para gerenciar os provedores de segredos dele."
-  ],
   "13d4f258e93f1dc1": "Conecte um ambiente para gerenciar os provedores de segredos de onde as variáveis de provedor dele leem.",
-  "88466f5a03be2419": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
+  "613ad09677b05c45": "Configuração do ambiente inteiro. Selecione Todos os projetos para alterá-la.",
   "086f5a6d6476d383": [
     "Remover ",
     {
@@ -18483,6 +18028,7 @@
   "8093a166374c3111": "Animações dos painéis",
   "4289aa2fe13992f5": "Idioma",
   "3ac964c639e5b2de": "Formato de horário",
+  "652e3e4292197762": "Só quando uma thread precisar de você",
   "6a994710fa6038b8": "Notificações no app",
   "34e6a30e96e3a25c": "Agrupamento de projetos",
   "c1ad7ceaf68ebad5": "Ordem dos projetos",
@@ -18495,9 +18041,7 @@
   "d5110e041bd41b25": "Opções de adiamento",
   "ce4c1599719b5fd0": "Quebra de linha",
   "50ae4184e50fc9f0": "Contexto do editor de mensagens",
-  "38c8edd4a004bf3e": "Posição da lista de threads",
   "5b0e2687bc15a535": "Linhas de thread da barra lateral",
-  "6599b1e09cad2bc5": "Mostrar detalhes da thread por padrão",
   "7ab7e47220db2448": "Estado padrão dos arquivos no diff",
   "705185649eb930eb": "Alterações de espaço em branco no diff",
   "086390aaf8ac8864": "Mostrar skills no menu de barra",
@@ -18657,13 +18201,12 @@
   ],
   "f21837892a7c1322": "Veja seus agentes, importe projetos e configure seu celular.",
   "4caaafb5bd6e5556": "Jurídico",
-  "617d89a0bfd3f719": "Como tratamos seus dados, incluindo os dados de uso do produto pseudonimizados que o m4code coleta.",
   "839480a750be0623": ["Como tratamos seus dados. ", ["telemetryOff"]],
-  "0e64f41cb2a1221a": "Avisos de dependências, recursos e ferramentas opcionais usados pelo m4code.",
   "e39a57514be028e9": "Revisar",
   "7c0512387c3a42ea": "Estável",
   "3476687eaa175b32": "Nightly",
   "0dde92a0e2d0258a": "Mais recente",
+  "80a5a5cada75eaa6": "Aprovações, perguntas e falhas. Turnos concluídos ficam em silêncio.",
   "cbf6a6bbc17e75e1": "Mostra um aviso quando outra thread termina, falha ou precisa de uma resposta ou aprovação enquanto o app está em foco.",
   "83ca942c7163904f": "Combina repositórios correspondentes entre ambientes.",
   "609da998ca13521e": "Ordem dos projetos no seletor da barra lateral e na paleta de comandos.",
@@ -19022,7 +18565,6 @@
   "7c4ba57761477cff": "Não foi possível permitir a captura de texto do app",
   "f39eb68f8fe1edc6": "Não foi possível verificar este atalho.",
   "33de3826e1268c6a": "Pressione seu atalho. Esc cancela.",
-  "6d4e56d27541ac0d": ["O m4code já usa este atalho para \"", ["command"], "\"."],
   "eb34ce091b425e55": "Verificando atalho…",
   "8babdbdd84de9c84": "Pronto para salvar.",
   "3f6cbae9912730a2": "Tente um atalho como Ctrl+Shift+2.",
@@ -19061,7 +18603,6 @@
   "2d192f49e02b8859": "Acesso",
   "17c269657b2c23a1": "Atalho",
   "1815b62081d354ef": "Instalar a extensão",
-  "accb1346bce417c6": "A extensão m4code para GNOME permite capturar outras janelas e trazê-las para o seu rascunho. Saia da sessão uma vez após instalar.",
   "08a52827eb121ee5": "Extensão instalada",
   "82803d4b15897dd5": "Salve seu trabalho e depois saia e entre novamente na sessão. Sua configuração estará esperando aqui.",
   "7fa9827113b721e0": "Atualizar a extensão",
@@ -19069,13 +18610,11 @@
   "c0b46f14d6e28750": "Permitir extensões do GNOME",
   "18d968335ebca0e2": "Abra o GNOME Extensions, ative as extensões e verifique novamente.",
   "9f3f07294dea7d56": "Ativar a extensão",
-  "075e661727f4f661": "Ative o m4code SnapShots para começar a capturar janelas.",
   "a89203266254bb69": "A captura está pronta",
   "f9e09253d998c3a3": "Agora, escolha seu atalho.",
   "76a265aaea458a65": "A captura automática não está disponível",
   "a34017c7bb90d72b": "Use Tirar snapshot na paleta de comandos para escolher uma janela.",
   "9368ba432b822921": "Não foi possível configurar a extensão",
-  "b3adb0326f2635e9": "Verifique o m4code SnapShots no GNOME Extensions e tente novamente.",
   "b330a212b79494e3": "Vamos tentar de novo",
   "b2ade4e31e35e148": "Não foi possível verificar os snapshots. Tente novamente para continuar.",
   "40ad1b4baf743921": "Verificar acesso à captura",
@@ -19084,7 +18623,6 @@
   "0cc7fef8947a1735": "Tente reinstalar o assistente de captura e verifique novamente.",
   "09b4a36d585552d2": "Atualizar o assistente de captura",
   "b360e6afc4560223": "Permitir snapshots",
-  "ac489f9b7f6bef0c": "O assistente de captura do m4code permite capturar outros apps e voltar ao seu rascunho. Ele vem incluído no m4code.",
   "1c17416799e52ded": "Escolher uma janela a cada vez",
   "83c414f0c86928ae": "Seu desktop não suporta captura automática. Em vez disso, você escolherá a janela a capturar.",
   "f23678ed61f02362": "Seu desktop pode pedir permissão na primeira captura.",
@@ -19115,7 +18653,6 @@
   "065d4e8c98bf7fd1": "Reinstalar assistente",
   "96f626130ea0ccc5": "A captura precisa de atenção. Volte para verificar o acesso.",
   "435b1ca4e061c17d": "Não foi possível concluir esta etapa. Tente novamente ou veja Avançado para obter ajuda.",
-  "4ffd108f43cb832a": "Incluído no m4code. Não é preciso baixar nada.",
   "e67452f247cc5272": "Desativar extensão",
   "199401965e68b97b": "Remover assistente de captura",
   "1da20f6040c60f86": [
@@ -19542,7 +19079,6 @@
   "4d6851557ad60082": "Alterações sem commit",
   "768b9a26068535b1": "Arquivos rastreados editados",
   "80efb3b748eec039": [["counts"], " em todas as máquinas"],
-  "7d9c519a01114e09": "Pasta onde os novos worktrees são criados, em qualquer unidade, como D:\\worktrees ou ~/worktrees. Os worktrees existentes ficam onde estão. Deixe vazio para usar a pasta m4code home.",
   "d8db23c37e3b4683": "Redefinir o local dos worktrees para o padrão",
   "06488e13efb35ebc": "Local dos worktrees",
   "95e2dbc011342486": ["Diminuir ", ["label"]],
@@ -19933,7 +19469,6 @@
   "2d5c2ae988aab0e2": "Esse arquivo de tema é inválido.",
   "e0dba26c06830eb7": "Escolher arquivos",
   "7a0519cb192a9918": "Lendo…",
-  "14046bfecc0be4ec": "Solte arquivos .json do m4code ou do VS Code",
   "d9b33fc9ec6e71e5": "Adicionar um tema",
   "bd980445dcea2bc1": "ou importe um arquivo",
   "00980f2deaad3a4c": "JSON do tema",
@@ -20075,10 +19610,8 @@
   "7f29049c25857579": ["Você saiu de ", ["server"]],
   "50c4ca8304c74866": ["Não foi possível remover ", ["server"]],
   "e63d54d19bfab6c5": [["server"], " removido"],
-  "043ca7a7709b5519": ["Remover ", ["server"], " do m4code"],
   "3945df5ce3096fc9": ["Sair de ", ["server"]],
   "ca1bdac0c5379462": ["Verificar ", ["server"], " de novo"],
-  "d5756b4e8aa1eda4": ["Reativar ", ["server"], " para os agentes no m4code"],
   "68175de4e6df4d1d": ["Remover ", ["server"], "?"],
   "88159ef0732ea254": [
     [
@@ -20094,14 +19627,9 @@
   "30a9a76e5bc07697": ["Falha ao iniciar em ", ["provider"]],
   "ed16b7112186fcee": "Encontrados nos seus agentes",
   "ac0e43322ffe0fa7": "Mostrar servidores de",
-  "cc3062876b8f2400": "Já está no m4code.",
-  "03f5f4642067e365": "Usa SSE, que o m4code não suporta.",
   "62f675cebd956a18": "Desativado",
-  "367762389193d9b0": "Desativado nas configurações. O m4code ainda mantém o login.",
   "0462bb0803bc46c8": "Local",
-  "8b16ad379583baed": "Roda nesta máquina. O m4code ainda mantém o login.",
   "4fb23f60717d69d3": "HTTP simples",
-  "77a33bbe4ffe17ae": "HTTP sem criptografia para outra máquina; o m4code não envia login para ele. O m4code ainda mantém o login.",
   "eb18941d08cbd941": "Inacessível",
   "56f2dbd498ad43c7": "Não foi possível acessá-lo para verificar se pede login.",
   "6e26e63dc5feafca": "Usa cabeçalhos",
@@ -20111,7 +19639,6 @@
   "9eac33b5dfe37339": "Não precisa de login. Todo agente o recebe.",
   "c81395b5770debd2": "Não precisa de login. Todo agente deste projeto o recebe.",
   "df44fd2648fe2216": "Roda nesta máquina; os agentes o iniciam por conta própria.",
-  "bc95fed2227b897c": "HTTP sem criptografia para outra máquina; o m4code não envia login para ele.",
   "87f474254f5564fe": "Desativado nas configurações.",
   "d7bf7c4fdd617190": "Verificando seus servidores MCP…",
   "0b5843cf39b250c2": "Não foi possível verificar seus servidores MCP",
@@ -20120,16 +19647,7 @@
   "dd2e77252c30ab9d": "Nenhum servidor MCP configurado neste ambiente.",
   "d2186474e9a34805": "Servidor",
   "e0f1789c4964d62c": "Endereço ou comando",
-  "27e7ad8e58037a82": "O Gateway MCP está desativado, então você não pode fazer login aqui.",
-  "19eb5d33bba23381": "O Gateway MCP está desativado, então os agentes não usam estes logins.",
-  "412211be51fc42c1": "O Gateway MCP está desativado. Ative-o em Labs para usar logins aqui.",
   "96a93da2b0cbb58c": "Abrir Labs",
-  "1513719fec2eab1c": "Conectado",
-  "09699211838572a5": "Precisa de login",
-  "4cfc9c05b5b568d7": "Outros servidores",
-  "8260089536070660": "Os agentes no m4code deixarão de carregar este servidor. A configuração original será mantida. Você pode reativá-lo em “Encontrados nos seus agentes”.",
-  "1d7a85b1b13a9b51": "O m4code encerra a sessão, a menos que outra configuração a utilize.",
-  "72eb715cc8caa3a7": "Os agentes deixam de recebê-lo do m4code.",
   "ce3e67b64d87bb9c": "Saindo…",
   "7d15dc75ec276b91": "Lendo as configurações dos seus agentes…",
   "14f96c8b70800339": "Não foi possível ler as configurações dos seus agentes",
@@ -20138,9 +19656,7 @@
   "3a47c1420ef44a91": "Todos os agentes",
   "e9f4c03a60bb16e0": "Origem",
   "1c5d25b5c3efcf91": "Transporte SSE",
-  "2c0dc637a6fa65b0": "Adicionado",
   "3b7f35692d960ae2": "Não suportado",
-  "f1a275bdf413515a": "Adicionar",
   "fcb3d30a4941a9ff": "Redefinir a fonte da interface para o padrão",
   "cd06083d34011f56": "Tudo fora dos blocos de código e do terminal.",
   "aba2a272447af3df": "Tamanho da fonte da interface",
@@ -20182,7 +19698,6 @@
   ],
   "203b0c7de6b8a59b": ["Mudar para ", ["label"], "?"],
   "b12bea69716ccd10": "As atualizações deste app estão desativadas aqui, então reinstale-o você mesmo para mudar.",
-  "392f1d2464cb6dcc": "Se o m4code não abrir novamente depois de reiniciar, abra-o de novo.",
   "af1ffbe630449b72": ["Mudar para ", ["label"]],
   "3f2a49a89d19f97d": [
     "Mudar para ",
@@ -20367,21 +19882,6 @@
   "111dbc8f88feacff": "Nenhum idioma corresponde.",
   "003aa9115365f752": "Ordenar por",
   "736406a96ddadcd8": "Só baixados",
-  "87df4b72d98456fc": [
-    "Não recomendamos gerenciar várias contas ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " no m4code.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Mais informações"
-    }
-  ],
-  "dcdeaa7d1f2e4f8f": "Alertas do sistema quando uma thread termina, falha ou precisa de uma resposta ou aprovação. Vale para este dispositivo enquanto o m4code está aberto.",
   "0b5ab0399461fdbd": "Usar existente",
   "790951b4fc82052f": "Testar modelo",
   "a3eda37e8d337ebb": "Diga uma frase. A limpeza é ignorada, então você vê exatamente o que o modelo ouviu.",
@@ -20466,7 +19966,6 @@
   "d0e96f3fe761fab8": "Endpoint de API personalizado",
   "8666717172688da8": "Verificando o status do provedor",
   "e855a298a345f695": "Aguardando o servidor informar os detalhes de instalação e autenticação.",
-  "0566d6dbc2c5091e": "Este provedor está instalado, mas desativado para novas sessões no m4code.",
   "0e32cc7d63961210": "Não encontrado",
   "f07b905ec4f8c3cb": "CLI não detectado no PATH.",
   "08edaeb8f59af541": ["Não autenticado · ", ["method"]],
@@ -20517,14 +20016,12 @@
   "12036a935185b94f": "Conecte um ambiente para salvar esta configuração.",
   "a13bf104e9658b64": "Conecte os checkouts selecionados ou atualize os ambientes deles para redefinir esta substituição.",
   "ccbf9b85953438d9": "Conecte os ambientes para redefinir estas substituições.",
-  "64eada4241bec21a": "Esta configuração não existe mais na versão do m4code que este ambiente executa.",
   "bb07d11abf370eed": "Detalhes da política de segundo plano",
   "0a8e9faa011e7f80": ["Redefinir ", ["title"], " para o padrão"],
   "c0b6755ebd063022": "Redefinir a substituição para o padrão",
   "e84e6c201ab89df1": "Redefinir para o valor herdado",
   "ee3a7b625ec7399d": "Esta conexão não tem permissão para alterar configurações no ambiente principal.",
   "68449937bfdab97c": "Reconecte o ambiente selecionado para alterar esta configuração.",
-  "2e31de228d8d4aa6": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
   "ef28651b439c7ef2": "Salvo neste dispositivo. Selecione Todos os projetos para alterar.",
   "4bec371d2bc40155": "Misto entre os ambientes selecionados",
   "3e5dfaef8d5cc08a": "Substituído neste projeto",
@@ -20582,9 +20079,7 @@
   "621bd3cfb98d4ac9": "vermelho verde azul laranja adições exclusões alterações contagens paleta daltonismo",
   "a85e5014889a9732": "largo largura total coluna layout mensagens editor de mensagens monitor",
   "43641551d79f7e37": "largo largura total em linha página renderizar gráfico painel artefato centralizado",
-  "8c85c2856bf41555": "abrir fechar ocultar painel cartão automaticamente",
   "817c75fd131771b6": "personalizar mostrar ocultar painel cartão ambiente editor scripts branch pull request git alterações servidores automações linhagem uso limites 5 horas semanal cota tokens janela de contexto",
-  "6a788f5421242a01": "barra lateral esquerda direita lado layout mover",
   "b5c67211f1634ede": "personalizar layout barra lateral thread linha cartão branch worktree ambiente máquina projeto pull request issues terminais agentes ocultar mover",
   "a9c3ac6e1ee4a822": "esforço de raciocínio pensamento barras gráfico palavra rótulo nível editor de mensagens",
   "d588ba32a73e7116": "latex tex katex equações fórmulas markdown",
@@ -20641,6 +20136,7 @@
   "6481013eafb34fdb": "pull request inatividade conclusão automática merge fechar barra lateral",
   "f1c5283ef348ebb4": "thread tempo limite atividade barra lateral",
   "06fc34ffaa476b64": "notificação som alerta conclusão resposta aprovação desktop",
+  "0aa70bdc67e51816": "notificação som silêncio conclusão concluído aprovação resposta falha",
   "e53926e46882fb86": "notificação aviso pop-up conclusão resposta aprovação falha",
   "5ac8ffe5a0115823": "idioma localidade tradução inglês english deutsch alemão español espanhol français francês português portuguese brasil brasileiro chinês 中文 japonês 日本語 coreano 한국어 russo русский sueco swedish svenska sprache idioma langue 语言 言語 언어 язык",
   "c07429ef849c64c3": "horário relógio localidade sistema navegador so 12 horas 24 horas",
@@ -20721,7 +20217,6 @@
   "c20dc0afc7217fec": "pull automático branch padrão checkout atual fast forward upstream",
   "28245cf117e2dba3": "Método de merge padrão",
   "05687ad16a38bd2d": "pull request merge mesclar squash rebase último selecionado",
-  "bd042484ab3e9895": "linear jira plane issues rastreador equipe chave api conectar vincular projeto",
   "c3b53d05717c10dd": "Controle de versão",
   "21eb8942d936fa12": "Intervalo do git fetch",
   "ae890328c0aa7f00": "automático remoto branch atualização em segundo plano credenciais chaves de segurança segundos desativado",
@@ -20819,7 +20314,6 @@
   "5d79960ab601b701": "Escolher atalho",
   "2fbd421139ce3c29": "Voltar",
   "c4828c33d09ed09c": "Avançar",
-  "d19c64021d7ade7d": "Início do m4code",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -20837,7 +20331,6 @@
   "559c03ba240f117f": "O servidor deste computador ainda não está conectado",
   "4f9941ad8ed5c541": "Tente novamente quando ele se conectar.",
   "9a31dcf7a4717ebd": ["Não foi possível adicionar \"", ["name"], "\""],
-  "df7c7e148c7adc2d": "O m4code não conseguiu ler o caminho da pasta.",
   "975137f883225ea8": "Só pastas podem ser adicionadas como projetos",
   "b1334089f58d4000": "Solte arquivos em uma thread para anexá-los.",
   "ba96aa0a018ba351": "Solte pastas para adicionar projetos",
@@ -20845,22 +20338,20 @@
   "c153f5c952ec25fd": [["count"], " máquinas precisam de atenção"],
   "dbf65348c52b51c2": [["count"], " máquinas estão com pouca memória"],
   "a7bebb258ce00a08": [["count"], " máquinas estão quase sem espaço em disco"],
+  "5941295d99a5750d": ["Espera por E/S de disco em ", ["count"], " máquinas"],
   "363c45212a7c270b": [["count"], " máquinas estão sobrecarregadas"],
   "a5f1381358ff85c4": "Pouca memória",
   "17cd422cc04c96ad": [["name"], " está com pouca memória"],
   "73c1c19ec2b2398d": "Quase sem espaço em disco",
   "ac73cf5a2fe2e009": [["name"], " está quase sem espaço em disco"],
+  "761dcc4ab9495a43": "Espera por E/S de disco",
+  "7a223883fd320bba": ["Espera por E/S de disco em ", ["name"]],
   "d931ea4a823c5243": "Máquina sobrecarregada",
   "20de429f218cecde": [["name"], " está sobrecarregado"],
   "cc68f10e6c5a1150": "Os agentes ficam esperando enquanto o sistema libera memória, então podem parar de responder. Parar o maior agente ajuda os demais.",
   "86bfd4007360f1b2": "Os agentes falham quando o disco enche. Remova os worktrees de que você não precisa mais.",
-  "a87eac5a064f2fbe": [
-    "Restam ",
-    ["free"],
-    " onde o m4code guarda seus dados e worktrees. Os agentes falham quando ele enche. Remova os worktrees de que você não precisa mais."
-  ],
-  "79c1175191d93fb9": "O trabalho espera por uma CPU livre a maior parte do tempo, então agentes e builds ficam lentos.",
-  "a6932d527b6e3772": "O trabalho espera por leituras e gravações no disco a maior parte do tempo, então os agentes ficam lentos.",
+  "a2ef71d438eccb33": "Algumas tarefas aguardam uma CPU livre.",
+  "17fa2f20e4ca5c3f": "Algumas tarefas aguardam a conclusão de leituras ou gravações em disco.",
   "3bcac46e6636e88c": [
     [
       "count",
@@ -21038,11 +20529,6 @@
   "f2b9f0ec0a0cdd88": "Não foi possível iniciar o download da atualização",
   "090e7070ddac5217": "Verificando atualizações…",
   "8c7ca771b5379228": "Não foi possível atualizar tudo",
-  "ea8841c744f273ab": [
-    "Atualize o m4code manualmente para a versão ",
-    ["version"],
-    " nesta máquina."
-  ],
   "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
   "27800417c1db21cd": "Notas da versão da atualização",
   "9dd53d8800e2c835": "Build Intel no Apple Silicon",
@@ -21162,7 +20648,6 @@
   "3d9a2f6b9c114039": "Provedores",
   "f4baf8deafbb227d": "Ignorado",
   "f938bb483eb3d189": "reinicia por último",
-  "4f063980df918e37": "atualize o m4code nessa máquina",
   "4a537961b4c9ed6d": "não conectado",
   "b65827a0bb2842d9": "precisa de atualização manual",
   "034c3b83bc55849a": ["no canal ", ["channel"]],
@@ -21434,13 +20919,6 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Não voltou após ", ["minutes"], " minutos"],
   "2d7f09fb99b5c4a9": "A atualização não foi aplicada",
-  "23011274d75be5ca": [
-    "O m4code ainda está na ",
-    ["current"],
-    ". Instale a ",
-    ["version"],
-    " novamente pelo botão de atualização."
-  ],
   "9e415f0ae5ad30e1": "Atualização do provedor interrompida",
   "aed147971ae54e39": "Falha ao copiar",
   "6f1987ad33d55517": ["Saturação e brilho de ", ["label"]],
@@ -21467,13 +20945,11 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", etapa ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", etapa ", ["number"]],
   "8d802467f2a7f93b": "Mostrar o uso dos agentes?",
-  "1df4550f63eae96e": "O m4code lê isso de cada agente em todo o sistema. Escolha quais agentes permitir.",
   "d0eb90f0a42166b7": "Não permitir",
   "c23c1f8ee3808edb": "Permitir",
   "bdce0ad68690fdc1": "Lê o histórico de sessões e o login para associar os limites à sua conta e consultar na Anthropic seus créditos de redefinição.",
   "693a46777fff9c2c": "Lê o banco de dados de uso e a chave do Go para consultar na OpenCode seus limites do Go.",
   "642b2fc0473884a4": "Lê o histórico de conversas e o login para consultar no Google seus limites.",
-  "a832aa9e524d689e": "Consulta no Grok Build o uso da sua conta com a chave de API que você deu ao m4code.",
   "dd05e52097323d6a": "Lê o histórico de sessões.",
   "7c9ec5cf59c9dbda": "Acima do ritmo: consumindo mais rápido do que a janela passa",
   "5c8b7faca2aff2b3": "No ritmo da janela",
@@ -21544,7 +21020,6 @@
       "v": "v"
     }
   ],
-  "47f51516360649c2": "O m4code não consegue mostrar os limites das conexões do ChatGPT. Veja seu uso no ChatGPT ou use um login de assinatura do Codex CLI para ver os limites aqui.",
   "8bd6f07136317c8f": "Nenhum provedor nos ambientes selecionados informa limites de assinatura.",
   "d57eef71f53204b9": "Custo",
   "794c799ae95f95cd": "Sem preço",
@@ -21644,6 +21119,7 @@
       }
     ]
   ],
+  "6595ad358d877e28": "Filtrar ambientes",
   "05df841368f3c7ec": "Alguns ambientes não conseguiram informar o uso",
   "d66fb5526257009b": "Verificando…",
   "9e0cde6ba449c59f": "Pronto",
@@ -22192,7 +21668,6 @@
   "16f1a3f1b6ae2035": "Esta thread não existe mais.",
   "4963c6955bddfb92": "Carregando a thread…",
   "11dd359b78813cb2": "Trilha de navegação de workflows",
-  "f8a7d293be5984fb": "Ambiente",
   "1cc2901cea59419c": "Como mostrar workflows",
   "5a91caa9e89d9378": "Definições",
   "97c2f81dfd3f97c7": "Os workflows estão desativados",
@@ -22393,11 +21868,7 @@
   "b71568956ab7ff02": ["Fixar ", ["label"]],
   "4b3c32488aeb6888": ["A sessão deste dispositivo em ", ["host"], " expirou"],
   "4f999b756625e3c9": ["O acesso deste dispositivo a ", ["host"], " foi revogado"],
-  "49e832debb4fb3f7": ["O m4code em ", ["host"], " não recebeu o login deste dispositivo"],
-  "f52e80be43a5e81f": ["O m4code em ", ["host"], " rejeitou a prova de login deste dispositivo"],
   "99764ff16fb386f2": ["Este dispositivo não tem permissão para acessar ", ["host"]],
-  "4c13c1254ab852c3": ["O m4code em ", ["host"], " não aceitou este dispositivo"],
-  "ce5284a77d20882d": ["O m4code em ", ["host"], " não respondeu"],
   "296de0abdaad2844": [
     "A sessão deste dispositivo em ",
     ["host"],
@@ -22436,7 +21907,6 @@
   "3db2fe8775c0c11c": "A sessão do ambiente foi revogada.",
   "dfed99393c514126": "Esta sessão do ambiente expirou. Atualize a página ou pareie este dispositivo novamente.",
   "e86e515f1ecc08b7": "Esta sessão do ambiente foi revogada. Pareie este dispositivo novamente para restaurar o acesso.",
-  "bd9d6bf601f76bfb": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o m4code.",
   "34bb5bc6948a02bf": [
     "Não foi possível carregar a atividade ",
     [
@@ -22469,6 +21939,9 @@
   "dad537d19fd2b20d": [["free"], " livres de ", ["total"]],
   "5e392fe6184a9cfd": [["percent"], "% usado"],
   "41301931ddd142c7": [["used"], " de ", ["total"], " usados, ", ["free"], " livres"],
+  "1e8399e4f616e26d": "E/S de disco",
+  "e8b1eff0331c7115": "Espera alta",
+  "4c87b38125336ea7": "Espera moderada",
   "8c4d63afc3ec27fc": "Pouco espaço em disco",
   "efe351f7ec99eea8": "Não foi possível ler esta resposta.",
   "15dd6ee655517763": "Não foi possível retomar a leitura.",
@@ -22583,7 +22056,6 @@
   "a7ed9f047a895afc": "Pular blocos de código ao ler",
   "c4bc14284dfb850e": "Prévia",
   "327315889483ee44": "Reproduz uma amostra curta com o provedor de voz selecionado.",
-  "8a2a38c753e87c65": "Este é o m4code. A resposta do seu agente está pronta para ser lida em voz alta.",
   "95be9183d2878d55": "Parar prévia",
   "92d17671e6a4dff8": "Reproduzir prévia",
   "3b7e02db063aee0c": [
@@ -22732,8 +22204,6 @@
   "99cddd640ca89e9f": "Ative-o para vincular sem um código de pareamento.",
   "36f90da0385c22bf": ["Conectando a ", ["target"], "…"],
   "9a0dec0467a9d35e": ["Não foi possível conectar a ", ["target"], "."],
-  "50a46a2db4c4432b": [["target"], " não está online no m4code."],
-  "3c3fcfd872a84db6": "Inicie o m4code lá e reconecte para vincular sem um código de pareamento.",
   "fa895ba7c209a3e5": [
     "Sua sessão em ",
     {
@@ -22880,7 +22350,6 @@
     ]
   ],
   "c9dfe145a351c5d0": "Widget da Tela de Início",
-  "eeacc39dd6a75537": "Widgets da Tela de Início não são compatíveis com esta plataforma. A próxima versão do app m4code para celular poderá adicionar este widget.",
   "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
   "6bfbb7478e35f0f6": "dicionário",
   "08af79b31299d04c": [
@@ -22901,8 +22370,771 @@
     }
   ],
   "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
+  "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
   "215ec8bfe5df602c": "Ainda inserindo as instruções da habilidade nesta mensagem.",
   "3f03e263cdc77407": "Envie novamente quando elas aparecerem no rascunho.",
+  "1774ab1bf4f8947d": "Largura de painel compartilhada",
+  "0a29678f5952bd2d": "direito lateral painel diff alterações navegador redimensionar tamanho cada todas threads",
+  "b782e83d7a9d58a7": "Usa uma única largura do painel direito em todas as threads. Quando desativado, cada thread mantém sua própria largura.",
+  "73002d07c97d5cdf": "Redefinir a largura de painel compartilhada para o padrão",
+  "7617d40445b3d64c": "Usar a mesma largura do painel direito em todas as threads",
+  "ecc1823f3b7b99dc": ["Conta do ", ["label"], " para ", ["owner"], " em ", ["host"]],
+  "371d90deafc56de4": ["Conta do ", ["label"], " para ", ["repository"], " em ", ["host"]],
+  "54603e12d94d2b7d": ["Conta do ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Conta do ", ["label"]],
+  "639231705b9eebf8": "O login escolhido não está mais conectado, então a conta padrão é usada.",
+  "cdea84304882e4b6": [
+    "O login usado para ler e escrever pull requests em ",
+    ["repository"],
+    ". Padrão segue o proprietário ",
+    ["owner"],
+    " nas configurações de Controle de versão."
+  ],
+  "a21254b9f28477f8": ["Conta do ", ["label"], " para ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Padrão (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Padrão",
+  "9074ac3bf0bf490a": [
+    "Este login não está mais conectado, então ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " usa a conta padrão."
+  ],
+  "4e1b110c75783939": "Remover substituição",
+  "8c55d525001ecbb6": "Proprietários de repositórios",
+  "4e15e440ba9dc3f5": "Repositórios",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " está definido no servidor, então substitui esta escolha até ser removido."
+  ],
+  "aaa9c9ba42349d8f": ["Remover substituição de ", ["name"]],
+  "a53fb5c2c4ea1862": "Conta padrão",
+  "db7510b9fd01d062": "Substituições",
+  "4b0d04596075e4c8": "Todos os repositórios usam a conta padrão. Adicione uma substituição para usar outro login em um proprietário ou repositório.",
+  "1c62629150f90c20": "Todos os repositórios deste proprietário",
+  "d474542c17ada902": "Adicionar substituição",
+  "8077d6efcae6cf94": "Carregando issues",
+  "cd87cdd348f8dc82": "Não foi possível carregar as issues",
+  "8d152cc8a5489b5d": "Valor",
+  "9f42ea1a264a99bd": [
+    "Aberta ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "dd64ea6549b72a54": [
+    "Fechada ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "0ae5631a48a3f69f": [
+    "Atualizado ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "6788f89a9d8b676d": [
+    "perguntou ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "82db057fe2984d62": [
+    "respondido ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "87b26e723e2264c4": [
+    "por você, ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "f1acf6250b2122a1": [
+    "por ",
+    ["who"],
+    ", ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "0423fedc1a75d222": [
+    ["workflow"],
+    " · iniciado ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["há ", ["count"], "h"],
+        "minutes": ["há ", ["count"], "min"],
+        "now": "agora mesmo",
+        "other": ["há ", ["count"], "d"]
+      }
+    ]
+  ],
+  "945d51eefb352167": "Um convidado enviou uma mensagem para esta thread. Revise-a antes de adiar a thread.",
+  "1e7db752035af50b": "Esta thread ainda está iniciando um turno. Tente novamente quando ela estiver em execução.",
+  "13928ac4199e27ce": [["organization"], " gerencia as atualizações do m4code."],
+  "ae66332a24f53cf5": [
+    ["organization"],
+    " gerencia as atualizações do m4code. Só é possível instalar versões estáveis."
+  ],
+  "9859d0a9a302b045": [
+    "Prepara o contexto enquanto o agente trabalha com ",
+    ["providers"],
+    ". No ",
+    ["openCode"],
+    ", as alterações entram em vigor na próxima vez que o m4code iniciar o servidor. Nos testes com o Codex, as pausas caíram de 7–8 segundos para cerca de 20 ms. O Codex requer compactação remota v2 e aplica as alterações no próximo turno."
+  ],
+  "55ae2644456b4d00": "Dê ao m4code Acesso Total ao Disco em Ajustes do Sistema → Privacidade e Segurança e tente novamente.",
+  "a377ca7b792b1265": "O macOS pode incluir os agentes locais e suas ferramentas no uso de memória do m4code.",
+  "169768e9c091ef6e": [
+    "Os agentes locais e suas ferramentas usam cerca de ",
+    ["usage"],
+    ". O macOS pode incluir essa memória no total do m4code."
+  ],
+  "5b023158fd48c3b9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Escreveu ", ["count"], " relatório de feedback do m4code"],
+        "other": ["Escreveu ", ["count"], " relatórios de feedback do m4code"]
+      }
+    ]
+  ],
+  "a66e826354819346": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou escrever ", ["count"], " relatório de feedback do m4code"],
+        "other": ["Tentou escrever ", ["count"], " relatórios de feedback do m4code"]
+      }
+    ]
+  ],
+  "ffd7e6dde19c896a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pesquisou ferramentas do m4code ", ["count"], " vez"],
+        "other": ["Pesquisou ferramentas do m4code ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "4e3e4f7e2ade352b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou pesquisar ferramentas do m4code ", ["count"], " vez"],
+        "other": ["Tentou pesquisar ferramentas do m4code ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "80fa8fc9f4563094": [
+    "Este cliente exige um servidor mais recente. Atualize o m4code em ",
+    ["host"],
+    " para se conectar."
+  ],
+  "04a56fb1891423fd": [["host"], " usa uma versão antiga do m4code"],
+  "0d966bff909fe55e": ["O m4code em ", ["host"], " enviou uma resposta inesperada"],
+  "19c4b0db578da765": "Conecte este dispositivo à internet. O m4code se reconecta sozinho.",
+  "48974a54fbd0b8b2": ["Atualize o m4code em ", ["host"], "."],
+  "3a5d142e58b1f8f9": "Reinicie o m4code neste dispositivo.",
+  "3ac3b8284ca1b832": ["Verifique se o m4code está em execução em ", ["host"], "."],
+  "8e4104420962630c": ["m4code em ", ["host"]],
+  "2a2874648a6e9d2d": [
+    "Este endereço agora executa outra instalação do m4code (",
+    ["actual"],
+    ", não ",
+    ["expected"],
+    "). Remova esta conexão e adicione-a novamente."
+  ],
+  "c37292fb85a667a4": ["O m4code em ", ["host"], " estava ocupado demais para responder."],
+  "61d975773ba250ed": [
+    "Atualize o m4code em ",
+    ["host"],
+    " manualmente; ele não consegue se atualizar sozinho."
+  ],
+  "3f9c269b78a1c62c": [["host"], " não voltou em uma versão compatível do m4code."],
+  "02683ad8023a5463": "O servidor m4code deste ambiente escolhe as versões das ferramentas de dispositivo para si e para seus hosts SSH. Atualize esse servidor para receber versões mais novas; atualizar só o navegador ou o app móvel não atualiza um servidor remoto.",
+  "0b09bc46b88344cf": [
+    "Conectado como ",
+    ["account"],
+    " · nenhum projeto vinculado ainda. Vincule um a um projeto do Plane para listar as issues dele."
+  ],
+  "b6aa3f27cc520d79": "Essas threads e as threads arquivadas são excluídas do m4code. As sessões do provedor são mantidas.",
+  "08f3d04f1df63076": "As threads arquivadas são excluídas do m4code. As sessões do provedor são mantidas.",
+  "9ff44e8f12b0b88e": "Ferramentas do m4code",
+  "f4d08400697886a6": "O acesso total ignora as aprovações, mas o agente ainda para em algumas verificações de segurança próprias que nenhuma configuração ignora, como uma exclusão cujo caminho ele não consegue verificar. O m4code não consegue desativá-las, então confira a solicitação e aprove se for o que você espera.",
+  "7497f3d835569bbe": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Criou threads do m4code",
+        "declined": "Recusou-se a criar threads do m4code",
+        "failed": "Falha ao criar threads do m4code",
+        "inProgress": "Criando threads do m4code",
+        "other": "Criando threads do m4code",
+        "stopped": "Parou de criar threads do m4code"
+      }
+    ]
+  ],
+  "29842bd0bf07a334": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Iniciou uma thread do m4code",
+        "declined": "Recusou-se a iniciar uma thread do m4code",
+        "failed": "Falha ao iniciar uma thread do m4code",
+        "inProgress": "Iniciando uma thread do m4code",
+        "other": "Iniciando uma thread do m4code",
+        "stopped": "Parou de iniciar uma thread do m4code"
+      }
+    ]
+  ],
+  "e7b2172e670e1960": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Listou threads do m4code",
+        "declined": "Recusou-se a listar threads do m4code",
+        "failed": "Falha ao listar threads do m4code",
+        "inProgress": "Listando threads do m4code",
+        "other": "Listando threads do m4code",
+        "stopped": "Parou de listar threads do m4code"
+      }
+    ]
+  ],
+  "dd57e5a84bd61a7a": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Leu uma thread do m4code",
+        "declined": "Recusou-se a ler uma thread do m4code",
+        "failed": "Falha ao ler uma thread do m4code",
+        "inProgress": "Lendo uma thread do m4code",
+        "other": "Lendo uma thread do m4code",
+        "stopped": "Parou de ler uma thread do m4code"
+      }
+    ]
+  ],
+  "a021d93e88e36145": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Enviou para uma thread do m4code",
+        "declined": "Recusou-se a enviar para uma thread do m4code",
+        "failed": "Falha ao enviar para uma thread do m4code",
+        "inProgress": "Enviando para uma thread do m4code",
+        "other": "Enviando para uma thread do m4code",
+        "stopped": "Parou de enviar para uma thread do m4code"
+      }
+    ]
+  ],
+  "e9ef3556ab682482": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Aguardou uma thread do m4code",
+        "declined": "Recusou-se a aguardar uma thread do m4code",
+        "failed": "Falha ao aguardar uma thread do m4code",
+        "inProgress": "Aguardando uma thread do m4code",
+        "other": "Aguardando uma thread do m4code",
+        "stopped": "Parou de aguardar uma thread do m4code"
+      }
+    ]
+  ],
+  "08b60d174895b60b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pediu a interrupção de uma thread do m4code",
+        "declined": "Recusou-se a interromper uma thread do m4code",
+        "failed": "Falha ao interromper uma thread do m4code",
+        "inProgress": "Interrompendo uma thread do m4code",
+        "other": "Interrompendo uma thread do m4code",
+        "stopped": "Parou de interromper uma thread do m4code"
+      }
+    ]
+  ],
+  "cce725d4661927bb": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Atualizou os metadados da thread do m4code",
+        "declined": "Recusou-se a atualizar os metadados da thread do m4code",
+        "failed": "Falha ao atualizar os metadados da thread do m4code",
+        "inProgress": "Atualizando os metadados da thread do m4code",
+        "other": "Atualizando os metadados da thread do m4code",
+        "stopped": "Parou de atualizar os metadados da thread do m4code"
+      }
+    ]
+  ],
+  "edc39ac2213d369d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Escreveu feedback do m4code",
+        "declined": "Recusou-se a escrever feedback do m4code",
+        "failed": "Falha ao escrever feedback do m4code",
+        "inProgress": "Escrevendo feedback do m4code",
+        "other": "Escrevendo feedback do m4code",
+        "stopped": "Parou de escrever feedback do m4code"
+      }
+    ]
+  ],
+  "ecfd581e23ab3a11": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pesquisou ferramentas do m4code",
+        "declined": "Recusou-se a pesquisar ferramentas do m4code",
+        "failed": "Falha ao pesquisar ferramentas do m4code",
+        "inProgress": "Pesquisando ferramentas do m4code",
+        "other": "Pesquisando ferramentas do m4code",
+        "stopped": "Parou de pesquisar ferramentas do m4code"
+      }
+    ]
+  ],
+  "ea4f8fa5dfd41478": [
+    "Este prompt tem mais de ",
+    ["maxLength"],
+    " caracteres, então o m4code não o abriu."
+  ],
+  "b2a7405e77841f8f": "Este prompt tinha apenas caracteres ocultos e pode ser malicioso. O m4code não o abriu.",
+  "86d07d74333bde0d": "Este link aponta para um pull request que o m4code não consegue ler.",
+  "0ca180219e537db6": "Este link aponta para um repositório que o m4code não consegue ler.",
+  "82fb54e35ccc1aa9": [
+    "Depois que você parar, ",
+    ["environment"],
+    " envia a gravação para o OpenRouter. O OpenRouter escolhe quem executa seu modelo. O m4code solicita retenção zero de dados; sua conta do OpenRouter pode permitir retenção por segurança."
+  ],
+  "44f2ba278e67e2e6": "Criar threads do m4code",
+  "eba707afc939c5ea": "Iniciar uma thread do m4code",
+  "7841ecf0e1d67cea": "Listar threads do m4code",
+  "62135615e27e5363": "Ler uma thread do m4code",
+  "e23e34a4cafdf6fb": "Enviar para uma thread do m4code",
+  "d9d27b133fec2de6": "Aguardar uma thread do m4code",
+  "fee79a218653aec9": "Interromper uma thread do m4code",
+  "518d5f5926c0320e": "Atualizar os metadados da thread do m4code",
+  "a81214a0e7cbc800": "Versões incompatíveis. Tente sincronizar o cliente e o servidor na mesma versão do m4code.",
+  "21de13ad7599d5e5": "Atualize o servidor do m4code deste ambiente para usar chats paralelos.",
+  "2ff93890f92a2b6b": "Um agente investiga um problema do m4code e ajuda a abrir uma issue",
+  "c819167d003f9319": "Usar o m4code em outro app (MCP)",
+  "601e38dbadead506": "Ambiente do m4code",
+  "28e38576e1db7378": "Isso ajuda muito o m4code a crescer.",
+  "609183da00f36931": "Está gostando do m4code?",
+  "cf22e2cbbce1eb6e": "Seus agentes rodam no seu computador. Inicie o m4code nele primeiro.",
+  "029588d481e2cf1d": "As pré-visualizações no navegador só estão disponíveis no app para desktop do m4code.",
+  "778c286ddb9ac75b": [
+    "Atualizar os apps para desktop do m4code em ",
+    ["servers"],
+    "? Eles serão fechados e reabertos nessas máquinas."
+  ],
+  "2e956e2b5fa9f3ea": [
+    "Atualizar o app para desktop do m4code que executa ",
+    ["serverLabel"],
+    "? Ele será fechado e reaberto nessa máquina."
+  ],
+  "bd37979857a446c3": "Este Mac tem Apple Silicon, mas o m4code ainda está rodando a versão Intel pelo Rosetta. Baixe a atualização disponível para mudar para a versão nativa para Apple Silicon.",
+  "375765e1421b20e0": "Este Mac tem Apple Silicon, mas o m4code ainda está rodando a versão Intel pelo Rosetta. Reinicie para instalar a versão para Apple Silicon baixada.",
+  "98b3aacde7d2b964": "Este Mac tem Apple Silicon, mas o m4code ainda está rodando a versão Intel pelo Rosetta. A próxima atualização do app vai substituí-la pela versão nativa para Apple Silicon.",
+  "e3836b8dd2f65a09": [
+    "Instalar a atualização ",
+    ["version"],
+    " e reiniciar o m4code?\n\nAs tarefas em execução serão interrompidas. Verifique se está tudo pronto antes de continuar."
+  ],
+  "7c953b7f12c8e6c1": "Instalar a atualização e reiniciar o m4code?\n\nAs tarefas em execução serão interrompidas. Verifique se está tudo pronto antes de continuar.",
+  "099a0c53b91c0e72": [
+    ["label"],
+    " roda o m4code ",
+    ["serverVersion"],
+    ", mas este desktop está na versão ",
+    ["appVersion"],
+    ", e aquele servidor não conseguiu aceitar o pareamento. Reinicie o servidor m4code em ",
+    ["label"],
+    " para que ele rode a ",
+    ["appVersion"],
+    " e tente novamente."
+  ],
+  "4c1171caafcf483a": "O m4code não conseguiu adicionar o projeto.",
+  "910111d10830fdc0": "O m4code não conseguiu abrir uma nova thread.",
+  "7a6debaf7d66770c": "Abra o m4code no app para desktop para usar a pré-visualização no app.",
+  "018cbe0c78714b7a": [
+    "Obtenha um em Usar o m4code em outro app (MCP), Configurações → Compartilhamento ou com",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "t3 auth pairing create"
+    },
+    " nesta máquina."
+  ],
+  "f5844f438d3cc799": ["Desativar ", ["server"], " para os agentes no m4code"],
+  "06763c5050feceac": "Servidores das configurações dos seus agentes. Adicionar um copia para o m4code sem alterar os arquivos deles.",
+  "3260375569715a96": [["server"], " precisa de login no m4code"],
+  "eb9e7215b4300bd4": "Enviado pelo m4code",
+  "978fa1170fbdd411": "Atualize o servidor do m4code deste ambiente para navegar pelos pull requests.",
+  "66eebd3702382f77": "Atualize o servidor do m4code deste ambiente para navegar pelas issues.",
+  "dfeec67508e827c4": "O agente lê os logs e o código-fonte do m4code aqui e pergunta antes de aplicar uma correção ou publicar qualquer coisa.",
+  "80f02063598b388c": "servidor",
+  "d8dbcc301f3855af": [
+    "Informe a senha ou o código de verificação exigido por",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    },
+    ". O m4code repassa sua resposta ao processo SSH local e a mantém na memória para reutilizar com este host. O m4code não a grava no disco."
+  ],
+  "8507281841253c2f": "O m4code não conseguiu confirmar este workspace.",
+  "2c65438030a013b4": [
+    "O m4code coleta dados de uso do produto pseudonimizados para melhorar o app. Para recusar, consulte a",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "política de privacidade"
+    },
+    "."
+  ],
+  "57a19c7fbbc0a621": [
+    "O m4code pode ler seu histórico de sessões do ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " para encontrar as pastas em que você trabalhou e seus remotos git."
+  ],
+  "9a40c77491525260": "A pré-visualização só está disponível no app para desktop do m4code.",
+  "ec940ea4ff288328": "Esta aba está aberta no app para desktop do m4code.",
+  "285f3d5df1d955d6": "Ela abre no m4code se você estiver conectado à máquina em que ela roda.",
+  "723d579389b4f994": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          "O m4code removeu ",
+          ["count"],
+          " caractere oculto. Leia o prompt antes de enviá-lo."
+        ],
+        "other": [
+          "O m4code removeu ",
+          ["count"],
+          " caracteres ocultos. Leia o prompt antes de enviá-lo."
+        ]
+      }
+    ]
+  ],
+  "8bcf92e517a28080": "Obter o m4code",
+  "f8db952381228a8f": "Esta máquina não pode clonar a partir de um link. Atualize o m4code nela ou clone o repositório pela paleta de comandos.",
+  "4b8da9221414da1c": "Atualize seus servidores do m4code para navegar pelos pull requests.",
+  "d24c7508f0ede0df": "Retome conversas do próprio agente como threads do m4code.",
+  "e0c4fc8cc786e4a7": "Esquerda",
+  "7bbf1c541e32aeda": "Direita",
+  "2d2c845e0de7a66f": "Mostra o painel ao lado do chat quando há espaço. Cada thread lembra se você abriu ou fechou o painel.",
+  "2a6b46e04d053393": "Restaurar a visibilidade padrão dos detalhes da thread",
+  "8b8240e41e0285ac": "Escolha em qual lado da janela exibir a barra lateral de threads.",
+  "4aab53619b3d71c4": "Redefinir a posição da lista de threads para o padrão",
+  "d7afc369bc913c73": "Esquerda (padrão)",
+  "c11eb5caefe35643": "O acesso ainda é necessário. Se você acabou de permitir, feche e reabra o m4code e tente importar novamente.",
+  "c1f64cc7eccbe3b1": "Se o acesso não for atualizado depois que você permitir, feche e reabra o m4code e tente importar novamente.",
+  "8f8db2444cb4553b": [
+    "Permita que o m4code leia os cookies do ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "774a9d2809cc60c0": [
+    "Para importar cookies do ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", o m4code precisa de Acesso Total ao Disco. Ative-o nas Configurações do Sistema e volte para concluir a importação. Você pode revogá-lo depois que a importação terminar."
+  ],
+  "1d236c35b315c1da": "Reinicie o m4code para concluir a conexão do seu atalho.",
+  "63b9a027f67fd9a8": "Permita que o m4code leia as configurações do seu desktop. Você revisa qualquer alteração aqui antes de salvar.",
+  "54f6ad59fd32bb4d": "O m4code também lê os arquivos incluídos por este arquivo.",
+  "a5b7d2190a9e41f8": [
+    "Desative a captura no m4code para pará-la. Remova o atalho de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    "para liberar as teclas."
+  ],
+  "a05725faaeadd8da": "O uso elegível no m4code usa seu plano do ChatGPT. Gerencie o uso compartilhado e as configurações de créditos no ChatGPT.",
+  "6ffb30e8b23f6784": [
+    "Outro t3 em ",
+    ["path"],
+    " roda primeiro em um novo terminal. Remova-o para usar o do m4code."
+  ],
+  "4091826103f3c7c1": ["Run m4code's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
+  "dea0ca732dd7049a": "Execute o CLI do m4code como `t3` em qualquer terminal.",
+  "c9b3cc8c2f305b45": ["Gerenciado pelo m4code · v", ["version"], "."],
+  "ed990342c0127b15": "Gerenciado pelo m4code.",
+  "ada3724531cd8202": "O m4code baixa e gerencia o Codex para você.",
+  "dc88a3a2b9693dec": "Selecionado pelo m4code.",
+  "60bd09383a58c8b8": "Se o login não voltar ao m4code, cole a URL da página final do localhost.",
+  "c3d97deb6ddc4a16": "Use o m4code para desktop para voltar automaticamente",
+  "de95a30549cbc6da": "Executa só o backend do WSL. O m4code reinicia quando isto muda.",
+  "5062c0fd945333ad": "Permita que seus outros dispositivos se conectem ao m4code pela rede. Pareie os dispositivos para dar acesso a eles. O m4code será reiniciado.",
+  "1aed44bcae42e0df": "O m4code será reiniciado no backend do Windows. As threads e os projetos abertos no WSL ficam seguros dentro da distro e voltam a ficar disponíveis quando você reativar o WSL.",
+  "2960bcda7af87f0f": "O backend do WSL vai parar. As threads e os projetos abertos no WSL ficam seguros dentro da distro, mas ficam indisponíveis no m4code até você reativar o WSL.",
+  "e313aae1e15ac776": "O m4code vai reiniciar o backend do WSL na nova distro. As sessões ainda em execução na distro atual serão interrompidas.",
+  "82973e330759ae23": "O m4code será reiniciado e vai iniciar só o backend do WSL. Seus projetos do lado do Windows ficarão inacessíveis até você desativar isso.",
+  "ffaf1b87812bdb8e": "O m4code será reiniciado e vai reativar o backend do Windows junto com o WSL.",
+  "20bc94102d3c1882": "O m4code vai reiniciar o backend local sem o Tailscale Serve.",
+  "1fea9231d7fbc192": "O m4code vai reiniciar o backend local com o Tailscale Serve ativado e pedir ao Tailscale para encaminhar o tráfego HTTPS para este backend.",
+  "62717dddb8602f4c": [
+    "O m4code nessa máquina reinicia e volta em cerca de ",
+    ["minutes"],
+    " min."
+  ],
+  "691c9c0f99b91367": [
+    "Reinicia o m4code nessa máquina. Ele ficará offline por cerca de ",
+    ["minutes"],
+    " min."
+  ],
+  "51a7d0db98c8867a": [
+    "O m4code em ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " para, recria o banco de dados e inicia novamente. Ele ficará offline por cerca de ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " min. Os agentes em execução param quando ele reiniciar."
+  ],
+  "6de02952098b03c7": "O processo não é filho do m4code Server. Ele pode já ter sido encerrado.",
+  "c415ecb092ed36e9": "Tempo aproximado de CPU ativa do processo raiz do servidor m4code e seus descendentes na janela selecionada. Ele só cresce enquanto os processos amostrados usam CPU, e amostras antigas saem conforme a janela avança.",
+  "1a737a3c3871a4ab": "Clicar em um link de pull request o abre no m4code. Desative para abrir links de pull request como qualquer outro link, no seu host git.",
+  "4952ff96945b11ec": "Redefinir \"Abrir pull requests no m4code\" para o padrão",
+  "90ca4d31fad84eaa": "Abrir pull requests no m4code",
+  "5ac3ca18180e02eb": "O m4code ainda não reconhece esta condição. Ela pode ser salva, mas talvez não corresponda a menos que o runtime a forneça.",
+  "9625f1bcb9c35686": "Quando você pede, os agentes mostram um breve relatório sobre o m4code e o enviam para a equipe do m4code se você aprovar.",
+  "e87184c1991ed3b4": "Agents also report m4code problems they hit on their own, such as a T3 tool that failed.",
+  "c24a6e11d6f375b7": "Execute workflows de várias etapas a partir de arquivos na pasta workflows da pasta m4code deste servidor. Abra-os pela paleta de comandos. Enquanto estiver desativado, nada dessa pasta é executado; as execuções aguardam até que seja ativado novamente.",
+  "d428e6ec95d3ff65": "Os agentes acessam servidores MCP HTTP pelo m4code, que faz o login neles e mantém o login fora da configuração do agente. Servidores conectados em outro lugar fazem login de novo aqui. Threads abertas mudam quando o agente reinicia.",
+  "14a5f5561d19523b": "No Mac, clona novos worktrees a partir de um checkout em cache na pasta m4code home em vez de gravar cada arquivo. Usa o checkout normal do Git quando não consegue. Desativar exclui o cache.",
+  "8dedbadbe0495e73": [
+    "Permite que o painel Dispositivo reserve simuladores e emuladores do seu próprio pool",
+    " ",
+    {
+      "t": "a",
+      "i": 1,
+      "c": "Simlock"
+    },
+    ",",
+    " ",
+    "adicionado em",
+    " ",
+    {
+      "t": "Link",
+      "i": 2,
+      "c": "Dispositivos"
+    },
+    ". Recurso alfa que pode mudar ou quebrar. O m4code nunca instala o Simlock."
+  ],
+  "dc0da0134107619c": "Vincule outra máquina que rode o m4code, como uma VPS, para que os agentes daqui possam iniciar e conduzir threads lá.",
+  "f917e8e53dd74b79": [
+    "Revogue \"m4code · …\" em Compartilhamento e acesso de ",
+    ["label"],
+    " para encerrar a sessão lá também."
+  ],
+  "1ab989984526b433": "Executa agentes neste computador. Desative para usar o m4code só com ambientes remotos.",
+  "67f92d2a482fd982": "O m4code vai reiniciar sem executar um servidor neste computador. Agentes e terminais em execução aqui vão parar, e outros dispositivos não poderão mais se conectar a este computador. Seus projetos, histórico e ambientes remotos não são afetados.",
+  "c9bf35c25b96957c": "O m4code vai reiniciar e voltar a executar um servidor neste computador.",
+  "890e66207903463e": ["Adicionar ", ["server"], " ao m4code"],
+  "5535f5b4c19811a3": "Como o m4code o acessa",
+  "48a5ba5e2211d96d": ["O m4code não mantém estas configurações: ", ["settings"], "."],
+  "643febd767383856": "Todo agente o recebe do m4code. A configuração do próprio agente continua como está.",
+  "cc9533dc6f147b3a": "Use um cliente que você registrou no servidor, para servidores como os do Google que não deixam o m4code registrar um.",
+  "f9167eb1ecb2f156": "O m4code registra um cliente sozinho quando o servidor faz login com OAuth e permite isso.",
+  "51e15806ec750dd7": "O m4code já tem um servidor com este nome.",
+  "f264b5fa3cd3a4e0": "Use o comando monolith ou o caminho para o arquivo .mjs. Requer Node.js 24 e Acesso total.",
+  "42a29915ea5df70e": "Pasta opcional com suas conexões, modelos e permissões do Monolith.",
+  "bb72394ad71da986": "Instale o DeepSeek Harness neste ambiente com npm install -g @deepseek-ai/dsh.",
+  "df8b7c4c5184ab30": "Deixe em branco para usar as credenciais salvas no DeepSeek Harness.",
+  "45430dea71509930": "Deixe em branco para o m4code iniciar o servidor quando necessário.",
+  "fa067df1e4efdbb9": "Criar uma chave de API",
+  "64060f2367738296": "Este ambiente não suporta esta configuração. Atualize o m4code nele.",
+  "3c4eb387599cb412": "Atualize o m4code neste ambiente para renomeá-lo.",
+  "9958c24bea4d21e3": "Processo do m4code",
+  "a974dd723a832d4f": "Consumo do sistema m4code",
+  "1b4fa7ba42320760": "Os contadores nativos identificam qual processo está lendo ou gravando. Estes contadores no nível do aplicativo identificam operações conhecidas do m4code para que picos de processos possam ser correlacionados com caminhos específicos de persistência e log.",
+  "f70a165d53f38510": ["servidor ", ["label"]],
+  "812fe4745c3d817b": "Este ambiente roda uma versão antiga do m4code. Atualize-o para agendar uma tarefa única ou escolha outro agendamento.",
+  "5f48b5e7589a168c": [
+    "Atualize o m4code em ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " para gerenciar os provedores de segredos dele."
+  ],
+  "38c8edd4a004bf3e": "Posição da lista de threads",
+  "6599b1e09cad2bc5": "Mostrar detalhes da thread por padrão",
+  "617d89a0bfd3f719": "Como tratamos seus dados, incluindo os dados de uso do produto pseudonimizados que o m4code coleta.",
+  "0e64f41cb2a1221a": "Avisos de dependências, recursos e ferramentas opcionais usados pelo m4code.",
+  "6d4e56d27541ac0d": ["O m4code já usa este atalho para \"", ["command"], "\"."],
+  "accb1346bce417c6": "A extensão m4code para GNOME permite capturar outras janelas e trazê-las para o seu rascunho. Saia da sessão uma vez após instalar.",
+  "075e661727f4f661": "Ative o m4code SnapShots para começar a capturar janelas.",
+  "b3adb0326f2635e9": "Verifique o m4code SnapShots no GNOME Extensions e tente novamente.",
+  "ac489f9b7f6bef0c": "O assistente de captura do m4code permite capturar outros apps e voltar ao seu rascunho. Ele vem incluído no m4code.",
+  "4ffd108f43cb832a": "Incluído no m4code. Não é preciso baixar nada.",
+  "7d9c519a01114e09": "Pasta onde os novos worktrees são criados, em qualquer unidade, como D:\\worktrees ou ~/worktrees. Os worktrees existentes ficam onde estão. Deixe vazio para usar a pasta m4code home.",
+  "14046bfecc0be4ec": "Solte arquivos .json do m4code ou do VS Code",
+  "043ca7a7709b5519": ["Remover ", ["server"], " do m4code"],
+  "d5756b4e8aa1eda4": ["Reativar ", ["server"], " para os agentes no m4code"],
+  "cc3062876b8f2400": "Já está no m4code.",
+  "03f5f4642067e365": "Usa SSE, que o m4code não suporta.",
+  "367762389193d9b0": "Desativado nas configurações. O m4code ainda mantém o login.",
+  "8b16ad379583baed": "Roda nesta máquina. O m4code ainda mantém o login.",
+  "77a33bbe4ffe17ae": "HTTP sem criptografia para outra máquina; o m4code não envia login para ele. O m4code ainda mantém o login.",
+  "bc95fed2227b897c": "HTTP sem criptografia para outra máquina; o m4code não envia login para ele.",
+  "8260089536070660": "Os agentes no m4code deixarão de carregar este servidor. A configuração original será mantida. Você pode reativá-lo em “Encontrados nos seus agentes”.",
+  "1d7a85b1b13a9b51": "O m4code encerra a sessão, a menos que outra configuração a utilize.",
+  "72eb715cc8caa3a7": "Os agentes deixam de recebê-lo do m4code.",
+  "2c0dc637a6fa65b0": "Adicionado",
+  "f1a275bdf413515a": "Adicionar",
+  "392f1d2464cb6dcc": "Se o m4code não abrir novamente depois de reiniciar, abra-o de novo.",
+  "87df4b72d98456fc": [
+    "Não recomendamos gerenciar várias contas ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " no m4code.",
+    " ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "Mais informações"
+    }
+  ],
+  "dcdeaa7d1f2e4f8f": "Alertas do sistema quando uma thread termina, falha ou precisa de uma resposta ou aprovação. Vale para este dispositivo enquanto o m4code está aberto.",
+  "0566d6dbc2c5091e": "Este provedor está instalado, mas desativado para novas sessões no m4code.",
+  "64eada4241bec21a": "Esta configuração não existe mais na versão do m4code que este ambiente executa.",
+  "8c85c2856bf41555": "abrir fechar ocultar painel cartão automaticamente",
+  "6a788f5421242a01": "barra lateral esquerda direita lado layout mover",
+  "bd042484ab3e9895": "linear jira plane issues rastreador equipe chave api conectar vincular projeto",
+  "d19c64021d7ade7d": "Início do m4code",
+  "df7c7e148c7adc2d": "O m4code não conseguiu ler o caminho da pasta.",
+  "a87eac5a064f2fbe": [
+    "Restam ",
+    ["free"],
+    " onde o m4code guarda seus dados e worktrees. Os agentes falham quando ele enche. Remova os worktrees de que você não precisa mais."
+  ],
+  "ea8841c744f273ab": [
+    "Atualize o m4code manualmente para a versão ",
+    ["version"],
+    " nesta máquina."
+  ],
+  "4f063980df918e37": "atualize o m4code nessa máquina",
+  "23011274d75be5ca": [
+    "O m4code ainda está na ",
+    ["current"],
+    ". Instale a ",
+    ["version"],
+    " novamente pelo botão de atualização."
+  ],
+  "1df4550f63eae96e": "O m4code lê isso de cada agente em todo o sistema. Escolha quais agentes permitir.",
+  "a832aa9e524d689e": "Consulta no Grok Build o uso da sua conta com a chave de API que você deu ao m4code.",
+  "47f51516360649c2": "O m4code não consegue mostrar os limites das conexões do ChatGPT. Veja seu uso no ChatGPT ou use um login de assinatura do Codex CLI para ver os limites aqui.",
+  "f8a7d293be5984fb": "Ambiente",
+  "49e832debb4fb3f7": ["O m4code em ", ["host"], " não recebeu o login deste dispositivo"],
+  "f52e80be43a5e81f": ["O m4code em ", ["host"], " rejeitou a prova de login deste dispositivo"],
+  "4c13c1254ab852c3": ["O m4code em ", ["host"], " não aceitou este dispositivo"],
+  "ce5284a77d20882d": ["O m4code em ", ["host"], " não respondeu"],
+  "bd9d6bf601f76bfb": "Esta sessão do ambiente não é mais válida (invalid_credential). Atualize a página ou feche e reabra o m4code.",
+  "8a2a38c753e87c65": "Este é o m4code. A resposta do seu agente está pronta para ser lida em voz alta.",
+  "50a46a2db4c4432b": [["target"], " não está online no m4code."],
+  "3c3fcfd872a84db6": "Inicie o m4code lá e reconecte para vincular sem um código de pareamento.",
+  "eeacc39dd6a75537": "Widgets da Tela de Início não são compatíveis com esta plataforma. A próxima versão do app m4code para celular poderá adicionar este widget.",
   "7f0e9cdaa3da0311": "Somente este computador pode acessar este endereço.",
   "37c44c4a7d92c39f": "Funciona onde o endereço deste ambiente estiver acessível, por exemplo, via Tailscale ou seu próprio proxy.",
   "fa461fd0d1c3b73d": "Nenhum serviço de autorização está disponível para a solicitação ao ambiente.",

@@ -46,6 +46,7 @@ export class DesktopEnvironment extends Context.Service<
     readonly resourcesPath: string;
     readonly homeDirectory: string;
     readonly appDataDirectory: string;
+    readonly userDataDirectoryOverride: string | undefined;
     readonly baseDir: string;
     readonly configuredT3Home: Option.Option<string>;
     readonly stateDir: string;
@@ -201,6 +202,9 @@ const make = Effect.fn("desktop.environment.make")(function* (
     homeDirectory,
     portable: config.portable,
     appDataDirectory: config.portable ? baseDir : appDataDirectory,
+    userDataDirectoryOverride: isDevelopment
+      ? Option.getOrUndefined(config.userDataDirectoryOverride)
+      : undefined,
     baseDir,
     configuredT3Home: config.t3Home,
     stateDir,

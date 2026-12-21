@@ -70,12 +70,13 @@ const sections = [
             </li>
             <li>
               <strong>Agent feedback reports.</strong> If you turn on Agent feedback in Settings,
-              coding agents can send us reports about problems with T3 Code. A report you approve
-              contains what the agent expected, what happened, any workaround, an outline of the
-              turn without its text, and, only if you choose to include it, up to 16 KB of the
-              conversation. In Automatic mode, reports sent without your review contain only the
-              kind of problem and the tool or command name. File paths, usernames, hostnames, git
-              remotes, and secret-like strings are removed before a report is saved.
+              coding agents can send us reports about problems with T3 Code.
+              A report you approve contains what the agent expected, what happened, any workaround,
+              an outline of the turn without its text, and, only if you choose to include it, up to
+              16 KB of the conversation. In Automatic mode, reports sent without your review include
+              the kind of problem and the tool or command name. They can also include an error code,
+              provider, and model, but no report or conversation text. File paths, usernames,
+              hostnames, git remotes, and secret-like strings are removed before a report is saved.
             </li>
             <li>
               <strong>Information you provide to us.</strong> We collect information that you choose
@@ -323,7 +324,7 @@ const sections = [
           </p>
           <p>
             Agent feedback is off unless you turn it on, and you can turn it off again under
-            {" "}<strong>Settings → Labs → Agent feedback</strong>.
+            {" "}<strong>Settings → Maintenance → Agent feedback</strong>.
           </p>
 
           <h3>Cookies and Local Data</h3>

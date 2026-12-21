@@ -70,6 +70,7 @@
   "a2b6a9bf7a33afb7": "Projektordner ändern",
   "e7bd97e7e42f893c": "Arbeitsordner auswählen",
   "84b2622c626d0b01": "Arbeit der Subagenten",
+  "8e13d7c081a05ceb": "Gruppe bearbeiten",
   "b66171431b1948db": "Threads anordnen",
   "39727ba5f67a4a40": ["Thread auf ", ["label"]],
   "92e0c20d16914811": "Labels",
@@ -164,7 +165,6 @@
       }
     ]
   ],
-  "01f380277ae6cf9a": "Bitte einen Agenten in m4code, ein Widget zu erstellen",
   "715f10c75e69c6df": "Konto",
   "018f9e5edf0f7b0a": ["Öffne ", ["app"], " zum Aktualisieren"],
   "b41df0905d0e909e": "Kein Sitzungslimit gemeldet",
@@ -253,14 +253,8 @@
     ["reason"],
     " Für diesen Tab kannst du weiterhin den gestreamten Browser verwenden."
   ],
-  "0e57f931e482876c": ["m4code auf ", ["environment"], " aktualisieren"],
   "75468727bc97f171": ["Keine Verbindung zu ", ["environment"]],
   "ef0966762e0bc8a2": [["host"], " nicht erreichbar"],
-  "3bcb54e39a1078c0": [
-    "Auf ",
-    ["environment"],
-    " läuft eine m4code-Version, die ihre localhost-Seiten nicht auf diesem Gerät öffnen kann. Aktualisiere sie dort und versuche es dann erneut."
-  ],
   "e0024a2eaf9b5531": [
     "Seiten auf dem localhost von ",
     ["environment"],
@@ -344,6 +338,7 @@
   "434e56cd74e98446": "Pause",
   "da538f16f19de0d3": "Wird geladen…",
   "c8f628c10dd40f1c": "Abspielen",
+  "55d6547d5a55c878": "Dieses Audio konnte nicht abgespielt werden. Versuch es erneut oder speichere es, um es in einer anderen App zu öffnen.",
   "8d035762fcba998e": "Tabelle auf die ersten 100 Zeilen und 30 Spalten begrenzt. „Quelltext“ zeigt den Rest.",
   "a7723be8b02333ac": "Keine Vorschau für diese Datei",
   "f21cba54359bc29e": "Die Datei konnte nicht dargestellt werden.",
@@ -354,12 +349,12 @@
   "e415d3fa370ee1ca": "Im Browser öffnen",
   "67e986f069cdaa44": "In Safari öffnen",
   "6a46665bf291e113": "Teilen",
+  "e7f5f1c91048079e": "Öffne sie im Browser oder teile sie mit einer anderen App.",
   "aaa8d2ef5b9ce1ab": "Video speichern",
   "e5d6452f7cc33d19": "Bild speichern",
   "803b8be95bc84f86": ["In ", ["folder"], " gespeichert"],
   "adf5b34fa8c2558e": "Video konnte nicht gespeichert werden",
   "5d9ec13a4496fad2": "Bild konnte nicht gespeichert werden",
-  "b9a2f7211ddaeb75": "Erlaube m4code in den Einstellungen, Fotos hinzuzufügen.",
   "02a856cd05be1a3a": "Teilen",
   "a2abf7c762846f68": "Bild",
   "0b303b3ba7026e1f": "Dateien",
@@ -535,22 +530,20 @@
   "c153f5c952ec25fd": [["count"], " Rechner brauchen Aufmerksamkeit"],
   "dbf65348c52b51c2": [["count"], " Rechner haben wenig Arbeitsspeicher"],
   "a7bebb258ce00a08": [["count"], " Rechnern geht der Speicherplatz aus"],
+  "5941295d99a5750d": ["Wartezeiten bei Datenträgerzugriffen auf ", ["count"], " Rechnern"],
   "363c45212a7c270b": [["count"], " Rechner sind überlastet"],
   "a5f1381358ff85c4": "Wenig Arbeitsspeicher",
   "17cd422cc04c96ad": [["name"], " hat wenig Arbeitsspeicher"],
   "73c1c19ec2b2398d": "Speicherplatz fast voll",
   "ac73cf5a2fe2e009": [["name"], ": Speicherplatz fast voll"],
+  "761dcc4ab9495a43": "Wartezeiten bei Datenträgerzugriffen",
+  "7a223883fd320bba": ["Wartezeiten bei Datenträgerzugriffen auf ", ["name"]],
   "d931ea4a823c5243": "Rechner überlastet",
   "20de429f218cecde": [["name"], " ist überlastet"],
   "cc68f10e6c5a1150": "Agents warten immer wieder, während das System Arbeitsspeicher freigibt, und reagieren eventuell nicht mehr. Den größten Agent zu stoppen hilft den übrigen.",
   "86bfd4007360f1b2": "Agents schlagen fehl, sobald die Festplatte voll ist. Entferne Worktrees, die du nicht mehr brauchst.",
-  "a87eac5a064f2fbe": [
-    "Noch ",
-    ["free"],
-    " frei, wo m4code seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
-  ],
-  "79c1175191d93fb9": "Die Arbeit wartet die meiste Zeit auf eine freie CPU, daher laufen Agents und Builds langsam.",
-  "a6932d527b6e3772": "Die Arbeit wartet die meiste Zeit auf Lese- und Schreibzugriffe der Festplatte, daher laufen Agents langsam.",
+  "a2ef71d438eccb33": "Einige Aufgaben warten auf eine freie CPU.",
+  "17fa2f20e4ca5c3f": "Einige Aufgaben warten auf Lese- oder Schreibvorgänge.",
   "8331636ba4228be0": [["agent"], " (geteilt)"],
   "c1063e828b48acfd": "Der Agent konnte nicht zwangsweise gestoppt werden",
   "64fc680292b5ee66": "Agent erzwungen stoppen?",
@@ -572,6 +565,7 @@
   "70989c70aca57392": "Nicht gesendet",
   "52bae2226f9ab016": "Löschen",
   "f2c2d92538d121a6": "Fehlgeschlagen",
+  "0f5b427987aa98b9": "Entwurf",
   "886e14ffa9ebceea": "Wird bei Verbindung gesendet",
   "a71dbfe78544267d": [["title"], " löschen"],
   "f633934087f0e639": "Angeheftet",
@@ -594,6 +588,7 @@
   ],
   "1f2a2df3d9d79339": [["section"], " (", ["count"], ")"],
   "d5b0e09ba936e07b": "In Arbeit",
+  "7a5fe3b80532692e": "Gruppe zurückstellen",
   "9d9449dceadb1b2c": [
     [
       "count",
@@ -605,6 +600,10 @@
     ]
   ],
   "9b51a3499fc09585": "Benutzerdefiniert…",
+  "41a56c46e2dd681d": "Gruppe loslösen",
+  "4da8560a17b4d404": "Gruppe anheften",
+  "11808094777900f8": "Gruppe wieder öffnen",
+  "6e8a03b314b28718": "Gruppe abschließen",
   "9f6b439458af058c": "Wird verbunden",
   "6709f3d2bb833134": "Verbindung wird wiederhergestellt",
   "7ca97056e5a14fad": "Offline",
@@ -719,16 +718,10 @@
   "97be0bc26acbaf9b": "Thread konnte nicht verschoben werden",
   "81e765a9d8205e0d": "Der Server dieser Umgebung unterstützt das Neuordnen dieser Threads nicht. Aktualisiere den Server, um sie anzuordnen.",
   "a43197fc01c3931b": "Der Thread konnte nicht verschoben werden.",
-  "2c48d0c6ee3cc9ec": "jetzt",
-  "be0b1613de92e6ea": [["count"], " Min."],
-  "2623428ac6566efa": [["count"], " Std."],
-  "0494da6b334ce1dc": [["count"], " T."],
-  "740d0e527a516259": [["count"], " Wo."],
   "b4ccae094c938f64": "Erledigter Thread",
   "a8fc51f0b2663813": "Zurückgestellter Thread",
   "01d4c303ea0528cd": "Losgelöster Thread",
   "c9d86f68f5e2e61f": "Rückgängig",
-  "cafe83b2ac1d354b": "Das hat zu lange gedauert, daher hat m4code es nicht ausgeführt. Versuch es noch einmal.",
   "dd633616606eb095": "Labels durchsuchen",
   "fc859072a76ba3d6": "Personen suchen",
   "07c70cd83e3aa30c": "Labels konnten nicht geladen werden",
@@ -752,8 +745,6 @@
   "49e9fd60a80f16b4": ["Issue-Status, ", ["state"]],
   "10970e64555d9978": "Issue-Status",
   "dba9c00ab2c89e1a": "Unbekannter Autor",
-  "1f2a1a01291a134d": ["Vor ", ["time"], " geschlossen"],
-  "e6b4b5bdcd6e1fdd": ["Vor ", ["time"], " geöffnet"],
   "da726a0e478a93bd": "Bearbeiten",
   "c250e7baa84197cf": "Labels hinzufügen",
   "f44329dc97a47c84": "keine",
@@ -806,7 +797,6 @@
   "06f372b474ad4cc7": "Umgebung offline",
   "d499607681259951": "Verbinde dich erneut, um Issues zu laden.",
   "9d4dd7d1d3c2c1bf": "Issues nicht verfügbar",
-  "b05635a39f429ef2": "Aktualisiere den m4code-Server der Umgebung, um Issues zu durchsuchen.",
   "a20baba0c6f9c47f": "Umgebung verbinden",
   "6302509a41c43566": "Füge in den Einstellungen eine Umgebung hinzu, um ihre Issues zu durchsuchen.",
   "ee07a37a7d4fa36f": "Die nächste Seite konnte nicht geladen werden.",
@@ -828,6 +818,7 @@
   "0e3278a840d97202": "Thread-Zeilen",
   "03bc8a7318d5c286": "Umgebungen verwalten",
   "c1d65ff684515b18": "Geplante Aufgaben",
+  "66029954dc3532cb": "MCP-Server",
   "6c6f3fe0e66aed59": "Nutzung",
   "3ef2f40a87c9dfca": "Archivierte Threads",
   "2ea232f9a98b7594": "Inspektor ein-/ausblenden",
@@ -1045,6 +1036,8 @@
   "f4cb675704a7484e": "Lade die Änderungen neu, bevor du Zeilenkommentare hinzufügst.",
   "f54278ce75bb9ab5": "Zu Datei springen",
   "0ad6e26fba455611": "Geänderte Dateien",
+  "21143872c444ccc5": "Artefakte konnten nicht geladen werden",
+  "3a72b1fe5eb40903": "Keine Artefakte für diese Version",
   "61ae015856b50086": "Änderungen konnten nicht geladen werden",
   "7bd4bc60d5154717": "Änderungen werden geladen",
   "0a0fade1731c8f3d": "Keine Textänderungen",
@@ -1190,8 +1183,8 @@
     ]
   ],
   "f1a92226021b1db2": "Privat",
-  "635cf59a04929016": ["Vor ", ["time"], " aktualisiert"],
   "d87f14c8d9a1e099": "Übersicht",
+  "bbb056dfb2f5537f": "Artefakte",
   "1fbb9b3b758e0d32": "Leitfaden",
   "abe99a26b344810d": "Workflows genehmigen",
   "b0476c8482e006fa": [
@@ -1516,6 +1509,8 @@
   "cbe632ee7db74b5b": "Weitere Aktivität ist beim Anbieter verfügbar.",
   "9cafaac53d033b63": "Änderungen durch Maintainer erlauben",
   "30eb15110eddb5cc": ["Auf ", ["provider"], " öffnen"],
+  "8a1f9bbe21d7c3c8": "Zurück",
+  "5eb8c8980296dbfb": "Weiter",
   "78b926809086135f": "Wird gelöscht…",
   "7d0b5223ec4c79e0": "Verbinde dich erneut, um diesen Branch zu löschen.",
   "6c9068d271f17f91": [
@@ -2082,7 +2077,6 @@
   "99143ca58211f28b": "Erfolgreiche ausblenden",
   "729aee320c60dae6": "Alle ausblenden",
   "85e05be6a9ae3c23": "Zen",
-  "15650991285e2458": "JetBrains Mono",
   "e6bbd3172ca966b4": "System",
   "f2bd0a5c158efcdc": "DM Sans",
   "c62674929e46b540": "MesloLGS NF",
@@ -2215,21 +2209,20 @@
   "028bf979f151d2a6": [["provider"], " aktualisieren"],
   "27c4ea0622dd8d08": "Noch keine Umgebungen verbunden.",
   "20fb17df3ae85930": "Tippe auf +, um eine hinzuzufügen.",
-  "faae9e192503e56a": "Bitte einen Agenten um ein Widget, etwa „ein Widget mit meinen offenen PRs“. Füge dann das m4code-Widget zu deinem Home-Bildschirm hinzu und wähle es aus.",
   "30744965b7824336": "Aus",
   "a0027242afc82925": "Agenten senden kein Feedback an das T3-Team.",
   "67b629d0f2dcabdb": "Wenn ich darum bitte",
   "0c642bfe7530bfda": "Wenn du darum bittest, siehst du einen kurzen Bericht und sendest ihn, wenn du zustimmst.",
   "7649181bd2173f19": "Automatisch",
-  "17f90f5512c644de": "Agenten melden auch selbstständig Probleme mit m4code, auf die sie stoßen.",
+  "81db114dcfa23e26": "Agenten-Feedback",
+  "84629ebbe25ce4a5": ["Agenten-Feedback · ", ["label"]],
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
-  "14a5f5561d19523b": "Auf einem Mac neue Worktrees aus einem im m4code-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
   "bfe8496c33b2169d": "Komprimierung im Hintergrund",
+  "889c35cc22f62748": "MCP-Gateway",
+  "d428e6ec95d3ff65": "Agents reach HTTP MCP servers through m4code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "6bcab932555ed08c": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "e16a9dad2a2b646f": "Verbinde eine Umgebung, um ihre Betas auszuprobieren.",
-  "115808deb6cce3ae": "Beta: Agenten-Feedback",
-  "0679c5c182b11ff5": ["Beta: Agenten-Feedback · ", ["label"]],
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
   "55e1dbf06069a49a": "Tab-Reihenfolge",
   "2d1af586539c9b77": "Ausgeblendet",
@@ -2377,6 +2370,7 @@
   "ee3624f690dee81b": "Jetzt ausführen",
   "fd18f42dccbb6610": "Aufgabe löschen?",
   "323911d52a848a99": "Neue geplante Aufgabe",
+  "6c58d7f5133ae3a8": "Mit einem Beispiel beginnen",
   "151c342d587d346a": "Diese Aufgabe existiert nicht mehr.",
   "acd51e3666266cfb": "Modell wählen",
   "a24d19fb446705f6": "Keine Modelle verfügbar",
@@ -2551,6 +2545,8 @@
   "8a0d63098b57730b": "Standard-Arbeitsbereich",
   "87116d3aa4641da2": "Standardberechtigungen",
   "6e01051c277edcf0": "Antwort-Streaming",
+  "ab8c13ed56c1c28b": "Nächsten Prompt vorschlagen",
+  "8c876bf61f962449": "Nach einer Runde eine vorhergesagte nächste Nachricht im leeren Eingabefeld anzeigen, sofern der Anbieter das unterstützt. Im Web und auf dem Desktop übernimmt Tab sie, auf Mobilgeräten die Leertaste. Jede ist eine zusätzliche gecachte Anfrage in deinem Tarif. Offene Threads übernehmen eine Änderung eventuell erst nach einem Neustart.",
   "080216bcb7953282": "Vorschau-Browser",
   "cc274ca68179cb42": "Browserzugriff für Agenten",
   "f10b70ce3d236ea6": "Agenten den In-App-Vorschau-Browser nutzen lassen.",
@@ -2670,11 +2666,19 @@
   "732ee0e54c1a3a7a": "standardberechtigungen",
   "be92b27f88d00bca": "antwort-streaming",
   "1bc077d73c9484de": "browserzugriff",
+  "df8a013dbb54d56e": "nächsten prompt vorschlagen",
+  "a68b70b8c6e78dfc": "tab-vervollständigung",
+  "04e194d3cc7ae81e": "autovervollständigung",
   "9ee8326c8132871d": "automatisch erledigen",
   "e3e59889b55da4b1": "automatisierungen",
   "d1b6ae22b856c2b1": "zeitplan",
   "2a2660f4ff5ab85f": "wiederkehrend",
   "ce60d0ef054940d7": "webhook",
+  "6d094f19f872ffda": "Werkzeuge",
+  "ee8e6f38359d106a": "MCP-Server",
+  "15368ca423bc9cd5": "sign out",
+  "5eaae12d8b0208db": "Gateway",
+  "57f61620a52a9a16": "Connector",
   "6eefc4a4a2fea182": "Code",
   "ecba5df38e97ffdd": "Projekte",
   "820956969bef9b61": "projekt",
@@ -2867,6 +2871,12 @@
     " hinzu"
   ],
   "a30f97d7f85ecb99": "Selected",
+  "eeb001ea5e6cefc8": "Das Modell konnte nicht entladen werden",
+  "dc6f407ba5e69d41": "Modell im Speicher",
+  "64b7380f4187297c": "Die Spracherkennung ist gerade beschäftigt.",
+  "0f9626425493a0bf": "Es ist kein Sprachmodell geladen.",
+  "7a04546cd84a02fd": "Das Modell wird bei der nächsten Transkription erneut geladen.",
+  "4e571ddcd370f1fc": "Jetzt entladen",
   "de8c535b20542f32": "Vergessen",
   "c067130b3f0daf9d": [["title"], " vergessen"],
   "7fd64dbb5d3ef423": "Cloud-Anbieter",
@@ -3208,6 +3218,7 @@
   "dd49d96a064a7fc3": "In Antwort zitieren",
   "9291d0f6e8eeb956": "Fotomediathek",
   "bff221736dc3a885": "Dateien auswählen",
+  "bb79a7ca8beeecaf": "Secret hinzufügen",
   "cfa7bb72203c70a8": "Anhang hinzufügen",
   "d6515e16e908a762": "Foto oder Video aufnehmen",
   "a1aa5adb2216d8b8": ["Genehmigung von ", ["title"]],
@@ -3226,8 +3237,10 @@
   "d373676784a91203": "geschlossen",
   "24b2406e0c651daa": "gemergt",
   "4dd0ee6dfdf759be": "Modell wechseln",
+  "d081e3732b61a373": "Schlüssel oder Passwort hinzufügen, außerhalb des Chats gespeichert",
   "7622fc5f36567f48": "Eine Nebenfrage in einem neuen Nebenchat stellen",
   "fc03ea4f0b8998b7": "Wie /side",
+  "18617c48ad63b6fb": "Ab der letzten Antwort forken",
   "1569c234ac53787a": "Neue Sitzung starten",
   "a1959ad320a84f28": "Befehle",
   "3625049ca3119da9": "Skills",
@@ -3369,7 +3382,6 @@
   "6d49600afc9dede2": "Keine wartenden Nachrichten in dieser Warteschlange.",
   "509a461bc24d0107": "Anhänge",
   "7ac271fd763812bc": "Eingereihte Nachricht",
-  "7b350350fa2af86d": "Von m4code gesendet",
   "79dc8f0e03d92a29": "Wird bearbeitet",
   "a4a5a4c55a65e00d": ["Aktionen für eingereihte Nachricht ", ["number"]],
   "30acc752519ca54c": "Jetzt senden",
@@ -3426,8 +3438,6 @@
   "82da957e7e4f0b27": "Workflow konnte nicht gestoppt werden",
   "00dc6c25d399e444": "Agent konnte nicht gestoppt werden",
   "c0ba1ec68e4e3faf": "Befehl",
-  "56a4f42d7088ad75": "Monitor",
-  "51501c6c2d5a471e": "Hintergrundaufgabe",
   "d5fc26bc0e251a53": "Im Hintergrund läuft nichts.",
   "52dc93a40982a2a0": "Thread konnte nicht aktualisiert werden",
   "2ac326714c36ea39": "Stoppen",
@@ -3604,6 +3614,15 @@
   "4cf9f622f256004d": "Arbeitsordner fehlt",
   "16b4c53c12aac779": "Ordner auswählen",
   "82bae19370780d87": "Erneut prüfen",
+  "0019e97b2f3494a0": "Aktivieren",
+  "bbbedc0bccf26d33": "Servers from your agents' own configs. Add one to m4code from web or desktop.",
+  "9f91196ac3d30cab": "Konfigurationen deiner Agenten werden gelesen …",
+  "8deba54eb5e045d1": "Konfigurationen deiner Agenten konnten nicht gelesen werden",
+  "c0de756bfd28035a": "Keine MCP-Server gefunden",
+  "db6d9be9e4adf903": "Weder Claude, Codex, Grok Build, Kiro, Antigravity noch fx nennt einen in seiner Konfiguration.",
+  "5b58929ccaaf1135": "SSE-Transport",
+  "9ab240f941a57832": "Added",
+  "cef1b6a90a93731d": "Nicht unterstützt",
   "fcd156036dc2d6e9": "Der Arbeitsordner konnte nicht geändert werden.",
   "771498d98b72af60": "Dieser Thread wird in einem leeren Ordner fortgesetzt. Der Gesprächsverlauf bleibt erhalten.",
   "c2998382ff71411f": "Der Gesprächsverlauf bleibt im Thread. Die Dateien bleiben in ihrem aktuellen Ordner.",
@@ -3637,6 +3656,7 @@
   "9993eae2878cea04": "Kontext wird komprimiert",
   "c00fece8b9e39d92": "Frühere Aktivität wird geladen…",
   "98445e1881643eb7": "Frühere Aktivität laden",
+  "f583165987358d39": "Warten auf den nächsten Versuch.",
   "d78f456d2f703d4b": ["Wird am ", ["date"], " fortgesetzt."],
   "d9bd02973d2041d5": ["Wurde am ", ["date"], " zurückgesetzt."],
   "08dda9f2f412fd4b": ["Wird am ", ["date"], " zurückgesetzt."],
@@ -3647,6 +3667,7 @@
   "7d916906b652735a": "Anfrage kopiert. Sende sie an den Admin deines Workspace.",
   "f67e08a6379e5113": "Du hast das Limit deines Workspaces für die Nutzung deines ChatGPT-Abos in anderen Apps erreicht. Kopiere eine Anfrage, um deinen Workspace-Admin um höhere Nutzungslimits zu bitten.",
   "b152a7ea4ea18e5b": "Prüfe deine Nutzungseinstellungen in ChatGPT.",
+  "248c22f54b1a8665": "Nutzungslimit erreicht. Warten auf den nächsten Versuch.",
   "b67b773912cc66c3": ["Nutzungslimit erreicht. Wird am ", ["date"], " fortgesetzt."],
   "848872c6a6fcce86": ["Nutzungslimit erreicht. Wurde am ", ["date"], " zurückgesetzt."],
   "e071a7d8652e5d25": ["Nutzungslimit erreicht. Wird am ", ["date"], " zurückgesetzt."],
@@ -3696,6 +3717,17 @@
   "e83195b8efce45d6": "Der Nebenchat ist nicht mehr verfügbar.",
   "9f2c6d51d49ab51c": "Der Berechtigungsmodus des Nebenchats konnte nicht festgelegt werden.",
   "ca4a81232e0343af": "Die Nachricht des Nebenchats konnte nicht gesendet werden.",
+  "cc40fa7b1a0a2f5b": "Diesen Schlüssel privat speichern?",
+  "2cb9e12025a5b275": "Diese Schlüssel privat speichern?",
+  "be73d131bed13c80": [
+    ["names"],
+    " sieht wie ein API-Schlüssel aus. Speichere ihn in einer privaten Datei, dann zeigt der Chat nur seinen Namen. Die Befehle des Agenten können ihn 24 Stunden lang lesen."
+  ],
+  "fc14e544fd463669": [
+    ["names"],
+    " sehen wie API-Schlüssel aus. Speichere sie in privaten Dateien, dann zeigt der Chat nur ihre Namen. Die Befehle des Agenten können sie 24 Stunden lang lesen."
+  ],
+  "701a74d85479226f": "Secret hinzufügen",
   "f79e35cb72c72980": "Einreihen",
   "106be1e8dc6f2be8": "Umlenken",
   "c09ec4b564598a2f": "Neu starten",
@@ -3843,7 +3875,6 @@
   "71c5c59d780cc21a": "Sprachtranskription fehlgeschlagen.",
   "d5c3087874b4aaba": "Die Antwort konnte nicht gesendet werden",
   "a39bd5adbd093b60": "Braucht dich",
-  "d468c34ed4d4c170": ["gefragt ", ["time"]],
   "b309ef79a47395cb": "Warum, in einem Satz. Gilt für die Antwort, die du wählst.",
   "2aba4111ef8b63ea": [["choice"], " braucht eine Begründung."],
   "c1b3a8d67bf48697": "Erst den Agenten fragen",
@@ -3859,7 +3890,6 @@
   "c5b5baa12282ba8b": "Sie kann erst weitergehen, wenn ihre Workflow-Version wieder registriert ist.",
   "3c1a42111c032ddc": "Sie wartet darauf, dass du sie fortsetzt.",
   "a5c7dbc7c3a4452d": "Sie versucht es von selbst erneut, oder setze sie jetzt fort.",
-  "9c37dfce9fdbb448": [["workflow"], " · gestartet ", ["time"]],
   "cc1e7cb932c643db": "Schritte der Ausführung werden geladen…",
   "2f5a7fc2b59e90be": "Ausführung wird geladen…",
   "1560ba9b106abab6": "Die Ausführung konnte nicht geladen werden",
@@ -3872,9 +3902,6 @@
   "6f9212ed860d178f": "Fertig",
   "8594db67359d5fac": [["choice"], " geantwortet"],
   "65ce18ed9e68a629": [["choice"], " geantwortet: ", ["reason"]],
-  "366e81c3514df129": ["von dir, ", ["time"]],
-  "71c95a5976a3f601": ["beantwortet ", ["time"]],
-  "2f09590a7f4f03e3": ["von ", ["who"], ", ", ["time"]],
   "cd29db2808e23bcb": ["Zurückgezogen von ", ["by"], "."],
   "f6f26af74f5e9ec3": ["Zurückgezogen von ", ["by"], ": ", ["reason"]],
   "5cf1711f75abaf49": "Live ansehen",
@@ -4190,11 +4217,6 @@
   "ece7c59acc26a52f": "Deltas werden aufgelöst",
   "72ff7998c0bc5796": "Dateien werden ausgecheckt",
   "f999afca00c8768e": "Stockt",
-  "13928ac4199e27ce": [["organization"], " verwaltet die Updates von m4code."],
-  "ae66332a24f53cf5": [
-    ["organization"],
-    " verwaltet die Updates von m4code. Nur stabile Versionen können installiert werden."
-  ],
   "78f24f0bffc911e5": [["organization"], " beschränkt Threads auf „Beaufsichtigt“."],
   "3d01047596ba4f86": [
     ["organization"],
@@ -4227,13 +4249,6 @@
     ["organization"],
     " erlaubt keine Worktree-Layout-Befehle von Projekten."
   ],
-  "9859d0a9a302b045": [
-    "Kontext vorbereiten, während der Agent mit ",
-    ["providers"],
-    " arbeitet. Für ",
-    ["openCode"],
-    " werden Änderungen beim nächsten Start des Servers durch m4code wirksam. In Codex-Tests sanken Pausen von 7–8 Sekunden auf etwa 20 ms. Codex benötigt Remote-Kompaktierung v2 und übernimmt Änderungen im nächsten Zug."
-  ],
   "5d32a2f2dc3fa825": "Standard verwenden",
   "9166fb07e13f1ba7": "Wenn du zurückkommst",
   "6df173423afc9e8e": "Bevor der Cache abläuft (Beta)",
@@ -4241,7 +4256,6 @@
   "173fdc5b4643db9d": "Auf diesem Rechner nicht installiert.",
   "844111bf06abda7b": "Benötigt Zugriff auf den Schlüsselbund, um die Cookies zu lesen.",
   "5200d1e06ba2b6af": "Kein Verschlüsselungsschlüssel in deinem Schlüsselbund. Melde dich einmal in diesem Browser an und versuche es dann erneut.",
-  "55ae2644456b4d00": "Gib m4code in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
   "0014fd338f658c7e": "Beende zuerst den Browser, damit seine Cookie-Datenbank gelesen werden kann.",
   "a9c9b92f663fa340": "Der Import aus diesem Browser ist auf dieser Plattform nicht möglich.",
   "d8429a8868b599d8": "Auf den System-Schlüsselbund konnte nicht zugegriffen werden. Stelle sicher, dass der Schlüsselbund deines Desktops läuft und entsperrt ist, und versuche es dann erneut.",
@@ -4393,12 +4407,6 @@
   "883d489d2c10e9c0": ["Für ", ["machine"], " angenommen"],
   "9438f05ee269d191": "Abgelehnt",
   "d507ee6caf81d7fd": "Geschlossen",
-  "a377ca7b792b1265": "macOS kann lokale Agenten und ihre Tools zum Speicherverbrauch von m4code zählen.",
-  "169768e9c091ef6e": [
-    "Lokale Agenten und ihre Tools nutzen etwa ",
-    ["usage"],
-    ". macOS kann diesen Speicher zu m4code zählen."
-  ],
   "cd1f04ec5213bc69": ["hat dies als ", ["reason"], " geschlossen"],
   "37e7b53aa3d58048": "hat dies geschlossen",
   "1dde5015333c008e": "hat dies wieder geöffnet",
@@ -4649,6 +4657,14 @@
   "8e204ff0a93b163a": "Nicht im Chat, sondern in einer privaten Datei, die die Befehle dieses Agenten 24 Stunden lang lesen können",
   "a378af4be3c2c500": "Nicht im Chat, sondern in privaten Dateien, die die Befehle dieses Agenten 24 Stunden lang lesen können",
   "a5d0450a81e31cfa": "Geheimnis einfügen",
+  "2006d0a0a9f8ebcb": "Name",
+  "8952c7b5414527c2": "Zur Nachricht hinzufügen",
+  "6ea1dcffff0db492": "Diese Nachricht hat bereits einen Schlüssel mit diesem Namen.",
+  "f5a4f5ff72463432": "Verwende Buchstaben, Ziffern und Unterstriche, beginnend mit einem Buchstaben oder Unterstrich.",
+  "045c9363e47784ef": "Secret konnte nicht gespeichert werden. Versuche es erneut.",
+  "3e18133e696d7e8c": "Als Text einfügen",
+  "f68ff0d3f701cb10": "Privat speichern",
+  "be8d454af1a073e6": "Der Schlüssel wurde aus deinem Entwurf entfernt. Füge ihn erneut ein, um es noch einmal zu versuchen.",
   "5b9acf8a434c232e": "Sicher gespeichert und privat gehalten",
   "383ec0d25615ca90": ["Verwende eine 1Password-Referenz wie ", ["example"], "."],
   "6e0ac92f285866e9": ["Auf diesem Server nicht verfügbar: ", ["hint"]],
@@ -5523,46 +5539,6 @@
       {
         "one": ["Versucht, ", ["count"], " Nachricht zu senden"],
         "other": ["Versucht, ", ["count"], " Nachrichten zu senden"]
-      }
-    ]
-  ],
-  "5b023158fd48c3b9": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " m4code-Feedbackbericht verfasst"],
-        "other": [["count"], " m4code-Feedbackberichte verfasst"]
-      }
-    ]
-  ],
-  "a66e826354819346": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ", ["count"], " m4code-Feedbackbericht zu verfassen"],
-        "other": ["Versucht, ", ["count"], " m4code-Feedbackberichte zu verfassen"]
-      }
-    ]
-  ],
-  "ffd7e6dde19c896a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["m4code-Tools ", ["count"], "-mal durchsucht"],
-        "other": ["m4code-Tools ", ["count"], "-mal durchsucht"]
-      }
-    ]
-  ],
-  "4e3e4f7e2ade352b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, m4code-Tools ", ["count"], "-mal zu durchsuchen"],
-        "other": ["Versucht, m4code-Tools ", ["count"], "-mal zu durchsuchen"]
       }
     ]
   ],
@@ -6858,6 +6834,25 @@
       }
     ]
   ],
+  "9f218771174cc38d": "Monogramm",
+  "e6923dd37872e51a": "Grau",
+  "f49d6ba6c406a5f7": "Rot",
+  "0785d19a6f4077ec": "Orange",
+  "a00d971844a867cc": "Bernstein",
+  "8c80d344438840fa": "Gelb",
+  "8eb77e1d870796b9": "Limette",
+  "dc615616e350315f": "Grün",
+  "07002b88ac8fb6b8": "Smaragd",
+  "262b629fedc268a3": "Blaugrün",
+  "40a5dc7485c8277f": "Cyan",
+  "57e9fd618c72e663": "Himmelblau",
+  "6e7978865df6e703": "Blau",
+  "7994d267536a0f7b": "Indigo",
+  "f673f3346658d88e": "Violett",
+  "36e77667a9ed5c1a": "Lila",
+  "9bd3a944bac22f40": "Fuchsia",
+  "4650289399883fd1": "Rosa",
+  "24ad1d8afab5ea75": "Rosé",
   "5887433c45d03e78": "Thread kopiert",
   "f8dd92a3549f906f": "Thread konnte nicht kopiert werden",
   "86dc00963b0c0848": "PR-Link kopiert",
@@ -6880,6 +6875,32 @@
   "b069ded57ef01684": "Die Onboarding-Texte prüfen",
   "01f591cca48d38b4": "Den Editor auf die neue API umstellen",
   "10205cfa484b5416": "Herausfinden, warum die Seitenleiste springt, wenn das Fenster in der geteilten Ansicht skaliert wird",
+  "cbf47c59b0ae22c4": "Angemeldet",
+  "a41f942a5d5544d7": "Anmeldung erforderlich",
+  "c7b3ae5f93e6f973": "Weitere Server",
+  "e68dd637d9cfef4e": "Das MCP-Gateway ist aus, daher kannst du dich hier nicht anmelden.",
+  "ebdbdde697bb064d": "Das MCP-Gateway ist aus, daher nutzen Agenten diese Anmeldungen nicht.",
+  "8fe865d8891b046f": "Das MCP-Gateway ist aus. Schalte es unter Labs ein, um Anmeldungen hier zu nutzen.",
+  "62f675cebd956a18": "Deaktiviert",
+  "367762389193d9b0": "Turned off in settings. m4code still holds its sign-in.",
+  "0462bb0803bc46c8": "Lokal",
+  "8b16ad379583baed": "Runs on this machine. m4code still holds its sign-in.",
+  "4fb23f60717d69d3": "Nur HTTP",
+  "77a33bbe4ffe17ae": "Plain HTTP to another machine; m4code won't send it a sign-in. m4code still holds its sign-in.",
+  "eb18941d08cbd941": "Nicht erreichbar",
+  "56f2dbd498ad43c7": "Konnte ihn nicht erreichen, um eine Anmeldung zu prüfen.",
+  "6e26e63dc5feafca": "Nutzt Header",
+  "2c61b7165fa9c4bb": "Nutzt die hier gesetzten Header. Jeder Agent in diesem Projekt erhält ihn.",
+  "f32721eb9465ffc3": "Nutzt die hier gesetzten Header. Jeder Agent erhält ihn.",
+  "599789f783e8fee1": "Keine Anmeldung",
+  "c81395b5770debd2": "Braucht keine Anmeldung. Jeder Agent in diesem Projekt erhält ihn.",
+  "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
+  "df44fd2648fe2216": "Läuft auf diesem Rechner; Agenten starten ihn selbst.",
+  "bc95fed2227b897c": "Plain HTTP to another machine; m4code won't send it a sign-in.",
+  "87f474254f5564fe": "In den Einstellungen deaktiviert.",
+  "d6064ab3de2ceb9b": "Diesen Sendeversuch vergessen?",
+  "95f6e6eb39eb739a": "Die Zustellung wurde nicht bestätigt. Die ursprüngliche Nachricht kann noch ankommen.",
+  "5862b59a59f2ffb3": "Dein Entwurf bleibt hier. Wenn du diesen Versuch vergisst, startet ein erneutes Senden einen separaten Nebenchat.",
   "df4fdf30955a7955": "Wird komprimiert, bevor der Cache abläuft…",
   "01072a167f10eb08": "Wird komprimiert…",
   "cd7b04b6cf312a8e": "Vor Ablauf des Caches automatisch komprimiert",
@@ -6904,7 +6925,16 @@
   "fa8574804caba656": ["Schläft bei ", ["step"]],
   "2f83677044ff3a39": ["Wartet auf ", ["pool"]],
   "9857884318f5d36c": ["Führt ", ["run"], " aus"],
-  "b587ba15d20394a8": [["count"], " Ausführungen laufen"],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Ausführung läuft"],
+        "other": [["count"], " Ausführungen laufen"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "Wartet",
   "3f4c4394275ba960": ["Wartet auf ", ["step"]],
   "96e261ec462ae465": "Abgeschlossen",
@@ -6917,25 +6947,15 @@
     ["host"],
     " zu verbinden."
   ],
-  "80fa8fc9f4563094": [
-    "Dieser Client benötigt einen neueren Server. Aktualisiere m4code auf ",
-    ["host"],
-    ", um dich zu verbinden."
-  ],
   "061db4286660c980": "Dieses Gerät ist offline",
-  "04a56fb1891423fd": [["host"], " verwendet eine ältere m4code-Version"],
   "1264a8595d7f54c0": "Die Uhr dieses Geräts geht falsch",
-  "0d966bff909fe55e": ["m4code auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
   "b55a208cde6310e5": [["host"], " hat nicht rechtzeitig geantwortet"],
   "0e7c41f9168ff3d4": "Dieses Gerät konnte die Verbindung nicht vorbereiten",
-  "19c4b0db578da765": "Verbinde dieses Gerät mit dem Internet. m4code verbindet sich von selbst neu.",
-  "48974a54fbd0b8b2": ["Aktualisiere m4code auf ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Aktiviere automatisches Datum und Uhrzeit auf diesem Gerät und auf ",
     ["host"],
     " und versuche es dann erneut."
   ],
-  "3a5d142e58b1f8f9": "Starte m4code auf diesem Gerät neu.",
   "a06bdd94d9a766d7": [
     "Wenn es weiter fehlschlägt, entferne ",
     ["host"],
@@ -6948,9 +6968,7 @@
     ["host"],
     "."
   ],
-  "3ac3b8284ca1b832": ["Stelle sicher, dass m4code auf ", ["host"], " läuft."],
   "908211dc25baaa25": "Versuche es erneut. Wenn es weiter fehlschlägt, kopiere die Diagnosedaten.",
-  "8e4104420962630c": ["m4code auf ", ["host"]],
   "19525502f7f9d83d": "Ursache",
   "142615b813f083e3": "HTTP-Status",
   "5097e97ca9105f0b": "Versuche",
@@ -6964,13 +6982,6 @@
   "1a0b465bc6ae14a6": [["host"], " hat auf keiner gespeicherten Route geantwortet."],
   "f5ab5f07f6647836": ["Verbindungsprofil ", ["connectionId"], " ist nicht verfügbar."],
   "1b71a62f4551088c": ["Zugangsdaten der Verbindung ", ["connectionId"], " sind nicht verfügbar."],
-  "2a2874648a6e9d2d": [
-    "Unter dieser Adresse läuft jetzt eine andere m4code-Installation (",
-    ["actual"],
-    ", nicht ",
-    ["expected"],
-    "). Entferne diese Verbindung und füge sie erneut hinzu."
-  ],
   "6a7eefcdebd51956": "Die Zugangsdaten der Umgebung sind ungültig.",
   "0a923bdf389555ac": "Die Zugangsdaten der Umgebung gewähren nicht den erforderlichen Zugriff.",
   "b554ce38015db36b": "Die Umgebung hat die Authentifizierungsanfrage abgelehnt.",
@@ -6991,7 +7002,6 @@
     ],
     ")."
   ],
-  "c37292fb85a667a4": ["m4code auf ", ["host"], " war zu beschäftigt, um zu antworten."],
   "8abbb805af80b2a5": "Die Kopplungsdaten sind ungültig.",
   "f0d1a3ad1f6a872f": [
     "Diese Adresse führt zu ",
@@ -7001,12 +7011,6 @@
   "9e0bfb0117e752dd": "Die URL der Umgebung ist ungültig.",
   "78b74c9039fcde9a": "Nur gespeicherte Bearer-Umgebungen können bearbeitet werden.",
   "3aebd53b885b54da": "Die gespeicherten Bearer-Zugangsdaten sind nicht verfügbar.",
-  "61d975773ba250ed": [
-    "Aktualisiere m4code auf ",
-    ["host"],
-    " manuell; es kann sich nicht selbst aktualisieren."
-  ],
-  "3f9c269b78a1c62c": [["host"], " ist nicht mit einer kompatiblen m4code-Version zurückgekommen."],
   "967e098b5f1cd486": "Verfügbar",
   "e5178e2feb17b236": "Verbinde...",
   "ad23f0f364e5ddc1": ["Verbindung fehlgeschlagen. Verbinde neu... Grund: ", ["error"]],
@@ -7091,7 +7095,6 @@
   "92e9afbfdc86045e": "Der Host dieses Servers blockiert die Sandbox, in der sein Browser läuft. Führe dies einmal auf dem Host aus und versuche es dann erneut:",
   "edb75d060a9d1e01": "Auf dem Host dieses Servers fehlen Bibliotheken, die sein Browser braucht. Führe dies einmal auf dem Host aus und versuche es dann erneut:",
   "324e032b346e5dd0": "Die DPoP-URL ist ungültig.",
-  "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
   "bebb7714dd6b1312": "Tipp: Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist, und versuche es dann erneut.",
   "a0d101eb315155fe": "Tipp: Versuche es erneut. Wenn es weiter fehlschlägt, kann eine abweichende Uhrzeit die Ursache sein. Prüfe, ob auf beiden Geräten automatisches Datum und Uhrzeit aktiviert ist.",
   "60cda93de4503e9b": "Tipp: Versuche es erneut. Wenn das Problem bestehen bleibt, kopiere die Trace-ID.",
@@ -7149,6 +7152,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
+  "b4761d662bed1fc9": "Ab der letzten Antwort kann kein Fork erstellt werden.",
   "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
   "faf9a54c3da0cfa0": "Geräte-Hub",
   "dd60f32ec278b01d": "Agenten-Tools",
@@ -7174,7 +7178,6 @@
   "805d4132c9755233": "Die Versionen wurden nicht geprüft. Verbinde den Host neu und prüfe die Versionen.",
   "ee8f10f9673d9aa2": "Update ausstehend. Die erforderlichen Tools werden bei der nächsten Verwendung automatisch installiert. Der Host braucht Netzwerkzugriff; eine ältere Installation wird nicht als Ersatz verwendet.",
   "97ecf466ac79272d": "Erforderliche Tools werden bei Bedarf automatisch installiert. Das Prüfen der Versionen installiert oder startet nichts.",
-  "02683ad8023a5463": "Der m4code-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
   "eb6ece736b73c30b": "Kein DPoP-Signierer verfügbar, um die Anfrage an die Umgebung zu autorisieren.",
   "1cc3606699b32265": "Der Autorisierungsnachweis für die Anfrage an die Umgebung konnte nicht erstellt werden.",
   "4e2c7d3a46bfc1a4": "Die Anfrage an die Umgebung konnte nicht autorisiert werden.",
@@ -7386,11 +7389,6 @@
     ["account"],
     " · noch keine Projekte verknüpft. Verknüpfe eines mit einem Jira-Projekt, um seine Issues aufzulisten."
   ],
-  "0b09bc46b88344cf": [
-    "Verbunden als ",
-    ["account"],
-    " · noch keine Projekte verknüpft. Verknüpfe eines mit einem Plane-Projekt, um seine Issues aufzulisten."
-  ],
   "38eeb45ad3f80152": [
     [
       "count",
@@ -7432,8 +7430,6 @@
   "94e485621988ab44": ["Pfad: ", ["path"]],
   "ff56417bdb195448": ["Umgebung: ", ["environment"]],
   "d4c2ae84e841347e": ["Dadurch werden ", ["count"], " gruppierte Projekteinträge entfernt."],
-  "b6aa3f27cc520d79": "Diese Threads und alle archivierten Threads werden aus m4code gelöscht. Anbietersitzungen bleiben erhalten.",
-  "08f3d04f1df63076": "Alle archivierten Threads werden aus m4code gelöscht. Anbietersitzungen bleiben erhalten.",
   "bebcd316dae945d9": "Dadurch werden nur die Projekteinträge entfernt, nicht die Dateien auf der Festplatte.",
   "35dbd4fa0d95b57e": "Andere Einträge in diesem gruppierten Projekt sind nicht betroffen.",
   "0e54bead1984a4c7": "Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -7498,7 +7494,6 @@
     " erneut zu versuchen."
   ],
   "bea831d808c58a30": "Server-Update fehlgeschlagen:",
-  "9ff44e8f12b0b88e": "m4code-Tools",
   "4794fd5ae2302a97": [["count"], " immer erlaubt"],
   "7d58eea9b7b3617b": "Die Umgebungsdaten konnten nicht synchronisiert werden.",
   "1f18ce565b54190e": [
@@ -7655,8 +7650,8 @@
   "dd07bcf545851ad4": "Feedback konnte nicht an OpenAI gesendet werden",
   "b194c0c461e28712": ["Feedback an OpenAI gesendet.\n\nThread-ID: `", ["feedbackId"], "`"],
   "a1dbcb6bfbe48af8": ["Feedback konnte nicht an OpenAI gesendet werden.\n\n", ["errorMessage"]],
-  "7c3356f5c9b20257": "<1 Min.",
   "99176868269d7231": "Mehr",
+  "945d51eefb352167": "Ein Gast hat diesem Thread eine Nachricht geschickt. Sieh sie dir an, bevor du den Thread zurückstellst.",
   "9d8419ae066f8832": "Neu anordnen",
   "912fa18b4e5bb780": "Erledigt aufheben",
   "1fd83569bffef27c": "Zurückstellen aufheben",
@@ -7680,7 +7675,6 @@
   "86fd5e56fce46f08": "Konfigurierter Hook",
   "983f531acc51c3c2": "Warum werde ich das gefragt?",
   "2f74dfe54d8347e3": "Vollzugriff überspringt Genehmigungen, aber eine Nachfrageregel in den Einstellungen des Agenten trifft auf diese Aktion zu, daher fragt er trotzdem. Entferne diese Regel oder schränke sie ein, um diese Nachfragen zu beenden.",
-  "f4d08400697886a6": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. m4code kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
   "1c7d050a23500052": [
     [
       "count",
@@ -7912,11 +7906,22 @@
   "e6f8df86f9a695b1": "Komprimieren des Kontexts gestoppt",
   "652d49a870f94e28": ["Kontext komprimiert: ", ["before"], " → ", ["after"], " Tokens"],
   "16c02d4e869171fd": "Kontext komprimiert",
+  "5ef0f0c490befdec": ["Abgelehnt · ", ["label"]],
+  "dd7a0e610bf902ea": ["Gestoppt · ", ["label"]],
+  "9853fc48123a72bc": ["Fehlgeschlagen · ", ["label"]],
   "72161971be7a78f6": "Befehl läuft",
   "0ab0a23e9ef2d537": "Befehl fehlgeschlagen",
   "f1a5c9265c6696b0": "Befehl abgelehnt",
   "0e2fac3a29f00795": "Befehl gestoppt",
   "88a050751d858e0e": "Befehl ausgeführt",
+  "07376fb60aafbb40": ["Abgelehnt · ", ["path"]],
+  "fab434b13ad60559": ["Gestoppt · ", ["path"]],
+  "ab679a5ba95bf9b2": [["label"], " konnte nicht erstellt werden"],
+  "ff98175d9ea0ed3b": [["label"], " konnte nicht bearbeitet werden"],
+  "2c35be7a859941f0": [["label"], " wird erstellt"],
+  "be81ceabbb653b72": [["label"], " wird bearbeitet"],
+  "0f8f5455c3cd666f": [["label"], " erstellt"],
+  "e33b2780c2056117": [["label"], " bearbeitet"],
   "c86bded629290a45": [
     [
       "count",
@@ -7999,7 +8004,6 @@
     ]
   ],
   "55be5bf2ac6ed38e": [["first"], " und ", ["second"]],
-  "b3b574a4fc90cc14": [["items"], " und ", ["last"]],
   "645318050ff9cf71": "Gedanke",
   "fa44b4c161a9e427": ["Gedanke (×", ["count"], ")"],
   "db156f54150910d9": [
@@ -8481,90 +8485,6 @@
       }
     ]
   ],
-  "7497f3d835569bbe": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "m4code-Threads erstellt",
-        "declined": "Erstellen von m4code-Threads abgelehnt",
-        "failed": "m4code-Threads konnten nicht erstellt werden",
-        "inProgress": "m4code-Threads werden erstellt",
-        "other": "m4code-Threads werden erstellt",
-        "stopped": "Erstellen von m4code-Threads abgebrochen"
-      }
-    ]
-  ],
-  "29842bd0bf07a334": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "m4code-Thread gestartet",
-        "declined": "Starten eines m4code-Threads abgelehnt",
-        "failed": "m4code-Thread konnte nicht gestartet werden",
-        "inProgress": "m4code-Thread wird gestartet",
-        "other": "m4code-Thread wird gestartet",
-        "stopped": "Starten eines m4code-Threads abgebrochen"
-      }
-    ]
-  ],
-  "e7b2172e670e1960": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "m4code-Threads aufgelistet",
-        "declined": "Auflisten von m4code-Threads abgelehnt",
-        "failed": "m4code-Threads konnten nicht aufgelistet werden",
-        "inProgress": "m4code-Threads werden aufgelistet",
-        "other": "m4code-Threads werden aufgelistet",
-        "stopped": "Auflisten von m4code-Threads abgebrochen"
-      }
-    ]
-  ],
-  "dd57e5a84bd61a7a": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "m4code-Thread gelesen",
-        "declined": "Lesen eines m4code-Threads abgelehnt",
-        "failed": "m4code-Thread konnte nicht gelesen werden",
-        "inProgress": "m4code-Thread wird gelesen",
-        "other": "m4code-Thread wird gelesen",
-        "stopped": "Lesen eines m4code-Threads abgebrochen"
-      }
-    ]
-  ],
-  "a021d93e88e36145": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "An einen m4code-Thread gesendet",
-        "declined": "Senden an einen m4code-Thread abgelehnt",
-        "failed": "Senden an einen m4code-Thread fehlgeschlagen",
-        "inProgress": "Wird an einen m4code-Thread gesendet",
-        "other": "Wird an einen m4code-Thread gesendet",
-        "stopped": "Senden an einen m4code-Thread abgebrochen"
-      }
-    ]
-  ],
-  "e9ef3556ab682482": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Auf einen m4code-Thread gewartet",
-        "declined": "Warten auf einen m4code-Thread abgelehnt",
-        "failed": "Warten auf einen m4code-Thread fehlgeschlagen",
-        "inProgress": "Wartet auf einen m4code-Thread",
-        "other": "Wartet auf einen m4code-Thread",
-        "stopped": "Warten auf einen m4code-Thread abgebrochen"
-      }
-    ]
-  ],
   "f4dc2a76137673b2": [
     [
       "status",
@@ -8590,20 +8510,6 @@
         "inProgress": "Hintergrund-Wartevorgänge werden aktualisiert",
         "other": "Hintergrund-Wartevorgänge werden aktualisiert",
         "stopped": "Aktualisieren der Hintergrund-Wartevorgänge abgebrochen"
-      }
-    ]
-  ],
-  "08b60d174895b60b": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Unterbrechung eines m4code-Threads angefordert",
-        "declined": "Unterbrechen eines m4code-Threads abgelehnt",
-        "failed": "m4code-Thread konnte nicht unterbrochen werden",
-        "inProgress": "m4code-Thread wird unterbrochen",
-        "other": "m4code-Thread wird unterbrochen",
-        "stopped": "Unterbrechen eines m4code-Threads abgebrochen"
       }
     ]
   ],
@@ -9251,20 +9157,6 @@
       }
     ]
   ],
-  "cce725d4661927bb": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Metadaten des m4code-Threads aktualisiert",
-        "declined": "Aktualisieren der Metadaten des m4code-Threads abgelehnt",
-        "failed": "Metadaten des m4code-Threads konnten nicht aktualisiert werden",
-        "inProgress": "Metadaten des m4code-Threads werden aktualisiert",
-        "other": "Metadaten des m4code-Threads werden aktualisiert",
-        "stopped": "Aktualisieren der Metadaten des m4code-Threads abgebrochen"
-      }
-    ]
-  ],
   "4324218013bcca9f": [
     [
       "status",
@@ -9629,34 +9521,6 @@
       }
     ]
   ],
-  "edc39ac2213d369d": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "m4code-Feedback verfasst",
-        "declined": "Verfassen von m4code-Feedback abgelehnt",
-        "failed": "m4code-Feedback konnte nicht verfasst werden",
-        "inProgress": "m4code-Feedback wird verfasst",
-        "other": "m4code-Feedback wird verfasst",
-        "stopped": "Verfassen von m4code-Feedback abgebrochen"
-      }
-    ]
-  ],
-  "ecfd581e23ab3a11": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "m4code-Tools durchsucht",
-        "declined": "Durchsuchen von m4code-Tools abgelehnt",
-        "failed": "m4code-Tools konnten nicht durchsucht werden",
-        "inProgress": "m4code-Tools werden durchsucht",
-        "other": "m4code-Tools werden durchsucht",
-        "stopped": "Durchsuchen von m4code-Tools abgebrochen"
-      }
-    ]
-  ],
   "e9425ec49c42b470": "Gedanke",
   "547f96861c267f10": "Datei gelesen",
   "7e2c9d593ebbeb07": [["path"], " +", ["count"], " weitere"],
@@ -9747,6 +9611,48 @@
   "099eef32a2cf82a1": "Bildvorlage",
   "26916b8f5cd2d44b": "E-Mail-Vorlage",
   "06b52c7c27f85367": "Slack-Vorlage",
+  "1fa5fc7da32a345d": "Open VSX hat fehlerhafte Design-Details zurückgegeben.",
+  "c2e3c3c3b63ea680": "Open VSX hat zu lange für eine Antwort gebraucht.",
+  "027f403ccd41459f": "Die Open-VSX-Suche ist gerade nicht verfügbar.",
+  "4d61476f04edf4a9": "Open VSX hat eine unerwartet große Antwort zurückgegeben.",
+  "2e694fc04d46f45a": "Open VSX hat eine unlesbare Antwort zurückgegeben.",
+  "84f1da06fe6a969e": "Open VSX hat eine unlesbare Suchantwort zurückgegeben.",
+  "ec69f8d97868d1c4": "Die Design-Details von Open VSX sind nicht verfügbar.",
+  "6319cbefc79efd83": "Open VSX hat eine unerwartet große Detailantwort zurückgegeben.",
+  "ebae9b409a1fa046": "Open VSX hat ein unerwartet großes Manifest zurückgegeben.",
+  "2d4b659296aa63ad": "Erweiterungsmanifest",
+  "f6984f01415c7949": "Open VSX hat unlesbare Design-Details zurückgegeben.",
+  "97bc0c1adce990b6": "Die Design-Details von Open VSX sind gerade nicht verfügbar.",
+  "b1af34ecfb358375": [["description"], " ist kein gültiges JSON."],
+  "d7c1bbca6cd628f4": "Der Design-Pfad ist kein sicherer relativer Paketpfad.",
+  "ce1beeedeb1b46a6": "Der Design-Pfad verlässt das Erweiterungspaket.",
+  "9c16b6c4dda2ddbd": "Dieses Erweiterungspaket hat kein ZIP-Verzeichnis.",
+  "8960d0b3fbb841c4": "Dieses Erweiterungspaket hat ein ungültiges ZIP-Verzeichnis.",
+  "037fb626ffb2a749": "Dieses Erweiterungspaket enthält zu viele Dateien.",
+  "71a445a24349db4f": "Dieses Erweiterungspaket enthält nicht unterstützte ZIP64-Metadaten.",
+  "470973131e369710": "Dieses Erweiterungspaket überschreitet entpackt das sichere Importlimit.",
+  "d433b9cbdfdd059a": "Dieses Erweiterungspaket hat ein unsicheres Kompressionsverhältnis.",
+  "1c56b4b9364b22d4": [["description"], " fehlt im Erweiterungspaket."],
+  "95745db4630ee73f": [["description"], " hat unlesbare Größenangaben."],
+  "9d8ceefbe758be27": [["description"], " ist zu groß."],
+  "331d927b0401fd43": "Design-Includes sind zu tief verschachtelt.",
+  "a9fea5530c531a91": "Design-Includes enthalten einen Zyklus.",
+  "fecee82bdd64ccc9": "Diese Erweiterung verweist auf zu viele Design-Dateien.",
+  "91c6c1ad2a9d6a9c": "Dieses Open-VSX-Design konnte nicht heruntergeladen werden.",
+  "4af9ddcb8e34d86e": "Diese Design-Erweiterung ist zu groß für einen sicheren Import.",
+  "a70a730797ff0829": "Diese Open-VSX-Erweiterung hat kein lesbares Manifest.",
+  "1c63acc81dd47294": "Das Manifest dieser Open-VSX-Erweiterung ist zu groß.",
+  "7f5db54c4b687546": "Diese Erweiterung enthält keine Farbdesigns.",
+  "89d828d37f0323e9": "Diese Erweiterung enthält zu viele Farbdesigns für einen sicheren Import.",
+  "75c450c2fa57ab13": "Dieses Open-VSX-Design hat keine lesbare Prüfsumme.",
+  "0e3160abf579fbe3": "Die Prüfsummenantwort von Open VSX ist ungültig.",
+  "d714ff16813afa89": "Dieses Open-VSX-Design hat eine ungültige Prüfsumme.",
+  "5567f39cde88160b": "Dieses Open-VSX-Design hat die Integritätsprüfung nicht bestanden.",
+  "4d514e1225a5edba": "Dieses Open-VSX-Erweiterungspaket konnte nicht geöffnet werden.",
+  "fa5e7cd6b78fa81f": "Dieses Erweiterungspaket passt nicht zum ausgewählten Open-VSX-Design.",
+  "db8f903a7fe7f4bc": "Dieses Erweiterungspaket passt nicht zur angegebenen Lizenz.",
+  "1e04834c2ea257b5": "Mindestens ein Farbdesign dieser Erweiterung konnte nicht sicher importiert werden.",
+  "c6b2ce032370ce8d": "Diese Erweiterung hat keine kompatiblen Farbdesigns.",
   "a9fc75232c0c5868": [["ms"], " ms"],
   "e52d745db2bfc09c": [["minutes"], " Min. ", ["seconds"], " s"],
   "69643c4709fff61e": [["hours"], " Std. ", ["minutes"], " Min. ", ["seconds"], " s"],
@@ -9757,20 +9663,7 @@
   "b6696b946a92478c": [["name"], " (Setup, beim Erledigen)"],
   "28876a1af0f91aaf": [["name"], " (Setup)"],
   "88cabe9d3d76aa3c": [["name"], " (beim Erledigen)"],
-  "ea4f8fa5dfd41478": [
-    "Dieser Prompt ist länger als ",
-    ["maxLength"],
-    " Zeichen, daher hat m4code ihn nicht geöffnet."
-  ],
-  "b2a7405e77841f8f": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. m4code hat ihn nicht geöffnet.",
-  "86d07d74333bde0d": "Dieser Link verweist auf einen Pull Request, den m4code nicht lesen kann.",
   "7e2a2a42f64ae9aa": "Dieser Link enthält keinen Prompt.",
-  "0ca180219e537db6": "Dieser Link verweist auf ein Repository, das m4code nicht lesen kann.",
-  "82fb54e35ccc1aa9": [
-    "Wenn du stoppst, sendet ",
-    ["environment"],
-    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. m4code fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
-  ],
   "3dddfb8a85fbfab9": [
     "Wenn du stoppst, sendet ",
     ["environment"],
@@ -9814,15 +9707,8 @@
   "40c8e225eed10ca7": "Geplante Aufgabe aktualisieren",
   "0e50139ae52e8574": "Geplante Aufgabe löschen",
   "426e688beafeafb5": "Nach einem Geheimnis fragen",
-  "44f2ba278e67e2e6": "m4code-Threads erstellen",
-  "eba707afc939c5ea": "m4code-Thread starten",
-  "7841ecf0e1d67cea": "m4code-Threads auflisten",
-  "62135615e27e5363": "m4code-Thread lesen",
-  "e23e34a4cafdf6fb": "An einen m4code-Thread senden",
-  "d9d27b133fec2de6": "Auf einen m4code-Thread warten",
   "6c0f36e93d8e8707": "Workflow stoppen",
   "ad9eee7524568002": "Hintergrund-Wartevorgänge aktualisieren",
-  "fee79a218653aec9": "m4code-Thread unterbrechen",
   "c2df5bdda884d8bc": "Thread an einen Git-Worktree übergeben",
   "d27ed5407327d529": "Worktree-Status des Threads abrufen",
   "fc504215ae399b8d": "Status des Vorschaubrowsers abrufen",
@@ -9869,7 +9755,6 @@
   "b8f026420851a65e": "Thread-Inhalte durchsuchen",
   "5f92fd5ae0997594": "Thread-Übertragungen lesen",
   "51dba0dc3fafe4af": "Thread organisieren",
-  "518d5f5926c0320e": "Metadaten des m4code-Threads aktualisieren",
   "bfe15d7f26aa7012": "Branches des Arbeitsbereichs auflisten",
   "509b376752a0aaac": "Vorschau-Tabs auflisten",
   "289a225a6b746ff3": "Vorschau-Tab schließen",
@@ -9897,6 +9782,35 @@
   "adc1435d48c7bf60": "HTML-Seite rendern",
   "badd5d18a9ce67c5": "Nachricht senden",
   "0a88f7770070aeed": ["Terminal ", ["number"]],
+  "ad2f325760285323": [
+    "Die Farbe für „",
+    ["role"],
+    "“ muss eine literale CSS-Farbe sein, etwa oklch(0.62 0.2 280)."
+  ],
+  "d5dfb268e502f3b3": "Design-Farben müssen Objekte sein.",
+  "dd60a46ac888eaea": ["„", ["role"], "“ ist keine unterstützte Design-Farbrolle."],
+  "8a864eb35972718e": "Füge der Design-Datei mindestens eine Farbrolle hinzu.",
+  "e2d0451ba6d5d4b9": ["„", ["name"], "“ des Designs muss eine literale CSS-Farbe sein."],
+  "3dd8c94d9649c4fd": "Design-Dateien müssen ein JSON-Objekt enthalten.",
+  "707881616f159f66": [
+    "Diese Design-Datei verwendet eine nicht unterstützte Version. Erwartet: ",
+    ["version"],
+    "."
+  ],
+  "5b6419104919e4c6": "Design-Dateien brauchen einen Namen (höchstens 48 Zeichen).",
+  "fca3d4d32e9d71cf": "Design-Dateien brauchen eine Darstellung „light“ oder „dark“.",
+  "5333882d6c788a59": "Design-Dateien brauchen ein colors-Objekt.",
+  "0e8dde6012141c76": "Design-IDs dürfen nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.",
+  "3d51a008799623ef": ["Die Design-ID „", ["id"], "“ ist reserviert."],
+  "1b5616c4e07395de": "Design-Sammlungen brauchen eine gültige ID und Bezeichnung.",
+  "ba7d611583efec3f": ["Design-CSS muss Text mit höchstens ", ["max"], " Zeichen sein."],
+  "2824b01c94cdc642": "Design-Varianten müssen ein Objekt sein.",
+  "cae547f9f04e2b93": "Design-Varianten dürfen nur „light“ oder „dark“ heißen.",
+  "52655ea85f8fb5ab": [
+    "Design-Varianten dürfen die Basisdarstellung „",
+    ["appearance"],
+    "“ nicht wiederholen."
+  ],
   "c6fd2848c9e031cd": ["Lizenzeintrag ", ["number"], " ist kein Objekt."],
   "2b05c9878fcc5d2a": ["Lizenzeintrag ", ["number"], " hat eine ungültige Struktur."],
   "16cb762620e33d30": "Das Manifest der Open-Source-Lizenzen hat ein nicht unterstütztes Format.",
@@ -9923,6 +9837,8 @@
   "68a6002c522ab033": ["Datei gelesen +", ["count"], " weitere"],
   "27b24e3e8eaada60": [["path"], " gelesen +", ["count"], " weitere"],
   "1eda8f0046341481": [["path"], " gelesen"],
+  "15166c1be00d83be": "Nicht verfügbar",
+  "9934be8a15d616f3": [["amount"], " (teilweise)"],
   "730cbd27813906fc": [
     [
       "count",
@@ -10006,6 +9922,9 @@
   "83f1507db48c66df": "wird jetzt zurückgesetzt",
   "39adbae8d6cc5a6e": ["in ", ["duration"]],
   "ef8e07afd76da1f0": ["↻ ", ["duration"]],
+  "5a9071da109c45cb": "Diese Design-Datei ist kein gültiges JSON.",
+  "891e0ec4c7b45484": "VS-Code-Design",
+  "a7bcc4ed3e4e3383": "Dieses VS-Code-Design hat keine Farbe „editor.background“, daher lässt sich keine Palette daraus erstellen.",
   "816a5b426cba009e": "Archiv",
   "16da8b4d8924a6a2": "Chat",
   "e16a5f04ad34bea6": "Geplante Aufgabe bearbeiten",
@@ -10020,7 +9939,6 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Vorschau",
   "72204cfcf2944f48": "Mobile Steuerung für deine laufenden Coding-Umgebungen",
-  "14fc43b5befecc8e": "m4code, Threads",
   "fef8fba3d31d6e90": ["Hochladen von ", ["name"], " wiederholen"],
   "c487d01b5d9e8bf4": [["name"], " wird hochgeladen, ", ["percent"], " %"],
   "b7fc3c8b11777d62": [["name"], " öffnen"],
@@ -10130,6 +10048,8 @@
   "fd9d2ae3840573a0": "Speichern und Teilen von Dateien ist auf diesem Gerät nicht verfügbar.",
   "5190febb53736f24": "Das Teilen-Menü konnte nicht geöffnet werden. Versuch es erneut.",
   "b90994319a7ac242": "Keine App auf diesem Gerät kann dieses Format anzeigen. Speichere oder teile es, um es anderswo zu öffnen.",
+  "624eea0e74492d5d": "Diese Datei wird im Dateibetrachter geöffnet.",
+  "6d55f7af5d5b5d2c": "Öffnen",
   "cca98c0d56cffc58": "Die Datei konnte nicht geöffnet werden. Prüfe die Verbindung und versuch es erneut.",
   "4d258e6c91caf3af": "Der Anhang konnte nicht heruntergeladen werden. Prüfe die Verbindung und versuch es erneut.",
   "9767cd85f2cdc1fd": "Der Anhang konnte nicht zum Teilen vorbereitet werden.",
@@ -10248,6 +10168,7 @@
   "3326a14ee3ac5341": "Zum Chat hinzufügen",
   "3751256d2cd6d469": "Vollständigen Pfad kopieren",
   "a8d56811af708de0": "Relativen Pfad kopieren",
+  "0a669d9783403000": "Diff öffnen",
   "e3c66e03f487e479": "URL kopieren",
   "dc739255cb39d311": "Im Dateibetrachter öffnen",
   "bfea4e1c08096661": "Video wird gespeichert…",
@@ -10952,26 +10873,6 @@
   "c8d9ad531533cb32": [["status"], " Pull Request ", ["number"], ", ", ["title"]],
   "ef739f0494c3851b": ["Thread ", ["title"], " öffnen"],
   "ccb1bd8c7385aa66": "Issue wird geladen",
-  "dd9fcfe87ea82d44": [
-    "Vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "geschlossen"
-  ],
-  "a2660cb34c30e67d": [
-    "Vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " ",
-    "eröffnet"
-  ],
   "115e0df4e8da2704": "Zugewiesene Personen",
   "7dd58ad67a6de5ba": "niemand",
   "325276a3fe4e9d12": "Verknüpfte Pull Requests",
@@ -10999,6 +10900,8 @@
   "276b8f37e4b18bd0": "Inspektor skalieren",
   "94aec532dda0da44": "Der Inspektor konnte nicht angezeigt werden",
   "37f93cf8a394f529": "Suchen",
+  "99787fcc8906b220": "Emoji",
+  "aa0df4eab06f5182": "Buchstaben",
   "c2d5baa7f1db1236": "Inhalt maximieren",
   "01b207e2441ffb52": "Seitenleiste anzeigen",
   "12019a2608ba018f": "Detailbereich skalieren",
@@ -11275,14 +11178,6 @@
   ],
   "14ef7f4326f2df8f": "Laden der übrigen Dateien wiederholen",
   "129a5cce3c991555": "Keine Aktivität entspricht diesen Filtern.",
-  "eee7d2e73ea2c1eb": [
-    "Aktualisiert vor",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "624da266e73f125b": "Wähle eine aktuelle Zeile und dann „Entwurf in diese Zeile verschieben“ in ihrem Menü.",
   "8731a3896978fa9f": "Der Branch hat sich geändert. Lade neu, bevor du Zeilenkommentare hinzufügst.",
   "099f09dc56979b98": "Weitere Dateien werden geladen…",
@@ -11722,8 +11617,20 @@
       "v": "v"
     }
   ],
+  "a36c546f930bd744": "Mit einem Beispiel beginnen",
   "9a37cdfacc43fef7": [["subtitle"], " ", ["reason"]],
   "3df28e6504fad0c4": "Verwende den Filter oben, um eine verbundene Umgebung auszuwählen.",
+  "44b60fcd0e8fdf12": "Dieser Verbindung fehlt die Berechtigung, Einstellungen in der ausgewählten Umgebung zu ändern.",
+  "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
+  "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
+  "ed16b7112186fcee": "In deinen Agenten gefunden",
+  "8459848bb2b3b3ec": "MCP-Server werden geprüft …",
+  "01d3bf21b276a7dc": "MCP-Server konnten nicht geprüft werden",
+  "ab2634e4754978dc": "Keine MCP-Server",
+  "474caea13d8fc842": "In dieser Umgebung sind keine MCP-Server konfiguriert.",
+  "68175de4e6df4d1d": [["server"], " entfernen?"],
+  "e13ac17ecd1cdcd8": "m4code signs out unless another configuration uses this sign-in.",
+  "0ad5ac8238d81bd6": "Agents stop getting it from m4code.",
   "5debd2174f396089": "Ausgewählte Projekt-Checkouts verwenden unterschiedliche Werte",
   "2e07ac73a545eb58": "Ausgewählte Umgebungen verwenden unterschiedliche Werte",
   "3c65f5fcf5915911": "Gemischt",
@@ -11744,6 +11651,10 @@
   "c47dc3908b63dd1e": "Auf zwei Zeilen umbrechen",
   "e829707b333ba513": [["item"], " anzeigen als"],
   "7eb7d22f232d5a47": [["item"], " ausblenden"],
+  "3945df5ce3096fc9": ["Abmelden von ", ["server"]],
+  "ca1bdac0c5379462": [["server"], " erneut prüfen"],
+  "d5756b4e8aa1eda4": ["Turn ", ["server"], " back on for agents in m4code"],
+  "043ca7a7709b5519": ["Remove ", ["server"], " from m4code"],
   "51193c00b6c7443c": "Diese Umgebung",
   "8fad9df87dfc16db": "Modelle oder Sprachen suchen",
   "840f960ceb691cbb": "Transkriptionsmodelle schließen",
@@ -11921,6 +11832,7 @@
   ],
   "43c5fbd02c6f330a": "Weniger anzeigen",
   "918cd5477d0c0e9b": "Vollständige Nachricht anzeigen",
+  "8d152cc8a5489b5d": "Wert",
   "4be158f9c86c2b99": "Keine passenden Erwähnungen.",
   "9202658afc17a39b": "Keine Skills gefunden.",
   "4381c94345c4140e": "Keine passenden Befehle.",
@@ -12094,7 +12006,6 @@
     " kann nicht geladen werden"
   ],
   "22061afc7cad5f74": "Adresse der Seite, die dein Browser geöffnet hat",
-  "f5844f438d3cc799": [["server"], " für Agenten in m4code deaktivieren"],
   "8aecbd38f1facf71": "Erlaube den Zugriff in deinem Browser. Danach öffnet er eine Seite, die vielleicht nicht lädt: Kopiere die Adresse dieser Seite und füge sie hier ein.",
   "4740c38b2edd194d": "Nur lesen. Diese Subagenten können keine Nachrichten annehmen.",
   "5a0125dd9241cdec": "Wird geladen…",
@@ -12696,7 +12607,6 @@
   ],
   "1f8486f9b5a75976": "Nutzungszugriff konnte nicht gespeichert werden",
   "411d9136c9e0dae3": "Agenten-Nutzung anzeigen?",
-  "a4c7106bde0d23bf": "m4code liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
   "16d1331d666983ae": "Du kannst das für jeden Agenten in den Web- oder Desktop-Einstellungen unter Anbieter ändern.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Erlauben",
@@ -12848,16 +12758,7 @@
   "7b24d6356be51736": "Diktieren starten",
   "6cd19936ba9f9f89": "Diktieren wiederholen",
   "136e886dfbe5951a": "Die Sprachaufnahme ist nicht bereit. Versuch es erneut.",
-  "6bf9e805202d1f0a": "Aktualisiere m4code, um in einer Umgebung zu transkribieren.",
   "60fbd9ca94b40a70": ["Begründung für ", ["title"]],
-  "5609160185fd6322": [
-    "gefragt",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
   "15cf3d003cde7ed7": [
     {
       "i": 1,
@@ -12866,47 +12767,6 @@
     " braucht eine Begründung."
   ],
   "9de4e24c9273b496": "Diese Verbindung kann Ausführungen lesen, aber nicht beantworten.",
-  "de0fac3298075778": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " · gestartet",
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    }
-  ],
-  "4706e84535c91ec9": [
-    "von dir,",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "182751b6ee839a4a": [
-    "beantwortet",
-    " ",
-    {
-      "i": 1,
-      "v": "v"
-    }
-  ],
-  "9697d26849df3c8d": [
-    "von ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    ",",
-    " ",
-    {
-      "i": 2,
-      "v": "v"
-    }
-  ],
   "f86e230035fbc5eb": "Issues filtern",
   "34bb3200495d37ad": "Pull Requests filtern",
   "51e4c77f8ed218f0": [
@@ -13099,11 +12959,14 @@
   "a1c25237e923958d": "Vibration",
   "0a118e17be80ac33": "vibrieren",
   "305873990baf4738": "Threads in der Seitenleiste in Projektordnern gruppieren. Angeheftete Threads bleiben oben, Zurückgestellte und Erledigte bleiben unter den Ordnern.",
+  "76d55f86413808ad": "Gruppenfarbe als Hintergrund",
   "36cb362e5532a52c": "Schlichte Seitenleiste ausschalten",
   "2538540e3b2f58ed": "Schlichte Seitenleiste einschalten",
   "ccc1e5c173b087a2": "Schlichte Seitenleiste (nach Projekt gruppieren)",
-  "e383e5fef833243b": "Gruppe umbenennen",
   "016a8894ec3445da": "Gruppierung aufheben",
+  "dabce79473702a2b": "Gruppe reaktivieren",
+  "eb14d290369ac632": "Gruppe zurückstellen…",
+  "4c8a1ee83d5e3939": "Gruppe konnte nicht zurückgestellt werden",
   "0d3c18666db35887": ["Gruppenaktionen für ", ["name"]],
   "f5deed8066f7edd5": "In Gruppe verschieben",
   "56b266bf0bdd0a1c": "Zu Gruppe hinzufügen",
@@ -13142,6 +13005,7 @@
   "5de57696f3ecc2e5": "Blendet die Threads der Gruppe aus.",
   "1055bdbfa8f7525f": "Threads einer Gruppe stehen zusammen, auch über Projekte und Rechner hinweg.",
   "1d712cbfb1c36bc6": "Gruppenname",
+  "908656813038aaad": "Symbol entfernen",
   "2f50aa20dc2b1bf0": "Thread-Gruppen",
   "d8869422c5aa73ba": "schlichte Seitenleiste",
   "389e6062b31e2e28": "nach Projekt gruppieren",
@@ -13162,11 +13026,7 @@
   "d026e4c5624bd14c": [["title"], " anheften"],
   "4b3c32488aeb6888": ["Die Sitzung dieses Geräts auf ", ["host"], " ist abgelaufen"],
   "4f999b756625e3c9": ["Der Zugriff dieses Geräts auf ", ["host"], " wurde widerrufen"],
-  "49e832debb4fb3f7": ["m4code auf ", ["host"], " hat die Anmeldung dieses Geräts nicht erhalten"],
-  "f52e80be43a5e81f": ["m4code auf ", ["host"], " hat den Anmeldenachweis dieses Geräts abgelehnt"],
   "99764ff16fb386f2": ["Dieses Gerät hat keine Berechtigung für den Zugriff auf ", ["host"]],
-  "4c13c1254ab852c3": ["m4code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
-  "ce5284a77d20882d": ["m4code auf ", ["host"], " hat nicht geantwortet"],
   "296de0abdaad2844": [
     "Die Sitzung dieses Geräts auf ",
     ["host"],
@@ -13205,9 +13065,124 @@
   "3db2fe8775c0c11c": "Die Umgebungssitzung wurde widerrufen.",
   "dfed99393c514126": "Diese Umgebungssitzung ist abgelaufen. Lade die Seite neu oder kopple dieses Gerät erneut.",
   "e86e515f1ecc08b7": "Diese Umgebungssitzung wurde widerrufen. Kopple dieses Gerät erneut, um den Zugriff wiederherzustellen.",
-  "bd9d6bf601f76bfb": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende m4code und öffne es erneut.",
   "efe351f7ec99eea8": "Diese Antwort konnte nicht vorgelesen werden.",
   "15dd6ee655517763": "Wiedergabe konnte nicht fortgesetzt werden.",
+  "e91952ce5869d80c": "jetzt",
+  "a97d902d2ae15d65": [["count"], " Min."],
+  "0cb3ef0a31d378bd": [["count"], " Std."],
+  "1c5bbc27975de5fd": [["count"], " T."],
+  "b14f3ea04823081f": "gerade eben",
+  "e8218ab1e3f848fe": ["vor ", ["count"], " Min."],
+  "2ca22ce96f00d9a1": ["vor ", ["count"], " Std."],
+  "fa500368c74b6c98": ["vor ", ["count"], " T."],
+  "72cd46bcad05b934": "her",
+  "9f42ea1a264a99bd": [
+    "Geöffnet ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "dd64ea6549b72a54": [
+    "Geschlossen ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "0ae5631a48a3f69f": [
+    "Aktualisiert ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "6788f89a9d8b676d": [
+    "gefragt ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "82db057fe2984d62": [
+    "beantwortet ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "87b26e723e2264c4": [
+    "von dir, ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "f1acf6250b2122a1": [
+    "von ",
+    ["who"],
+    ", ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
+  "0423fedc1a75d222": [
+    ["workflow"],
+    " · gestartet ",
+    [
+      "unit",
+      "select",
+      {
+        "hours": ["vor ", ["count"], " Std."],
+        "minutes": ["vor ", ["count"], " Min."],
+        "now": "gerade eben",
+        "other": ["vor ", ["count"], " T."]
+      }
+    ]
+  ],
   "a64fc1719e73c34e": "Ab hier vorlesen",
   "96596a9c1cf43dcc": "Vorlesen fehlgeschlagen",
   "728880184d08afe6": [["speed"], "×"],
@@ -13275,7 +13250,6 @@
   "06159fe223ae0433": "Codeblöcke überspringen",
   "95be9183d2878d55": "Vorschau beenden",
   "92d17671e6a4dff8": "Vorschau abspielen",
-  "8a2a38c753e87c65": "Das ist m4code. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
   "8ed56457c94b3078": "Läuft in der ausgewählten Umgebung, sodass Antworten vorgelesen werden, ohne sie zu verlassen.",
   "635dac88b4f0e978": ["Download von ", ["name"], " abbrechen"],
   "f3df412f1662e110": [["percent"], " % heruntergeladen"],
@@ -13625,6 +13599,15 @@
   "a49146194dd37d55": "Wartet, bis die aktuelle Runde endet, und startet dann eine neue Runde.",
   "db00c929f2ff47c0": "Umlenken oder starten",
   "8f978068b714399f": "Lenkt die aktuelle Runde um, wenn sie neue Eingaben annehmen kann. Andernfalls verhält es sich wie „Einreihen“, das eine neue Runde startet, wenn der Thread inaktiv ist.",
+  "e28153207f21dbf5": "Täglich um 02:00",
+  "c7ad0565a997b609": "Nächtliche Abhängigkeitsprüfung",
+  "a9578aef80c2bf95": "Veraltete Abhängigkeiten aktualisieren und einen PR öffnen, wenn die Tests bestehen.",
+  "e8026bc1ecebaeb9": "Werktags um 09:30",
+  "6e3e60deba762662": "Neue Issues sichten",
+  "4d9fd9a664938601": "Seit gestern eröffnete Issues labeln und zusammenfassen.",
+  "3a213909e52af774": "Alle 6 Stunden",
+  "6cb54d08789d796f": "Instabile Tests beobachten",
+  "0b56144cfba079e9": "Die instabile Testsuite erneut ausführen und Tests melden, die zweimal fehlgeschlagen sind.",
   "ed38905fcb789a13": [
     "Deine Sitzung auf ",
     ["targetName"],
@@ -13636,8 +13619,6 @@
   "99cddd640ca89e9f": "Einschalten, um ohne Kopplungscode zu verknüpfen.",
   "36f90da0385c22bf": ["Verbindung zu ", ["target"], " wird hergestellt…"],
   "9a0dec0467a9d35e": ["Verbindung zu ", ["target"], " konnte nicht hergestellt werden."],
-  "50a46a2db4c4432b": [["target"], " ist in m4code nicht online."],
-  "3c3fcfd872a84db6": "Starte m4code dort und verbinde dich neu, um ohne Kopplungscode zu verknüpfen.",
   "c582e63ceef6b938": "Gate-Skript (optional)",
   "88ce790ab2ad728f": "Läuft vor jedem geplanten Lauf. Der Agent startet nur, wenn es mit 0 endet.",
   "b751a2090c6d9411": "Läuft vor jedem geplanten Lauf. Der Agent startet nur, wenn es mit 0 endet.",
@@ -13683,6 +13664,7 @@
   "025dcc42eb22e58a": "Threads bei deiner letzten Nachricht öffnen",
   "3b2d9ef9d4799c03": "Threads öffnen",
   "a4b4399b75cd2179": "Zeigt deine letzte Nachricht oben und die Antwort darunter, statt ans Ende zu springen.",
+  "b7a6a8d6c37949f6": [["name"], " auf einen anderen Rechner verschieben"],
   "16c8e9fab922a117": "Dieses Widget wurde gelöscht",
   "78ec8705c8d14b46": "Aktualisiert {time}",
   "90edb9eecfedfd91": "Home-Bildschirm-Widgets",
@@ -13757,7 +13739,6 @@
   "25bccb6a4e3571f5": "Dieser Thread wurde nicht geladen. Prüfe, ob seine Umgebung verbunden ist.",
   "159da61a487ae4d0": ["An ", ["title"], " gesendet."],
   "200b4b8a0e780bff": "Dieses Projekt wurde nicht geladen. Prüfe, ob seine Umgebung verbunden ist.",
-  "c11a06978da64472": "m4code konnte die Branches des Projekts nicht lesen. Versuch es noch einmal.",
   "bde35a67a94a3e42": [
     "Chat in ",
     ["project"],
@@ -13765,13 +13746,312 @@
   ],
   "6310de4b0aa9e385": ["Chat in ", ["project"], " gestartet."],
   "af14d98ea14638ce": [["title"], " gestartet."],
-  "eebafb8caecc5785": "m4code konnte das nicht ausführen.",
   "f4b11cba3f95acdb": "Home-Bildschirm-Widget",
   "3de27c47288a73e8": "Widget wird geladen…",
   "79660b93d914e497": "Dieses Widget wurde gelöscht.",
   "c9dfe145a351c5d0": "Home-Bildschirm-Widget",
   "2c8c9a369371dbc7": "Home-Bildschirm-Widgets werden in dieser App nicht unterstützt.",
   "6759f4c70136add9": "Zum Home-Bildschirm",
+  "4db0f99622091c2c": "Dieses Widget konnte nicht geladen werden. Prüfe, ob seine Umgebung verbunden ist.",
+  "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
+  "184a922d82984a2b": "Diese Skill-Anweisungen würden die Nachricht zu lang zum Senden machen. Kürze den Entwurf oder wähle einen kürzeren Skill.",
+  "0a0aefcbfebac904": [["hop"], " · Fehlgeschlagen"],
+  "1200e62a6d540c14": [["hop"], " · Nicht geprüft"],
+  "35191466396e93e0": ["+", ["percent"], " % jetzt"],
+  "eb1790e015a8b351": ["+", ["percent"], " % Wird gleich zurückgesetzt"],
+  "8e371011c030c973": ["+", ["percent"], " % in ", ["duration"]],
+  "69b9a667f6add019": ["Referenz in ", ["source"]],
+  "01f380277ae6cf9a": "Bitte einen Agenten in m4code, ein Widget zu erstellen",
+  "0e57f931e482876c": ["m4code auf ", ["environment"], " aktualisieren"],
+  "3bcb54e39a1078c0": [
+    "Auf ",
+    ["environment"],
+    " läuft eine m4code-Version, die ihre localhost-Seiten nicht auf diesem Gerät öffnen kann. Aktualisiere sie dort und versuche es dann erneut."
+  ],
+  "b9a2f7211ddaeb75": "Erlaube m4code in den Einstellungen, Fotos hinzuzufügen.",
+  "a87eac5a064f2fbe": [
+    "Noch ",
+    ["free"],
+    " frei, wo m4code seine Daten und Worktrees speichert. Agents schlagen fehl, sobald der Speicher voll ist. Entferne Worktrees, die du nicht mehr brauchst."
+  ],
+  "cafe83b2ac1d354b": "Das hat zu lange gedauert, daher hat m4code es nicht ausgeführt. Versuch es noch einmal.",
+  "b05635a39f429ef2": "Aktualisiere den m4code-Server der Umgebung, um Issues zu durchsuchen.",
+  "15650991285e2458": "JetBrains Mono",
+  "faae9e192503e56a": "Bitte einen Agenten um ein Widget, etwa „ein Widget mit meinen offenen PRs“. Füge dann das m4code-Widget zu deinem Home-Bildschirm hinzu und wähle es aus.",
+  "17f90f5512c644de": "Agenten melden auch selbstständig Probleme mit m4code, auf die sie stoßen.",
+  "14a5f5561d19523b": "Auf einem Mac neue Worktrees aus einem im m4code-Home-Ordner zwischengespeicherten Checkout klonen, statt jede Datei zu schreiben. Verwendet den normalen Git-Checkout, wenn das nicht geht. Beim Ausschalten wird der Cache gelöscht.",
+  "7b350350fa2af86d": "Von m4code gesendet",
+  "13928ac4199e27ce": [["organization"], " verwaltet die Updates von m4code."],
+  "ae66332a24f53cf5": [
+    ["organization"],
+    " verwaltet die Updates von m4code. Nur stabile Versionen können installiert werden."
+  ],
+  "9859d0a9a302b045": [
+    "Kontext vorbereiten, während der Agent mit ",
+    ["providers"],
+    " arbeitet. Für ",
+    ["openCode"],
+    " werden Änderungen beim nächsten Start des Servers durch m4code wirksam. In Codex-Tests sanken Pausen von 7–8 Sekunden auf etwa 20 ms. Codex benötigt Remote-Kompaktierung v2 und übernimmt Änderungen im nächsten Zug."
+  ],
+  "55ae2644456b4d00": "Gib m4code in Systemeinstellungen → Datenschutz & Sicherheit den Festplattenvollzugriff und versuche es dann erneut.",
+  "a377ca7b792b1265": "macOS kann lokale Agenten und ihre Tools zum Speicherverbrauch von m4code zählen.",
+  "169768e9c091ef6e": [
+    "Lokale Agenten und ihre Tools nutzen etwa ",
+    ["usage"],
+    ". macOS kann diesen Speicher zu m4code zählen."
+  ],
+  "5b023158fd48c3b9": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " m4code-Feedbackbericht verfasst"],
+        "other": [["count"], " m4code-Feedbackberichte verfasst"]
+      }
+    ]
+  ],
+  "a66e826354819346": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ", ["count"], " m4code-Feedbackbericht zu verfassen"],
+        "other": ["Versucht, ", ["count"], " m4code-Feedbackberichte zu verfassen"]
+      }
+    ]
+  ],
+  "ffd7e6dde19c896a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["m4code-Tools ", ["count"], "-mal durchsucht"],
+        "other": ["m4code-Tools ", ["count"], "-mal durchsucht"]
+      }
+    ]
+  ],
+  "4e3e4f7e2ade352b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, m4code-Tools ", ["count"], "-mal zu durchsuchen"],
+        "other": ["Versucht, m4code-Tools ", ["count"], "-mal zu durchsuchen"]
+      }
+    ]
+  ],
+  "80fa8fc9f4563094": [
+    "Dieser Client benötigt einen neueren Server. Aktualisiere m4code auf ",
+    ["host"],
+    ", um dich zu verbinden."
+  ],
+  "04a56fb1891423fd": [["host"], " verwendet eine ältere m4code-Version"],
+  "0d966bff909fe55e": ["m4code auf ", ["host"], " hat eine unerwartete Antwort gesendet"],
+  "19c4b0db578da765": "Verbinde dieses Gerät mit dem Internet. m4code verbindet sich von selbst neu.",
+  "48974a54fbd0b8b2": ["Aktualisiere m4code auf ", ["host"], "."],
+  "3a5d142e58b1f8f9": "Starte m4code auf diesem Gerät neu.",
+  "3ac3b8284ca1b832": ["Stelle sicher, dass m4code auf ", ["host"], " läuft."],
+  "8e4104420962630c": ["m4code auf ", ["host"]],
+  "2a2874648a6e9d2d": [
+    "Unter dieser Adresse läuft jetzt eine andere m4code-Installation (",
+    ["actual"],
+    ", nicht ",
+    ["expected"],
+    "). Entferne diese Verbindung und füge sie erneut hinzu."
+  ],
+  "c37292fb85a667a4": ["m4code auf ", ["host"], " war zu beschäftigt, um zu antworten."],
+  "61d975773ba250ed": [
+    "Aktualisiere m4code auf ",
+    ["host"],
+    " manuell; es kann sich nicht selbst aktualisieren."
+  ],
+  "3f9c269b78a1c62c": [["host"], " ist nicht mit einer kompatiblen m4code-Version zurückgekommen."],
+  "71ef516a6e88d519": "Der DPoP-Nachweisschlüssel konnte nicht geladen werden.",
+  "02683ad8023a5463": "Der m4code-Server dieser Umgebung wählt die Versionen der Geräte-Tools für sich und seine SSH-Hosts selbst. Aktualisiere diesen Server, um neuere Tool-Versionen zu erhalten; ein Update nur deines Browsers oder der mobilen App aktualisiert keinen Remote-Server.",
+  "0b09bc46b88344cf": [
+    "Verbunden als ",
+    ["account"],
+    " · noch keine Projekte verknüpft. Verknüpfe eines mit einem Plane-Projekt, um seine Issues aufzulisten."
+  ],
+  "b6aa3f27cc520d79": "Diese Threads und alle archivierten Threads werden aus m4code gelöscht. Anbietersitzungen bleiben erhalten.",
+  "08f3d04f1df63076": "Alle archivierten Threads werden aus m4code gelöscht. Anbietersitzungen bleiben erhalten.",
+  "9ff44e8f12b0b88e": "m4code-Tools",
+  "f4d08400697886a6": "Vollzugriff überspringt Genehmigungen, aber der Agent hält trotzdem für einige eigene Sicherheitsprüfungen an, die keine Einstellung überspringen kann, etwa beim Löschen eines Pfads, den er nicht prüfen kann. m4code kann diese nicht abschalten. Prüfe also die Anfrage und genehmige sie, wenn sie deinen Erwartungen entspricht.",
+  "7497f3d835569bbe": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "m4code-Threads erstellt",
+        "declined": "Erstellen von m4code-Threads abgelehnt",
+        "failed": "m4code-Threads konnten nicht erstellt werden",
+        "inProgress": "m4code-Threads werden erstellt",
+        "other": "m4code-Threads werden erstellt",
+        "stopped": "Erstellen von m4code-Threads abgebrochen"
+      }
+    ]
+  ],
+  "29842bd0bf07a334": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "m4code-Thread gestartet",
+        "declined": "Starten eines m4code-Threads abgelehnt",
+        "failed": "m4code-Thread konnte nicht gestartet werden",
+        "inProgress": "m4code-Thread wird gestartet",
+        "other": "m4code-Thread wird gestartet",
+        "stopped": "Starten eines m4code-Threads abgebrochen"
+      }
+    ]
+  ],
+  "e7b2172e670e1960": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "m4code-Threads aufgelistet",
+        "declined": "Auflisten von m4code-Threads abgelehnt",
+        "failed": "m4code-Threads konnten nicht aufgelistet werden",
+        "inProgress": "m4code-Threads werden aufgelistet",
+        "other": "m4code-Threads werden aufgelistet",
+        "stopped": "Auflisten von m4code-Threads abgebrochen"
+      }
+    ]
+  ],
+  "dd57e5a84bd61a7a": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "m4code-Thread gelesen",
+        "declined": "Lesen eines m4code-Threads abgelehnt",
+        "failed": "m4code-Thread konnte nicht gelesen werden",
+        "inProgress": "m4code-Thread wird gelesen",
+        "other": "m4code-Thread wird gelesen",
+        "stopped": "Lesen eines m4code-Threads abgebrochen"
+      }
+    ]
+  ],
+  "a021d93e88e36145": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "An einen m4code-Thread gesendet",
+        "declined": "Senden an einen m4code-Thread abgelehnt",
+        "failed": "Senden an einen m4code-Thread fehlgeschlagen",
+        "inProgress": "Wird an einen m4code-Thread gesendet",
+        "other": "Wird an einen m4code-Thread gesendet",
+        "stopped": "Senden an einen m4code-Thread abgebrochen"
+      }
+    ]
+  ],
+  "e9ef3556ab682482": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Auf einen m4code-Thread gewartet",
+        "declined": "Warten auf einen m4code-Thread abgelehnt",
+        "failed": "Warten auf einen m4code-Thread fehlgeschlagen",
+        "inProgress": "Wartet auf einen m4code-Thread",
+        "other": "Wartet auf einen m4code-Thread",
+        "stopped": "Warten auf einen m4code-Thread abgebrochen"
+      }
+    ]
+  ],
+  "08b60d174895b60b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Unterbrechung eines m4code-Threads angefordert",
+        "declined": "Unterbrechen eines m4code-Threads abgelehnt",
+        "failed": "m4code-Thread konnte nicht unterbrochen werden",
+        "inProgress": "m4code-Thread wird unterbrochen",
+        "other": "m4code-Thread wird unterbrochen",
+        "stopped": "Unterbrechen eines m4code-Threads abgebrochen"
+      }
+    ]
+  ],
+  "cce725d4661927bb": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Metadaten des m4code-Threads aktualisiert",
+        "declined": "Aktualisieren der Metadaten des m4code-Threads abgelehnt",
+        "failed": "Metadaten des m4code-Threads konnten nicht aktualisiert werden",
+        "inProgress": "Metadaten des m4code-Threads werden aktualisiert",
+        "other": "Metadaten des m4code-Threads werden aktualisiert",
+        "stopped": "Aktualisieren der Metadaten des m4code-Threads abgebrochen"
+      }
+    ]
+  ],
+  "edc39ac2213d369d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "m4code-Feedback verfasst",
+        "declined": "Verfassen von m4code-Feedback abgelehnt",
+        "failed": "m4code-Feedback konnte nicht verfasst werden",
+        "inProgress": "m4code-Feedback wird verfasst",
+        "other": "m4code-Feedback wird verfasst",
+        "stopped": "Verfassen von m4code-Feedback abgebrochen"
+      }
+    ]
+  ],
+  "ecfd581e23ab3a11": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "m4code-Tools durchsucht",
+        "declined": "Durchsuchen von m4code-Tools abgelehnt",
+        "failed": "m4code-Tools konnten nicht durchsucht werden",
+        "inProgress": "m4code-Tools werden durchsucht",
+        "other": "m4code-Tools werden durchsucht",
+        "stopped": "Durchsuchen von m4code-Tools abgebrochen"
+      }
+    ]
+  ],
+  "ea4f8fa5dfd41478": [
+    "Dieser Prompt ist länger als ",
+    ["maxLength"],
+    " Zeichen, daher hat m4code ihn nicht geöffnet."
+  ],
+  "b2a7405e77841f8f": "Dieser Prompt enthielt nur unsichtbare Zeichen und ist daher möglicherweise schädlich. m4code hat ihn nicht geöffnet.",
+  "86d07d74333bde0d": "Dieser Link verweist auf einen Pull Request, den m4code nicht lesen kann.",
+  "0ca180219e537db6": "Dieser Link verweist auf ein Repository, das m4code nicht lesen kann.",
+  "82fb54e35ccc1aa9": [
+    "Wenn du stoppst, sendet ",
+    ["environment"],
+    " die Aufnahme an OpenRouter. OpenRouter wählt aus, wer dein Modell ausführt. m4code fordert keine Datenspeicherung an; dein OpenRouter-Konto erlaubt möglicherweise eine Speicherung aus Sicherheitsgründen."
+  ],
+  "44f2ba278e67e2e6": "m4code-Threads erstellen",
+  "eba707afc939c5ea": "m4code-Thread starten",
+  "7841ecf0e1d67cea": "m4code-Threads auflisten",
+  "62135615e27e5363": "m4code-Thread lesen",
+  "e23e34a4cafdf6fb": "An einen m4code-Thread senden",
+  "d9d27b133fec2de6": "Auf einen m4code-Thread warten",
+  "fee79a218653aec9": "m4code-Thread unterbrechen",
+  "518d5f5926c0320e": "Metadaten des m4code-Threads aktualisieren",
+  "14fc43b5befecc8e": "m4code, Threads",
+  "f5844f438d3cc799": [["server"], " für Agenten in m4code deaktivieren"],
+  "a4c7106bde0d23bf": "m4code liest das systemweit von jedem Agenten. Wähle, welche Agenten du erlaubst.",
+  "6bf9e805202d1f0a": "Aktualisiere m4code, um in einer Umgebung zu transkribieren.",
+  "49e832debb4fb3f7": ["m4code auf ", ["host"], " hat die Anmeldung dieses Geräts nicht erhalten"],
+  "f52e80be43a5e81f": ["m4code auf ", ["host"], " hat den Anmeldenachweis dieses Geräts abgelehnt"],
+  "4c13c1254ab852c3": ["m4code auf ", ["host"], " hat dieses Gerät nicht akzeptiert"],
+  "ce5284a77d20882d": ["m4code auf ", ["host"], " hat nicht geantwortet"],
+  "bd9d6bf601f76bfb": "Diese Umgebungssitzung ist nicht mehr gültig (invalid_credential). Lade die Seite neu oder beende m4code und öffne es erneut.",
+  "8a2a38c753e87c65": "Das ist m4code. Die Antwort Ihres Agenten kann jetzt vorgelesen werden.",
+  "50a46a2db4c4432b": [["target"], " ist in m4code nicht online."],
+  "3c3fcfd872a84db6": "Starte m4code dort und verbinde dich neu, um ohne Kopplungscode zu verknüpfen.",
+  "c11a06978da64472": "m4code konnte die Branches des Projekts nicht lesen. Versuch es noch einmal.",
+  "eebafb8caecc5785": "m4code konnte das nicht ausführen.",
   "7ad6d669257d9de1": [
     "Halte eine freie Stelle auf deinem Startbildschirm gedrückt, tippe auf „Widgets“ und füge „Custom Widget“ von m4code hinzu. Wähle dann „",
     ["title"],
@@ -13782,9 +14062,6 @@
     ["title"],
     "“."
   ],
-  "4db0f99622091c2c": "Dieses Widget konnte nicht geladen werden. Prüfe, ob seine Umgebung verbunden ist.",
-  "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
-  "184a922d82984a2b": "Diese Skill-Anweisungen würden die Nachricht zu lang zum Senden machen. Kürze den Entwurf oder wähle einen kürzeren Skill.",
   "7f0e9cdaa3da0311": "Nur dieser Computer kann diese Adresse aufrufen.",
   "37c44c4a7d92c39f": "Funktioniert überall dort, wo die Adresse dieser Umgebung erreichbar ist, etwa über Tailscale oder einen eigenen Proxy.",
   "fa461fd0d1c3b73d": "Für die Anfrage an die Umgebung ist kein Autorisierungsdienst verfügbar.",

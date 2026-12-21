@@ -157,7 +157,7 @@ export const make = Effect.gen(function* () {
   // A managed policy can switch analytics off over the environment, never on.
   const policyAllows =
     ManagedPolicy.deniedBy(yield* ManagedPolicy.ManagedPolicy, "telemetry") === undefined;
-  if (!enabledAtStartup || !policyAllows) {
+  if (!policyAllows || (!enabledAtStartup && !awaitingShellConsent)) {
     return AnalyticsService.of({
       record: Effect.fn("AnalyticsService.record")(() => Effect.succeed(false)),
       recordOwners: Effect.fn("AnalyticsService.recordOwners")(() => Effect.void),

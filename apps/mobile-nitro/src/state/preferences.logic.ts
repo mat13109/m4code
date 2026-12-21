@@ -259,6 +259,7 @@ const Preferences = Schema.Struct({
   pullRequestMergeMethod: Schema.NullOr(PullRequestMergeMethod),
   pullRequestSavedViews: Schema.Array(PullRequestSavedView),
   issueSavedViews: Schema.Array(IssueSavedView),
+  sidebarThreadGroupTint: Schema.Boolean,
   workingShelfEnabled: Schema.Boolean,
   boringSidebarEnabled: Schema.Boolean,
   /** Set once the Labs page's unstable-features warning is accepted. */
@@ -319,6 +320,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   pullRequestMergeMethod: null,
   pullRequestSavedViews: [],
   issueSavedViews: [],
+  sidebarThreadGroupTint: false,
   workingShelfEnabled: true,
   boringSidebarEnabled: false,
   labsWarningAccepted: false,
@@ -348,12 +350,41 @@ export const DEFAULT_PREFERENCES: Preferences = {
 const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unknown));
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Preferences));
 
+const schemaIsCache = new WeakMap<Schema.Top, (u: unknown) => boolean>();
+const cachedSchemaIs = <A>(schema: Schema.Schema<A>): ((u: unknown) => u is A) => {
+  let guard = schemaIsCache.get(schema);
+  if (guard === undefined) {
+    guard = Schema.is(schema);
+    schemaIsCache.set(schema, guard);
+  }
+  return guard as (u: unknown) => u is A;
+};
+
+const boolOr = (value: unknown, fallback: boolean): boolean =>
+  typeof value === "boolean" ? value : fallback;
+
+const stringOr = (value: unknown, fallback: string): string =>
+  typeof value === "string" ? value : fallback;
+
+const nullableFieldOr = <A>(
+  schema: Schema.Schema<A>,
+  value: unknown,
+  fallback: A | null,
+): A | null =>
+  value === null
+    ? null
+    : value === undefined
+      ? fallback
+      : cachedSchemaIs(schema)(value)
+        ? value
+        : fallback;
+
 const fieldOr = <A>(schema: Schema.Schema<A>, value: unknown, fallback: A): A =>
-  Schema.is(schema)(value) ? value : fallback;
+  value === undefined ? fallback : cachedSchemaIs(schema)(value) ? value : fallback;
 
 function decodeNavigationTabs(value: unknown): ReadonlyArray<NavigationTab> {
-  if (!Array.isArray(value)) return [];
-  return value.filter(Schema.is(NavigationTabSchema));
+  if (!Array.isArray(value) || value.length === 0) return [];
+  return value.filter(cachedSchemaIs(NavigationTabSchema));
 }
 
 function decodeThreadRowLayout(value: unknown): Readonly<Record<string, ReadonlyArray<string>>> {
@@ -390,7 +421,7 @@ export function decodePreferences(raw: string | undefined): Preferences {
       ? normalizeCodeFontSize(rawCodeSize)
       : null;
   return {
-    language: fieldOr(Schema.String, record.language, DEFAULT_PREFERENCES.language),
+    language: stringOr(record.language, DEFAULT_PREFERENCES.language),
     theme: fieldOr(ThemePreference, record.theme, DEFAULT_PREFERENCES.theme),
     lightThemeId: fieldOr(ThemeId, record.lightThemeId, DEFAULT_PREFERENCES.lightThemeId),
     darkThemeId: fieldOr(ThemeId, record.darkThemeId, DEFAULT_PREFERENCES.darkThemeId),
@@ -405,7 +436,7 @@ export function decodePreferences(raw: string | undefined): Preferences {
       typeof record.baseFontSize === "number" ? record.baseFontSize : undefined,
     ),
     codeFontSize,
-    codeWordBreak: fieldOr(Schema.Boolean, record.codeWordBreak, DEFAULT_PREFERENCES.codeWordBreak),
+    codeWordBreak: boolOr(record.codeWordBreak, DEFAULT_PREFERENCES.codeWordBreak),
     terminalFontSize,
     followUpBehavior: fieldOr(
       FollowUpBehavior,
@@ -438,40 +469,42 @@ export function decodePreferences(raw: string | undefined): Preferences {
       record.pullRequestListFilters,
       DEFAULT_PREFERENCES.pullRequestListFilters,
     ),
-    pullRequestMergeMethod: fieldOr(
-      Schema.NullOr(PullRequestMergeMethod),
+    pullRequestMergeMethod: nullableFieldOr(
+      PullRequestMergeMethod,
       record.pullRequestMergeMethod,
       DEFAULT_PREFERENCES.pullRequestMergeMethod,
     ),
     // One unreadable view drops only itself, as apps/mobile's decoder does.
-    pullRequestSavedViews: Array.isArray(record.pullRequestSavedViews)
-      ? record.pullRequestSavedViews.filter(Schema.is(PullRequestSavedView))
-      : DEFAULT_PREFERENCES.pullRequestSavedViews,
-    issueSavedViews: Array.isArray(record.issueSavedViews)
-      ? record.issueSavedViews.filter(Schema.is(IssueSavedView))
-      : DEFAULT_PREFERENCES.issueSavedViews,
-    workingShelfEnabled: fieldOr(
-      Schema.Boolean,
+    pullRequestSavedViews:
+      Array.isArray(record.pullRequestSavedViews) && record.pullRequestSavedViews.length > 0
+        ? record.pullRequestSavedViews.filter(cachedSchemaIs(PullRequestSavedView))
+        : DEFAULT_PREFERENCES.pullRequestSavedViews,
+    issueSavedViews:
+      Array.isArray(record.issueSavedViews) && record.issueSavedViews.length > 0
+        ? record.issueSavedViews.filter(cachedSchemaIs(IssueSavedView))
+        : DEFAULT_PREFERENCES.issueSavedViews,
+    sidebarThreadGroupTint: boolOr(
+      record.sidebarThreadGroupTint,
+      DEFAULT_PREFERENCES.sidebarThreadGroupTint,
+    ),
+    workingShelfEnabled: boolOr(
       record.workingShelfEnabled,
       DEFAULT_PREFERENCES.workingShelfEnabled,
     ),
-    boringSidebarEnabled: fieldOr(
-      Schema.Boolean,
+    boringSidebarEnabled: boolOr(
       record.boringSidebarEnabled,
       DEFAULT_PREFERENCES.boringSidebarEnabled,
     ),
-    labsWarningAccepted: fieldOr(
-      Schema.Boolean,
+    labsWarningAccepted: boolOr(
       record.labsWarningAccepted,
       DEFAULT_PREFERENCES.labsWarningAccepted,
     ),
-    useLastProjectForNewThreads: fieldOr(
-      Schema.Boolean,
+    useLastProjectForNewThreads: boolOr(
       record.useLastProjectForNewThreads,
       DEFAULT_PREFERENCES.useLastProjectForNewThreads,
     ),
-    lastThreadProject: fieldOr(
-      Schema.NullOr(ThreadProjectRef),
+    lastThreadProject: nullableFieldOr(
+      ThreadProjectRef,
       record.lastThreadProject,
       DEFAULT_PREFERENCES.lastThreadProject,
     ),
@@ -479,13 +512,11 @@ export function decodePreferences(raw: string | undefined): Preferences {
     hiddenNavigationTabs: decodeNavigationTabs(record.hiddenNavigationTabs),
     threadSwipes: fieldOr(ThreadSwipePreferences, record.threadSwipes, DEFAULT_THREAD_SWIPES),
     threadRowLayout: decodeThreadRowLayout(record.threadRowLayout),
-    threadRowLayoutSetAt: fieldOr(
-      Schema.String,
+    threadRowLayoutSetAt: stringOr(
       record.threadRowLayoutSetAt,
       DEFAULT_PREFERENCES.threadRowLayoutSetAt,
     ),
-    threadListWorkingShelfExpanded: fieldOr(
-      Schema.Boolean,
+    threadListWorkingShelfExpanded: boolOr(
       record.threadListWorkingShelfExpanded,
       DEFAULT_PREFERENCES.threadListWorkingShelfExpanded,
     ),
@@ -497,50 +528,44 @@ export function decodePreferences(raw: string | undefined): Preferences {
       record.threadListToggledGroups,
       DEFAULT_PREFERENCES.threadListToggledGroups,
     ),
-    threadListSnoozedShelfExpanded: fieldOr(
-      Schema.Boolean,
+    threadListSnoozedShelfExpanded: boolOr(
       record.threadListSnoozedShelfExpanded,
       DEFAULT_PREFERENCES.threadListSnoozedShelfExpanded,
     ),
-    threadListSettledShelfExpanded: fieldOr(
-      Schema.Boolean,
+    threadListSettledShelfExpanded: boolOr(
       record.threadListSettledShelfExpanded,
       DEFAULT_PREFERENCES.threadListSettledShelfExpanded,
     ),
-    workflowQuestionKind: fieldOr(
-      Schema.NullOr(Schema.String),
-      record.workflowQuestionKind,
-      DEFAULT_PREFERENCES.workflowQuestionKind,
-    ),
-    hostPressureDismissals: Array.isArray(record.hostPressureDismissals)
-      ? record.hostPressureDismissals.filter(Schema.is(HostPressureDismissal))
-      : DEFAULT_PREFERENCES.hostPressureDismissals,
-    microphones: Array.isArray(record.microphones)
-      ? record.microphones.filter(Schema.is(MicrophoneEntrySchema))
-      : DEFAULT_PREFERENCES.microphones,
-    dictationEnabled: fieldOr(
-      Schema.Boolean,
-      record.dictationEnabled,
-      DEFAULT_PREFERENCES.dictationEnabled,
-    ),
-    rawAudioEnabled: fieldOr(Schema.NullOr(Schema.Boolean), record.rawAudioEnabled, null),
-    streamingHapticsEnabled: fieldOr(
-      Schema.Boolean,
+    workflowQuestionKind:
+      record.workflowQuestionKind === null || typeof record.workflowQuestionKind === "string"
+        ? record.workflowQuestionKind
+        : DEFAULT_PREFERENCES.workflowQuestionKind,
+    hostPressureDismissals:
+      Array.isArray(record.hostPressureDismissals) && record.hostPressureDismissals.length > 0
+        ? record.hostPressureDismissals.filter(cachedSchemaIs(HostPressureDismissal))
+        : DEFAULT_PREFERENCES.hostPressureDismissals,
+    microphones:
+      Array.isArray(record.microphones) && record.microphones.length > 0
+        ? record.microphones.filter(cachedSchemaIs(MicrophoneEntrySchema))
+        : DEFAULT_PREFERENCES.microphones,
+    dictationEnabled: boolOr(record.dictationEnabled, DEFAULT_PREFERENCES.dictationEnabled),
+    rawAudioEnabled:
+      record.rawAudioEnabled === null || typeof record.rawAudioEnabled === "boolean"
+        ? record.rawAudioEnabled
+        : null,
+    streamingHapticsEnabled: boolOr(
       record.streamingHapticsEnabled,
       DEFAULT_PREFERENCES.streamingHapticsEnabled,
     ),
-    resizeImageAttachments: fieldOr(
-      Schema.Boolean,
+    resizeImageAttachments: boolOr(
       record.resizeImageAttachments,
       DEFAULT_PREFERENCES.resizeImageAttachments,
     ),
-    openThreadsAtLastUserMessage: fieldOr(
-      Schema.Boolean,
+    openThreadsAtLastUserMessage: boolOr(
       record.openThreadsAtLastUserMessage,
       DEFAULT_PREFERENCES.openThreadsAtLastUserMessage,
     ),
-    usageLimitsShowUsed: fieldOr(
-      Schema.Boolean,
+    usageLimitsShowUsed: boolOr(
       record.usageLimitsShowUsed,
       DEFAULT_PREFERENCES.usageLimitsShowUsed,
     ),

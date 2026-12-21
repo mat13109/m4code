@@ -49,6 +49,10 @@ export const ConnectionCatalogDocument = Schema.Struct({
     Schema.withDecodingDefaultKey(Effect.succeed([])),
   ),
   lastConnectedRoutes: Schema.optionalKey(Schema.Array(StoredLastConnectedRoute)),
+  // Nitro binds queued chats to a single pairing, across route changes but not removal.
+  outboxPairings: Schema.optionalKey(
+    Schema.Array(Schema.Struct({ environmentId: EnvironmentId, id: Schema.String })),
+  ),
 }).pipe(
   Schema.decode({
     // Older catalogs also learned routes from an account without a paired credential to borrow.
