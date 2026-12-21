@@ -4,7 +4,7 @@
 
 <h1 align="center">m4code</h1>
 
-<p align="center">A portable T3 Code with added sauce</p>
+<p align="center">A portable T3 Code with extra sauce</p>
 
 **m4code is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code) maintained by [mat13109](https://github.com/mat13109).** It is independent of T3 Tools, Inc. and has no affiliation with or endorsement from that company.
 
