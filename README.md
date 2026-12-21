@@ -26,9 +26,35 @@
 - [x] Agent browser access disabled by default
 - [x] No separate Chromium download
 
-Extract the entire x64 ZIP to a writable private folder. Launch `m4code.exe`. The app keeps settings, chats, logs, caches and its Electron profile in `data` beside the executable. Close the app before moving the folder. When upgrading, keep the existing `data` directory.
+Extract the entire x64 ZIP to a writable private folder. If you're [migrating from T3 Code](#migrate-from-t3-code), copy your data before launching `m4code.exe`. The app keeps settings, chats, logs, caches and its Electron profile in `data` beside the executable. Close the app before moving the folder. When upgrading, keep the existing `data` directory.
 
 The portable build runs OpenCode or Monolith locally, restricts the app to loopback, and disables telemetry, updates, sharing and remote connections. The embedded browser can preview loopback pages. Agent browser access defaults to off and can be changed in **Settings → Browser**. OpenCode, Monolith, terminal commands, and other child programs have their own network access. Configure your approved provider and enforce the network rules described in the [Windows portable guide](./docs/user/portable-windows.md) before opening a project.
+
+## Migrate from T3 Code
+
+Quit both apps and stop any T3 Code server running in the background. Back up your data first. Leave projects, scratch folders and Git worktrees at their original paths so existing threads can still find them.
+
+### To portable m4code on Windows
+
+Extract m4code into a fresh folder to avoid overwriting an existing profile.
+
+**If you installed T3 Code on Windows**, create a `data` folder beside `m4code.exe` and copy these folders into it.
+
+| What to keep                                 | Copy from                     | Destination beside `m4code.exe` |
+| -------------------------------------------- | ----------------------------- | ------------------------------- |
+| Chats, attachments, settings and keybindings | `%USERPROFILE%\.t3\userdata`  | `data\userdata`                 |
+| Desktop profile, if present                  | `%APPDATA%\t3code-v2`         | `data\t3code-v2`                |
+| Custom workflows, if used                    | `%USERPROFILE%\.t3\workflows` | `data\workflows`                |
+
+If you set `T3CODE_HOME`, use that folder in place of `%USERPROFILE%\.t3`.
+
+**If you used portable T3 Code**, copy its entire `data` folder into the folder containing `m4code.exe` instead.
+
+In either case, keep the name `data\t3code-v2`. Portable m4code uses that profile when present and creates `data\m4code-v2` otherwise. Launch `m4code.exe`, check your threads and settings, then confirm your provider in **Settings → Providers**. Some saved credentials depend on your Windows account.
+
+### To a standard desktop build
+
+Standard m4code and T3 Code share `~/.t3/userdata` by default, so your chats and settings are already in place. To keep your desktop profile, copy `t3code-v2` to `m4code-v2` in the same directory before first launch. The default directory is `%APPDATA%` on Windows, `~/Library/Application Support` on macOS and `~/.config` on Linux.
 
 ## Build from source
 
