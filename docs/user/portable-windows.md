@@ -12,7 +12,9 @@ Use the **m4code-portable** x64 ZIP on a Windows machine where your organization
 
 ## Browser access
 
-Open **Browser** in a thread’s right panel to preview a local development server. The browser allows HTTP and HTTPS pages on `localhost`, `127.0.0.1`, and `[::1]`. External sites and resources, cookie imports, remote preview tunnels and separate headless rendering are disabled.
+To open HTTP and HTTPS links from chat and the terminal in your default Windows browser, choose **Settings → Browser → Open links in → Your default browser**. You can also hold **Ctrl** while clicking a link. Your Windows browser has its own network access rules.
+
+Open **Browser** in a thread’s right panel to preview a local development server. The built-in browser allows HTTP and HTTPS pages on `localhost`, `127.0.0.1`, and `[::1]`. External sites and resources, cookie imports, remote preview tunnels and separate headless rendering are disabled.
 
 **Settings → Browser → Agent browser access** controls whether OpenCode can use the browser. It defaults to off for a fresh portable profile unless an administrator sets a different policy. Check project overrides, then start a new agent session for changes to take effect. You can still open tabs yourself with agent access off. This setting does not restrict network access for OpenCode or commands it runs.
 

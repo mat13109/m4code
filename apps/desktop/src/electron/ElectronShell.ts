@@ -87,8 +87,8 @@ export class ElectronShell extends Context.Service<
 /** @public */
 export const make = ElectronShell.of({
   openExternal: Effect.fn("ElectronShell.openExternal")(function* (rawUrl) {
-    if (yield* HostProcess.isPortable) return false;
-    return yield* Option.match(parseSafeExternalUrl(rawUrl), {
+    const parseUrl = (yield* HostProcess.isPortable) ? parseWebExternalUrl : parseSafeExternalUrl;
+    return yield* Option.match(parseUrl(rawUrl), {
       onNone: () => Effect.succeed(false),
       onSome: (externalUrl) =>
         Effect.promise(() =>
