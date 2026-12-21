@@ -275,6 +275,12 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
             ...base,
             settings: { "observability.otlpTracesUrl": { value: "", locked: true } },
           }),
+          // Retired controls still require boolean values.
+          JSON.stringify({ ...base, limits: { connect: "false" } }),
+          JSON.stringify({
+            ...base,
+            settings: { guestSharingEnabled: { value: { enabled: false }, locked: true } },
+          }),
         ],
         (contents) =>
           loadFrom(contents).pipe(
@@ -282,7 +288,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
             Effect.map((error) => error.reason),
           ),
       );
-      assert.lengthOf(reasons, 14);
+      assert.lengthOf(reasons, 16);
       assert.include(reasons[3], "storageCleanup.logsAfterDayz");
       assert.include(reasons[6], "adds entries users could not remove");
       assert.include(reasons[7], "adds entries users could not remove");

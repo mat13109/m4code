@@ -7,10 +7,12 @@ import {
 
 import { windowsAdmx } from "./policyTemplates.ts";
 
-it("gives every registry value the Windows reader accepts a Group Policy control", () => {
+it("offers Group Policy controls for active registry values only", () => {
   const admx = windowsAdmx();
   for (const name of Object.keys(WINDOWS_POLICY_VALUES)) {
-    assert.include(admx, `valueName="${name}"`);
+    const attribute = `valueName="${name}"`;
+    if (name === "Connect") assert.notInclude(admx, attribute);
+    else assert.include(admx, attribute);
   }
   for (const key of Object.keys(WINDOWS_POLICY_LISTS)) {
     assert.include(admx, `key="SOFTWARE\\Policies\\T3Tools\\T3Code\\${key}"`);

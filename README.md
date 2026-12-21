@@ -35,7 +35,7 @@ m4code removes T3 Connect sign-in, the hosted relay and the `t3 connect` command
 
 - Guest links and offline webhook delivery are unavailable. [Webhook senders](./docs/user/project-settings.md#webhook-automations) and [outside agents](./docs/user/outside-agents.md) need a direct route to your server.
 - Mobile clients no longer offer agent push notifications, Live Activities or the Agent Activity widget. They no longer upload crash reports or connection traces to the relay.
-- m4code rejects [managed policies](./docs/user/managed-policy.md#roll-out-a-policy) containing the retired `limits.connect` key, even when set to `false`. Administrators can validate a policy with m4code's `t3 policy check policy.json` before migrating.
+- m4code accepts older [managed policies](./docs/user/managed-policy.md#roll-out-a-policy) and ignores the retired boolean controls `limits.connect`, `settings.requireConnectDeviceApproval` and `settings.guestSharingEnabled`. Unknown restrictions still prevent startup. Run `t3 policy check policy.json` to validate a policy before migrating.
 
 ### Windows portable edition
 

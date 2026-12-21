@@ -151,7 +151,10 @@ describe("readManagedPolicy", () => {
         );
       }
       assert.equal(yield* read("darwin", file), managedPolicyPath("darwin"));
-      const typo = JSON.stringify({ ...settings, limits: { maxRuntimeMod: "auto" } });
+      const typo = JSON.stringify({
+        ...settings,
+        limits: { connect: false, maxRuntimeMod: "auto" },
+      });
       assert.include(
         yield* read("darwin", { [managedPolicyPath("darwin")]: typo }),
         '["limits"]["maxRuntimeMod"]',
@@ -235,8 +238,17 @@ describe("readManagedPolicy", () => {
               text("SupportUrl", ""),
               // Registry names ignore case.
               text("maxRuntimeMode", "auto-accept-edits"),
+              // Older templates can still write Connect and the two retired settings.
+              dword("Connect", 1),
               dword("Telemetry", 0),
-              text("Settings", '{"enableAgentBrowserAccess": {"value": false, "locked": true}}'),
+              text(
+                "Settings",
+                JSON.stringify({
+                  enableAgentBrowserAccess: { value: false, locked: true },
+                  guestSharingEnabled: { value: true, locked: false },
+                  requireConnectDeviceApproval: { value: true, locked: true },
+                }),
+              ),
               text("UpdatesMode", "off"),
               dword("AllowNightly", 1),
               dword("Updates", 1),

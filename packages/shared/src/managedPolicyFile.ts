@@ -1,6 +1,7 @@
 import {
   ManagedPolicyClient,
   ManagedPolicyDocument,
+  ManagedPolicyLimits,
   ProviderDriverKind,
   SERVER_EXIT_CODE_MANAGED_POLICY,
 } from "@t3tools/contracts";
@@ -14,6 +15,7 @@ import * as Layer from "effect/Layer";
 import * as Runtime from "effect/Runtime";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as Struct from "effect/Struct";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import * as HostProcess from "./HostProcess.ts";
@@ -47,20 +49,44 @@ export function managedPolicyPath(platform: NodeJS.Platform): string {
   }
 }
 
-// Unknown keys may be restrictions from a newer release; refusing them keeps a file this
-// build cannot fully enforce from looking enforced.
-const decodeDocumentJsonExit = Schema.decodeUnknownExit(
-  Schema.fromJsonString(ManagedPolicyDocument),
-  { onExcessProperty: "error" },
-);
-const decodeDocumentExit = Schema.decodeUnknownExit(ManagedPolicyDocument, {
-  onExcessProperty: "error",
+// Shipped policies can still name T3 Connect and guest links. Validate their old boolean
+// values on input only, so neither the effective policy nor generated profiles advertise them.
+const retiredSettings = ["guestSharingEnabled", "requireConnectDeviceApproval"] as const;
+const PolicyFile = Schema.Struct({
+  ...ManagedPolicyDocument.fields,
+  limits: Schema.optionalKey(
+    Schema.Struct({ ...ManagedPolicyLimits.fields, connect: Schema.optionalKey(Schema.Boolean) }),
+  ),
 });
 
+// Unknown keys may be restrictions from a newer release.
+const decodeDocumentJsonExit = Schema.decodeUnknownExit(Schema.fromJsonString(PolicyFile), {
+  onExcessProperty: "error",
+});
+const decodeDocumentExit = Schema.decodeUnknownExit(PolicyFile, { onExcessProperty: "error" });
+
 /** Decode a policy from JSON text, or from a value a profile already parsed. */
-const decodeDocument = (path: string, raw: unknown) => {
+const decodeDocument = (
+  path: string,
+  raw: unknown,
+): Effect.Effect<ManagedPolicyDocument, ManagedPolicyFileError> => {
   const decoded = typeof raw === "string" ? decodeDocumentJsonExit(raw) : decodeDocumentExit(raw);
-  if (Exit.isSuccess(decoded)) return Effect.succeed(decoded.value);
+  if (Exit.isSuccess(decoded)) {
+    const { limits, settings } = decoded.value;
+    for (const key of retiredSettings) {
+      const setting = settings?.[key];
+      if (setting !== undefined && typeof setting.value !== "boolean") {
+        return Effect.fail(
+          new ManagedPolicyFileError({ path, reason: `"${key}" must have a boolean value` }),
+        );
+      }
+    }
+    return Effect.succeed({
+      ...decoded.value,
+      ...(limits && { limits: Struct.omit(limits, ["connect"]) }),
+      ...(settings && { settings: Struct.omit(settings, retiredSettings) }),
+    });
+  }
   const error = Cause.squash(decoded.cause);
   // The schema message names the offending key, e.g. `Expected no excess property at ["limits"]`.
   const detail = Schema.isSchemaError(error) ? ` (${error.message.replace(/\s*\n\s*/g, " ")})` : "";
@@ -111,6 +137,8 @@ export const WINDOWS_POLICY_VALUES = {
   SupportUrl: { type: "string", path: ["supportUrl"] },
   Settings: { type: "json", path: ["settings"] },
   MaxRuntimeMode: { type: "string", path: ["limits", "maxRuntimeMode"] },
+  // Older templates wrote this DWORD. PolicyFile accepts it for migration only.
+  Connect: { type: "boolean", path: ["limits", "connect"] },
   WebhookTasks: { type: "boolean", path: ["limits", "webhookTasks"] },
   Telemetry: { type: "boolean", path: ["limits", "telemetry"] },
   BrowserCookieImport: { type: "boolean", path: ["limits", "browserCookieImport"] },
