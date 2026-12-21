@@ -1,10 +1,6 @@
 import { msg } from "gt-i18n";
 import { detailFromError, translatableDetail } from "../errors/translatable.ts";
-import type {
-  DesktopSshEnvironmentTarget,
-  EnvironmentId,
-  ExecutionEnvironmentDescriptor,
-} from "@t3tools/contracts";
+import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@t3tools/contracts";
 import { resolveRemotePairingTarget } from "@t3tools/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -226,16 +222,6 @@ const registerPairingConnection = Effect.fn(
     .pipe(Effect.catchTags({ EnvironmentNotRegisteredError: () => Effect.void }));
   return registration.target.environmentId;
 });
-
-/** Whether a host can bind a pairing code to this device's key and renew what it redeems. */
-export function supportsDirectPairing(
-  descriptor: Pick<ExecutionEnvironmentDescriptor, "capabilities"> | undefined,
-): boolean {
-  return (
-    descriptor?.capabilities.sessionKeyPairing === true &&
-    descriptor.capabilities.accessTokenRenewal === true
-  );
-}
 
 const REACHABILITY_TIMEOUT_MS = 6_000;
 
