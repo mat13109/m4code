@@ -1,4 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Effect from "effect/Effect";
 import { beforeEach, vi } from "vite-plus/test";
 
@@ -23,6 +24,24 @@ describe("ElectronShell", () => {
     openExternalMock.mockReset();
     writeTextMock.mockReset();
   });
+
+  it.effect("hands only web links to the system browser in portable mode", () =>
+    Effect.gen(function* () {
+      openExternalMock.mockResolvedValue(undefined);
+      const shell = yield* ElectronShell.ElectronShell;
+      const web = "https://example.com/docs?q=hello#intro";
+      const local = "http://localhost:3000/";
+
+      assert.isTrue(yield* shell.openExternal(web));
+      assert.isTrue(yield* shell.openExternal(local));
+      assert.isFalse(yield* shell.openExternal("vscode://file/C:/project/readme.md"));
+      assert.isFalse(yield* shell.openExternal("grokbot://app/v1/prompt?text=hi"));
+      assert.deepEqual(openExternalMock.mock.calls, [[web], [local]]);
+    }).pipe(
+      Effect.provide(ElectronShell.layer),
+      Effect.provideService(HostProcess.Environment, { T3CODE_PORTABLE: "1" }),
+    ),
+  );
 
   it.effect("opens remote SSH editor URLs", () =>
     Effect.gen(function* () {
