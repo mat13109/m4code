@@ -33,7 +33,7 @@ Standard builds still send [product usage data](./docs/user/telemetry.md#disable
 
 m4code removes T3 Connect sign-in, the hosted relay and the `t3 connect` command. Standard builds still support [direct connections](./docs/user/remote-access.md) over LAN, Tailscale and SSH. To pair a device over your LAN, run `t3 up --lan` followed by `t3 pair`.
 
-- Guest links and offline webhook delivery are unavailable. [Webhook senders](./docs/user/project-settings.md#webhook-automations) and [outside agents](./docs/user/outside-agents.md) need a direct route to your server.
+- Guest links and offline webhook delivery are unavailable. [Webhook senders](./docs/user/project-settings.md#webhook-automations) and [outside agents](./docs/user/outside-agents.md) need a direct route to your server. Thread links returned to outside MCP clients use the server address the client connected to. Upstream uses the hosted app by default.
 - Mobile clients no longer offer agent push notifications, Live Activities or the Agent Activity widget. They no longer upload crash reports or connection traces to the relay.
 - m4code accepts older [managed policies](./docs/user/managed-policy.md#roll-out-a-policy) and ignores the retired boolean controls `limits.connect`, `settings.requireConnectDeviceApproval` and `settings.guestSharingEnabled`. Unknown restrictions still prevent startup. Run `t3 policy check policy.json` to validate a policy before migrating.
 

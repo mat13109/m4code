@@ -220,6 +220,7 @@ export class FakeWebSocket {
 }
 
 export interface RecordedHostHttpRequest {
+  readonly cache: RequestInit["cache"];
   readonly method: string;
   readonly url: string;
   readonly pathname: string;
@@ -800,6 +801,7 @@ export const makeFakeHost = Effect.fn("ClientTestkit.makeFakeHost")(function* (
     });
     const body = readFetchBody(init.body);
     const record = {
+      cache: init.cache,
       method: (init.method ?? "GET").toUpperCase(),
       url: url.toString(),
       pathname: url.pathname,

@@ -2012,9 +2012,9 @@
   "db330a304b3c7a17": "Nicht verbunden",
   "f642a2c310cf519a": "Geleert.",
   "cb3de01825167957": "Der Cache konnte nicht geleert werden.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads und die Server-Konfiguration unter ",
+  "9e2624f11f648c4c": "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads, deren Bilder und die Server-Konfiguration im Cache-Verzeichnis der App, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. Android kann ihn auch leeren, wenn der Speicher knapp wird.",
+  "e82d9cb4f8739fb0": [
+    "Dieses Gerät speichert die Thread-Liste jeder Umgebung, geöffnete Threads, deren Bilder und die Server-Konfiguration unter ",
     ["path"],
     " im Cache, damit Threads angezeigt werden, bevor sie geladen sind. Beim Leeren bleiben deine Umgebungen, Anmeldungen und Einstellungen erhalten; der Cache füllt sich wieder, während du die App nutzt. iOS kann ihn auch leeren, wenn der Speicher knapp wird."
   ],
@@ -2220,7 +2220,7 @@
   "eaa192350a5a77de": "Schneller Worktree-Checkout",
   "bfe8496c33b2169d": "Komprimierung im Hintergrund",
   "889c35cc22f62748": "MCP-Gateway",
-  "d428e6ec95d3ff65": "Agents reach HTTP MCP servers through m4code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
+  "fca15b9a380f5fba": "m4code übernimmt die Anmeldung bei HTTP-MCP-Servern. Wenn du dich anderswo angemeldet hast, melde dich hier erneut an. Sobald m4code die Tools kennt, startet Claude Befehlsserver bei der ersten Nutzung. Soll ein Server bei jeder Sitzung starten, wähle ihn unter Einstellungen → Tools aus. Änderungen gelten nach dem Neustart des Agenten.",
   "6bcab932555ed08c": "Berichte gehen an das T3-Team. Ein von dir angeforderter Bericht wird dir zuerst in einer Karte mit einer Übersicht der letzten Runden angezeigt. Aktiviere dort „Unterhaltung mitsenden“, um die Nachrichten der Runden hinzuzufügen, um die es im Bericht geht.",
   "e16a9dad2a2b646f": "Verbinde eine Umgebung, um ihre Betas auszuprobieren.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
@@ -2592,6 +2592,7 @@
   "6422aaf10e826a7a": "Verhindern, dass der Computer in den Ruhezustand wechselt, während Agenten arbeiten. Das Zuklappen eines Laptops versetzt ihn trotzdem in den Ruhezustand.",
   "b35682794f0edef1": "Verbindungen",
   "d29aa6295b2ed960": "anmelden",
+  "15368ca423bc9cd5": "sign out",
   "d84e696bb1658803": "login",
   "f31a9409e10172ef": "server",
   "2dbf1c7e4745f022": "verbindungen",
@@ -2676,7 +2677,6 @@
   "ce60d0ef054940d7": "webhook",
   "6d094f19f872ffda": "Werkzeuge",
   "ee8e6f38359d106a": "MCP-Server",
-  "15368ca423bc9cd5": "sign out",
   "5eaae12d8b0208db": "Gateway",
   "57f61620a52a9a16": "Connector",
   "6eefc4a4a2fea182": "Code",
@@ -3615,13 +3615,11 @@
   "16b4c53c12aac779": "Ordner auswählen",
   "82bae19370780d87": "Erneut prüfen",
   "0019e97b2f3494a0": "Aktivieren",
-  "bbbedc0bccf26d33": "Servers from your agents' own configs. Add one to m4code from web or desktop.",
   "9f91196ac3d30cab": "Konfigurationen deiner Agenten werden gelesen …",
   "8deba54eb5e045d1": "Konfigurationen deiner Agenten konnten nicht gelesen werden",
   "c0de756bfd28035a": "Keine MCP-Server gefunden",
   "db6d9be9e4adf903": "Weder Claude, Codex, Grok Build, Kiro, Antigravity noch fx nennt einen in seiner Konfiguration.",
   "5b58929ccaaf1135": "SSE-Transport",
-  "9ab240f941a57832": "Added",
   "cef1b6a90a93731d": "Nicht unterstützt",
   "fcd156036dc2d6e9": "Der Arbeitsordner konnte nicht geändert werden.",
   "771498d98b72af60": "Dieser Thread wird in einem leeren Ordner fortgesetzt. Der Gesprächsverlauf bleibt erhalten.",
@@ -6882,11 +6880,10 @@
   "ebdbdde697bb064d": "Das MCP-Gateway ist aus, daher nutzen Agenten diese Anmeldungen nicht.",
   "8fe865d8891b046f": "Das MCP-Gateway ist aus. Schalte es unter Labs ein, um Anmeldungen hier zu nutzen.",
   "62f675cebd956a18": "Deaktiviert",
-  "367762389193d9b0": "Turned off in settings. m4code still holds its sign-in.",
   "0462bb0803bc46c8": "Lokal",
-  "8b16ad379583baed": "Runs on this machine. m4code still holds its sign-in.",
   "4fb23f60717d69d3": "Nur HTTP",
-  "77a33bbe4ffe17ae": "Plain HTTP to another machine; m4code won't send it a sign-in. m4code still holds its sign-in.",
+  "500ee9f256ddaf2f": "Nicht vertrauenswürdiges Zertifikat",
+  "13b73499789c2c8e": "m4code konnte das TLS-Zertifikat des MCP-Servers beim Prüfen der Anmeldeoptionen nicht verifizieren. Wenn du eine private Zertifizierungsstelle verwendest, setze NODE_EXTRA_CA_CERTS auf den Pfad zu ihrer PEM-Datei und starte den m4code-Server neu.",
   "eb18941d08cbd941": "Nicht erreichbar",
   "56f2dbd498ad43c7": "Konnte ihn nicht erreichen, um eine Anmeldung zu prüfen.",
   "6e26e63dc5feafca": "Nutzt Header",
@@ -6895,8 +6892,7 @@
   "599789f783e8fee1": "Keine Anmeldung",
   "c81395b5770debd2": "Braucht keine Anmeldung. Jeder Agent in diesem Projekt erhält ihn.",
   "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
-  "df44fd2648fe2216": "Läuft auf diesem Rechner; Agenten starten ihn selbst.",
-  "bc95fed2227b897c": "Plain HTTP to another machine; m4code won't send it a sign-in.",
+  "ad480c858a398334": "Läuft auf diesem Computer.",
   "87f474254f5564fe": "In den Einstellungen deaktiviert.",
   "d6064ab3de2ceb9b": "Diesen Sendeversuch vergessen?",
   "95f6e6eb39eb739a": "Die Zustellung wurde nicht bestätigt. Die ursprüngliche Nachricht kann noch ankommen.",
@@ -7152,6 +7148,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
+  "41bbc658cf19dbe0": [
+    "„",
+    ["name"],
+    "“ überschreitet das Anhanglimit von ",
+    ["limit"],
+    " MB für diese Verbindung. Verbinde dich über LAN oder Tailscale, um Dateien bis zu ",
+    ["directLimit"],
+    " GB anzuhängen."
+  ],
   "b4761d662bed1fc9": "Ab der letzten Antwort kann kein Fork erstellt werden.",
   "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
   "faf9a54c3da0cfa0": "Geräte-Hub",
@@ -9535,6 +9540,40 @@
   "bd4f319919f61b8c": "Lauf unterbrochen",
   "499d4cb718be8538": "Nutzungslimit erreicht",
   "257edec5a125ff6e": "Anbieterfehler",
+  "8d7d4c2cb1e435e6": ["Anbieter wird erneut versucht (", ["progress"], ")"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Anbieter wiederhergestellt (", ["progress"], " Versuch)"],
+        "other": ["Anbieter wiederhergestellt (", ["progress"], " Versuche)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Nutzungslimit nach ", ["progress"], " Versuch erreicht"],
+        "other": ["Nutzungslimit nach ", ["progress"], " Versuchen erreicht"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Anbieterfehler nach ", ["progress"], " Versuch"],
+        "other": ["Anbieterfehler nach ", ["progress"], " Versuchen"]
+      }
+    ]
+  ],
+  "aa136a6a72e0aa8b": ["Wiederholung beim Anbieter gestoppt (", ["progress"], ")"],
+  "e30ed48a0b98a0ca": ["Neuer Versuch in ", ["delay"], " ms."],
+  "6a566abbb26c0730": ["Neuer Versuch in ", ["delay"], " s."],
   "dd4c9171aa1932db": "Kontext übergeben",
   "93518930036bf744": "Thread geforkt",
   "680804065f42e3a9": "Thread erstellt",
@@ -10780,6 +10819,7 @@
   "4d8592f80d61f581": "Keine Dateien gefunden",
   "a8241e5e113bd569": "Zeile auswählen",
   "3febc68d653d9a80": "Zeilenbereich auswählen",
+  "9e0d01a5e08c6f0a": "Diese Zeile ist zu lang für Screenreader. Deaktiviere den Zeilenumbruch, um sie zu lesen.",
   "bbb646ab4aec078f": "Text auswählen",
   "0894d32c42fe7e31": "Nur Text",
   "f6709876b351298a": "Dateisuche schließen",
@@ -10914,6 +10954,7 @@
   "a648ff3ea5ccb1f3": "Kopieren fehlgeschlagen",
   "3446540566683f55": "Eine Person erwähnen",
   "1e69f6a7c7aabdb9": "Personen werden gesucht...",
+  "01bec54f937f8e44": "Personen werden gesucht...",
   "ed3ad83cd5f9a146": "Personen konnten auf dem Host nicht gesucht werden",
   "9840fb83cc4b557e": "Keine passenden Personen",
   "e75032bff0f9f3e0": "Auf ein Issue oder eine Änderungsanfrage verweisen",
@@ -11623,14 +11664,13 @@
   "44b60fcd0e8fdf12": "Dieser Verbindung fehlt die Berechtigung, Einstellungen in der ausgewählten Umgebung zu ändern.",
   "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
   "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
+  "737cf82c622fa96f": "Mit jeder Claude-Sitzung starten",
   "ed16b7112186fcee": "In deinen Agenten gefunden",
   "8459848bb2b3b3ec": "MCP-Server werden geprüft …",
   "01d3bf21b276a7dc": "MCP-Server konnten nicht geprüft werden",
   "ab2634e4754978dc": "Keine MCP-Server",
   "474caea13d8fc842": "In dieser Umgebung sind keine MCP-Server konfiguriert.",
   "68175de4e6df4d1d": [["server"], " entfernen?"],
-  "e13ac17ecd1cdcd8": "m4code signs out unless another configuration uses this sign-in.",
-  "0ad5ac8238d81bd6": "Agents stop getting it from m4code.",
   "5debd2174f396089": "Ausgewählte Projekt-Checkouts verwenden unterschiedliche Werte",
   "2e07ac73a545eb58": "Ausgewählte Umgebungen verwenden unterschiedliche Werte",
   "3c65f5fcf5915911": "Gemischt",
@@ -11653,8 +11693,6 @@
   "7eb7d22f232d5a47": [["item"], " ausblenden"],
   "3945df5ce3096fc9": ["Abmelden von ", ["server"]],
   "ca1bdac0c5379462": [["server"], " erneut prüfen"],
-  "d5756b4e8aa1eda4": ["Turn ", ["server"], " back on for agents in m4code"],
-  "043ca7a7709b5519": ["Remove ", ["server"], " from m4code"],
   "51193c00b6c7443c": "Diese Umgebung",
   "8fad9df87dfc16db": "Modelle oder Sprachen suchen",
   "840f960ceb691cbb": "Transkriptionsmodelle schließen",
@@ -13761,6 +13799,16 @@
   "eb1790e015a8b351": ["+", ["percent"], " % Wird gleich zurückgesetzt"],
   "8e371011c030c973": ["+", ["percent"], " % in ", ["duration"]],
   "69b9a667f6add019": ["Referenz in ", ["source"]],
+  "bbbedc0bccf26d33": "Servers from your agents' own configs. Add one to m4code from web or desktop.",
+  "9ab240f941a57832": "Added",
+  "367762389193d9b0": "Turned off in settings. m4code still holds its sign-in.",
+  "8b16ad379583baed": "Runs on this machine. m4code still holds its sign-in.",
+  "77a33bbe4ffe17ae": "Plain HTTP to another machine; m4code won't send it a sign-in. m4code still holds its sign-in.",
+  "bc95fed2227b897c": "Plain HTTP to another machine; m4code won't send it a sign-in.",
+  "e13ac17ecd1cdcd8": "m4code signs out unless another configuration uses this sign-in.",
+  "0ad5ac8238d81bd6": "Agents stop getting it from m4code.",
+  "d5756b4e8aa1eda4": ["Turn ", ["server"], " back on for agents in m4code"],
+  "043ca7a7709b5519": ["Remove ", ["server"], " from m4code"],
   "01f380277ae6cf9a": "Bitte einen Agenten in m4code, ein Widget zu erstellen",
   "0e57f931e482876c": ["m4code auf ", ["environment"], " aktualisieren"],
   "3bcb54e39a1078c0": [

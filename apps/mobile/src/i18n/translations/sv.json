@@ -2043,9 +2043,9 @@
   "db330a304b3c7a17": "Inte ansluten",
   "f642a2c310cf519a": "Rensad.",
   "cb3de01825167957": "Kunde inte rensa cachen.",
-  "bb9c3e90a29d5145": "This device caches each environment's thread list, opened threads and server config in the app cache directory so threads paint before they load. Clearing it keeps your environments, sign-ins and settings; the cache refills as you use the app. Android may also clear it when storage runs low.",
-  "fc4c03fcf791c13d": [
-    "Den här enheten cachar varje miljös trådlista, öppnade trådar och serverkonfiguration under ",
+  "9e2624f11f648c4c": "Den här enheten cachar varje miljös trådlista, öppnade trådar, deras bilder och serverkonfiguration i appens cachekatalog så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. Android kan också rensa den när lagringsutrymmet tar slut.",
+  "e82d9cb4f8739fb0": [
+    "Den här enheten cachar varje miljös trådlista, öppnade trådar, deras bilder och serverkonfiguration under ",
     ["path"],
     " så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. iOS kan också rensa den när lagringsutrymmet tar slut."
   ],
@@ -2248,7 +2248,7 @@
   "eaa192350a5a77de": "Snabb utcheckning av worktree",
   "bfe8496c33b2169d": "Komprimering i bakgrunden",
   "889c35cc22f62748": "MCP-gateway",
-  "d428e6ec95d3ff65": "Agents reach HTTP MCP servers through m4code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
+  "fca15b9a380f5fba": "m4code hanterar inloggning på MCP-servrar via HTTP. Om du loggade in någon annanstans loggar du in igen här. När m4code känner till verktygen startar Claude kommandoservrar vid första användningen. Om en server ska starta vid varje session väljer du Inställningar → Verktyg. Ändringarna gäller när agenten startas om.",
   "6bcab932555ed08c": "Rapporter skickas till T3-teamet. En rapport du ber om visas för dig först i ett kort med en översikt över de senaste omgångarna. Slå på Ta med konversationen där för att lägga till meddelandena från de omgångar rapporten gäller.",
   "e16a9dad2a2b646f": "Anslut en miljö för att prova dess betafunktioner.",
   "2e9a0d339c3466d9": "The bottom bar shows the first three enabled sections alongside Settings. Remaining sections appear at the top of Settings. Hidden sections appear only here. Settings always stays last. Saved on this device.",
@@ -2616,6 +2616,7 @@
   "6422aaf10e826a7a": "Hindra datorn från att gå i viloläge medan agenter arbetar. Att stänga locket på en bärbar dator försätter den ändå i viloläge.",
   "b35682794f0edef1": "Anslutningar",
   "d29aa6295b2ed960": "logga in",
+  "15368ca423bc9cd5": "sign out",
   "d84e696bb1658803": "inloggning",
   "f31a9409e10172ef": "servrar",
   "2dbf1c7e4745f022": "anslutningar",
@@ -2700,7 +2701,6 @@
   "ce60d0ef054940d7": "webhook",
   "6d094f19f872ffda": "Verktyg",
   "ee8e6f38359d106a": "MCP-servrar",
-  "15368ca423bc9cd5": "sign out",
   "5eaae12d8b0208db": "gateway",
   "57f61620a52a9a16": "anslutning",
   "6eefc4a4a2fea182": "Kod",
@@ -3632,13 +3632,11 @@
   "16b4c53c12aac779": "Välj mapp",
   "82bae19370780d87": "Kontrollera igen",
   "0019e97b2f3494a0": "Slå på",
-  "bbbedc0bccf26d33": "Servers from your agents' own configs. Add one to m4code from web or desktop.",
   "9f91196ac3d30cab": "Läser dina agenters konfigurationer …",
   "8deba54eb5e045d1": "Det gick inte att läsa dina agenters konfigurationer",
   "c0de756bfd28035a": "Inga MCP-servrar hittades",
   "db6d9be9e4adf903": "Varken Claude, Codex, Grok Build, Kiro, Antigravity eller fx anger någon i sin konfiguration.",
   "5b58929ccaaf1135": "SSE-transport",
-  "9ab240f941a57832": "Added",
   "cef1b6a90a93731d": "Stöds inte",
   "fcd156036dc2d6e9": "Det gick inte att byta arbetsyta.",
   "771498d98b72af60": "Tråden fortsätter i en tom mapp. Konversationen finns kvar här.",
@@ -6869,11 +6867,10 @@
   "ebdbdde697bb064d": "MCP-gatewayen är avstängd, så agenter använder inte de här inloggningarna.",
   "8fe865d8891b046f": "MCP-gatewayen är avstängd. Slå på den i Labs för att använda inloggningar här.",
   "62f675cebd956a18": "Avstängd",
-  "367762389193d9b0": "Turned off in settings. m4code still holds its sign-in.",
   "0462bb0803bc46c8": "Lokal",
-  "8b16ad379583baed": "Runs on this machine. m4code still holds its sign-in.",
   "4fb23f60717d69d3": "Okrypterad HTTP",
-  "77a33bbe4ffe17ae": "Plain HTTP to another machine; m4code won't send it a sign-in. m4code still holds its sign-in.",
+  "500ee9f256ddaf2f": "Certifikatet är inte betrott",
+  "13b73499789c2c8e": "m4code kunde inte verifiera MCP-serverns TLS-certifikat när inloggningsalternativen kontrollerades. Om du använder en privat certifikatutfärdare anger du sökvägen till dess PEM-fil i NODE_EXTRA_CA_CERTS och startar om m4code-servern.",
   "eb18941d08cbd941": "Inte nåbar",
   "56f2dbd498ad43c7": "Kunde inte nå den för att kontrollera inloggning.",
   "6e26e63dc5feafca": "Använder HTTP-huvuden",
@@ -6882,8 +6879,7 @@
   "599789f783e8fee1": "Ingen inloggning",
   "c81395b5770debd2": "Behöver ingen inloggning. Alla agenter i det här projektet får den.",
   "9eac33b5dfe37339": "Behöver ingen inloggning. Alla agenter får den.",
-  "df44fd2648fe2216": "Körs på den här datorn; agenter startar den själva.",
-  "bc95fed2227b897c": "Plain HTTP to another machine; m4code won't send it a sign-in.",
+  "ad480c858a398334": "Körs på den här datorn.",
   "87f474254f5564fe": "Avstängd i inställningarna.",
   "d6064ab3de2ceb9b": "Glöm det här sändningsförsöket?",
   "95f6e6eb39eb739a": "Leveransen har inte bekräftats. Det ursprungliga meddelandet kan fortfarande komma fram.",
@@ -7125,6 +7121,15 @@
     ]
   ],
   "5906e2d9c2a37c35": ["”", ["name"], "” överskrider gränsen på ", ["size"], " för bilagor."],
+  "41bbc658cf19dbe0": [
+    "”",
+    ["name"],
+    "” överskrider gränsen på ",
+    ["limit"],
+    " MB för bilagor på den här anslutningen. Anslut via LAN eller Tailscale för att bifoga filer på upp till ",
+    ["directLimit"],
+    " GB."
+  ],
   "b4761d662bed1fc9": "Det går inte att forka från det senaste svaret.",
   "2cab5cc58b8bf952": "Versionerna av enhetsverktygen har inte kontrollerats.",
   "faf9a54c3da0cfa0": "Enhetshubb",
@@ -9469,6 +9474,40 @@
   "bd4f319919f61b8c": "Körningen avbröts",
   "499d4cb718be8538": "Användningsgränsen har nåtts",
   "257edec5a125ff6e": "Leverantörsfel",
+  "8d7d4c2cb1e435e6": ["Försöker igen med leverantören (", ["progress"], ")"],
+  "263afa19a3ef31de": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Leverantören återhämtade sig (", ["progress"], " försök)"],
+        "other": ["Leverantören återhämtade sig (", ["progress"], " försök)"]
+      }
+    ]
+  ],
+  "52d574b7f1eaf3ce": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Användningsgränsen nåddes efter ", ["progress"], " försök"],
+        "other": ["Användningsgränsen nåddes efter ", ["progress"], " försök"]
+      }
+    ]
+  ],
+  "a0b431fe56ba143a": [
+    [
+      "attempt",
+      "plural",
+      {
+        "one": ["Leverantörsfel efter ", ["progress"], " försök"],
+        "other": ["Leverantörsfel efter ", ["progress"], " försök"]
+      }
+    ]
+  ],
+  "aa136a6a72e0aa8b": ["Nya försök med leverantören stoppades (", ["progress"], ")"],
+  "e30ed48a0b98a0ca": ["Försöker igen om ", ["delay"], " ms."],
+  "6a566abbb26c0730": ["Försöker igen om ", ["delay"], " s."],
   "dd4c9171aa1932db": "Kontext överlämnad",
   "93518930036bf744": "Tråden forkades",
   "680804065f42e3a9": "Tråden skapades",
@@ -10703,6 +10742,7 @@
   "4d8592f80d61f581": "Inga filer hittades",
   "a8241e5e113bd569": "Välj rad",
   "3febc68d653d9a80": "Välj radintervall",
+  "9e0d01a5e08c6f0a": "Den här raden är för lång för skärmläsare. Inaktivera radbrytning för att läsa den.",
   "bbb646ab4aec078f": "Markera text",
   "0894d32c42fe7e31": "Oformaterad text",
   "f6709876b351298a": "Stäng filsökningen",
@@ -10837,6 +10877,7 @@
   "a648ff3ea5ccb1f3": "Kunde inte kopiera",
   "3446540566683f55": "Nämn en användare",
   "1e69f6a7c7aabdb9": "Söker användare...",
+  "01bec54f937f8e44": "Söker användare...",
   "ed3ad83cd5f9a146": "Kunde inte söka efter användare på värden",
   "9840fb83cc4b557e": "Inga matchande användare",
   "e75032bff0f9f3e0": "Referera till ett ärende eller en ändringsbegäran",
@@ -11534,14 +11575,13 @@
   "44b60fcd0e8fdf12": "Den här anslutningen saknar behörighet att ändra inställningar i den valda miljön.",
   "a9a28873cfcc18bd": "De här servrarna gäller hela miljön. Välj Alla projekt för att ändra dem.",
   "b8b32c36a22b96b2": [["title"], " · ", ["label"]],
+  "737cf82c622fa96f": "Starta med varje Claude-session",
   "ed16b7112186fcee": "Hittade i dina agenter",
   "8459848bb2b3b3ec": "Kontrollerar dina MCP-servrar …",
   "01d3bf21b276a7dc": "Kunde inte kontrollera dina MCP-servrar",
   "ab2634e4754978dc": "Inga MCP-servrar",
   "474caea13d8fc842": "Inga MCP-servrar är konfigurerade i den här miljön.",
   "68175de4e6df4d1d": ["Ta bort ", ["server"], "?"],
-  "e13ac17ecd1cdcd8": "m4code signs out unless another configuration uses this sign-in.",
-  "0ad5ac8238d81bd6": "Agents stop getting it from m4code.",
   "5debd2174f396089": "Valda projektutcheckningar använder olika värden",
   "2e07ac73a545eb58": "Valda miljöer använder olika värden",
   "3c65f5fcf5915911": "Blandat",
@@ -11564,8 +11604,6 @@
   "7eb7d22f232d5a47": ["Dölj ", ["item"]],
   "3945df5ce3096fc9": ["Logga ut från ", ["server"]],
   "ca1bdac0c5379462": ["Kontrollera ", ["server"], " igen"],
-  "d5756b4e8aa1eda4": ["Turn ", ["server"], " back on for agents in m4code"],
-  "043ca7a7709b5519": ["Remove ", ["server"], " from m4code"],
   "51193c00b6c7443c": "Den här miljön",
   "8fad9df87dfc16db": "Sök modeller eller språk",
   "840f960ceb691cbb": "Stäng transkriberingsmodeller",
@@ -13622,6 +13660,16 @@
   "eb1790e015a8b351": ["+", ["percent"], " % Återställs strax"],
   "8e371011c030c973": ["+", ["percent"], " % om ", ["duration"]],
   "69b9a667f6add019": ["Referens i ", ["source"]],
+  "bbbedc0bccf26d33": "Servers from your agents' own configs. Add one to m4code from web or desktop.",
+  "9ab240f941a57832": "Added",
+  "367762389193d9b0": "Turned off in settings. m4code still holds its sign-in.",
+  "8b16ad379583baed": "Runs on this machine. m4code still holds its sign-in.",
+  "77a33bbe4ffe17ae": "Plain HTTP to another machine; m4code won't send it a sign-in. m4code still holds its sign-in.",
+  "bc95fed2227b897c": "Plain HTTP to another machine; m4code won't send it a sign-in.",
+  "e13ac17ecd1cdcd8": "m4code signs out unless another configuration uses this sign-in.",
+  "0ad5ac8238d81bd6": "Agents stop getting it from m4code.",
+  "d5756b4e8aa1eda4": ["Turn ", ["server"], " back on for agents in m4code"],
+  "043ca7a7709b5519": ["Remove ", ["server"], " from m4code"],
   "01f380277ae6cf9a": "Be en agent i m4code att skapa en widget",
   "0e57f931e482876c": ["Uppdatera m4code på ", ["environment"]],
   "3bcb54e39a1078c0": [

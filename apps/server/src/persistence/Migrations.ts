@@ -18,6 +18,7 @@ import {
   reconciledV2PreviewHistory,
   reconcileV2PreviewMigration,
 } from "./reconcileV2PreviewMigration.ts";
+import { reconcileManagedAccess } from "./reconcileManagedAccess.ts";
 
 const migrationEntries = [
   [1, "OrchestrationEvents", () => import("./Migrations/001_OrchestrationEvents.ts")],
@@ -502,7 +503,14 @@ const migrationEntries = [
     () => import("./Migrations/172_PullRequestWatchCandidateIndex.ts"),
   ],
   [173, "RemoteResultIndex", () => import("./Migrations/173_RemoteResultIndex.ts")],
-  [174, "RetireManagedAccess", () => import("./Migrations/174_RetireManagedAccess.ts")],
+  [174, "DeletedThreadIndex", () => import("./Migrations/174_DeletedThreadIndex.ts")],
+  [175, "RunProviderInstanceIndex", () => import("./Migrations/175_RunProviderInstanceIndex.ts")],
+  [176, "WorkflowStepThreadIndexes", () => import("./Migrations/176_WorkflowStepThreadIndexes.ts")],
+  [
+    177,
+    "ProviderAutoUpdateReleases",
+    () => import("./Migrations/177_ProviderAutoUpdateReleases.ts"),
+  ],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
@@ -586,10 +594,10 @@ const manifestNames = new Map<number, string>(migrationManifest);
 export const BUILD_MIGRATION_HEAD = Math.max(...migrationManifest.map(([id]) => id));
 type MigrationRow = { readonly id: number; readonly name: string };
 
-// m4code used upstream's 150 before the two histories converged. Migration 174 repairs
-// the index and its record atomically, even if a restart interrupts the upgrade before 174.
+// These are the only two histories shipped before m4code stopped assigning upstream IDs.
 const isLegacyManagedAccess = (id: number, name: string | undefined, latest: number) =>
-  id === 150 && name === "RetireManagedAccess" && latest < 174;
+  name === "RetireManagedAccess" &&
+  ((id === 150 && latest < 174) || (id === 174 && latest === 174));
 
 // A track switch is safe only when this build knows the recorded V2 history. Older
 // databases can have site-local migrations before V2, so those remain warnings.
@@ -694,6 +702,8 @@ export const runMigrations = Effect.fn("runMigrations")(function* ({
   if (preview || latestRecordedId < (toMigrationInclusive ?? BUILD_MIGRATION_HEAD)) {
     yield* Effect.log(DATABASE_MIGRATIONS_STARTED_MESSAGE);
   }
+  const reconcile = (toMigrationInclusive ?? BUILD_MIGRATION_HEAD) >= 174;
+  if (reconcile && latestRecordedId >= 150) yield* reconcileManagedAccess;
   const previewMigrations = preview ? yield* reconcileV2PreviewMigration() : [];
   const pending = migrationEntries.filter(
     ([id]) =>
@@ -731,6 +741,7 @@ export const runMigrations = Effect.fn("runMigrations")(function* ({
     Effect.scoped,
     Effect.ensuring(Option.isSome(progress) ? Ref.set(progress.value.current, null) : Effect.void),
   );
+  if (reconcile && latestRecordedId < 150) yield* reconcileManagedAccess;
   const migrations = executedMigrations.map(([id, name]) => `${id}_${name}`);
   yield* migrations.length === 0
     ? Effect.logDebug("Database schema is current")

@@ -18,7 +18,7 @@ import {
 import * as DatabaseMigrationProgress from "./DatabaseMigrationProgress.ts";
 
 import { BUILD_MIGRATION_HEAD, migrationManifest, runMigrations } from "./Migrations.ts";
-import RetireManagedAccess from "./Migrations/174_RetireManagedAccess.ts";
+import { retireManagedAccess } from "./reconcileManagedAccess.ts";
 
 const v2Migrations = migrationManifest.filter(([id]) => id >= 55);
 const newerMigrationId = BUILD_MIGRATION_HEAD + 1;
@@ -40,18 +40,26 @@ const v2TableCount = Effect.gen(function* () {
 });
 
 describe("runMigrations", () => {
-  it.effect.each(["m4code", "T3 Code"])(
-    "upgrades a %s database across the migration 150 collision",
+  it.effect.each(["m4code 150", "m4code 174", "T3 Code"])(
+    "upgrades a %s database across conflicting migration IDs",
     (source) =>
       Effect.gen(function* () {
         const sql = yield* SqlClient.SqlClient;
-        if (source === "m4code") {
+        if (source === "m4code 150") {
           yield* runMigrations({ toMigrationInclusive: 149 });
-          yield* RetireManagedAccess;
+          yield* retireManagedAccess;
           yield* sql`INSERT INTO effect_sql_migrations (migration_id, name) VALUES (150, 'RetireManagedAccess')`;
         }
         yield* runMigrations({ toMigrationInclusive: 173 });
+        if (source === "m4code 174") {
+          yield* retireManagedAccess;
+          yield* sql`INSERT INTO effect_sql_migrations (migration_id, name) VALUES (174, 'RetireManagedAccess')`;
+        }
         yield* runMigrations();
+        assert.lengthOf(
+          yield* sql`SELECT 1 FROM sqlite_master WHERE name = 'orchestration_v2_projection_threads_deleted_idx'`,
+          1,
+        );
         assert.deepStrictEqual(yield* history, migrationManifest);
         assert.lengthOf(
           yield* sql`SELECT 1 FROM sqlite_master WHERE name = 'orchestration_v2_projection_threads_active_group_idx'`,
