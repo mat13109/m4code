@@ -22,24 +22,35 @@ it("allows only the app as a page and loopback as its network transport", () => 
   }
 });
 
-it("allows loopback pages only in the embedded preview partition", () => {
+it("allows web pages and their external resources only in the embedded browser", () => {
   for (const resource of ["mainFrame", "subFrame"]) {
-    for (const url of ["http://localhost:3000", "http://127.0.0.1:8000", "https://[::1]:4000"]) {
+    for (const url of [
+      "http://localhost:3000",
+      "http://127.0.0.1:8000",
+      "https://[::1]:4000",
+      "https://example.com",
+      "http://192.168.1.1",
+    ]) {
       expect(allowPortableRequest(url, resource)).toBe(false);
       expect(allowPortableRequest(url, resource, true)).toBe(true);
     }
     for (const url of [
-      "https://example.com",
-      "http://localhost.example.com",
       "file:///C:/test",
       "t3code://app/",
       "data:text/html,test",
+      "wss://example.com",
     ]) {
       expect(allowPortableRequest(url, resource, true)).toBe(false);
     }
   }
-  expect(allowPortableRequest("https://example.com/script.js", "script", true)).toBe(false);
-  expect(allowPortableRequest("wss://example.com", "webSocket", true)).toBe(false);
+  for (const [url, resource] of [
+    ["https://cdn.example.com/script.js", "script"],
+    ["https://api.example.com", "xhr"],
+    ["wss://example.com", "webSocket"],
+  ] as const) {
+    expect(allowPortableRequest(url, resource)).toBe(false);
+    expect(allowPortableRequest(url, resource, true)).toBe(true);
+  }
 });
 
 it("blocks Node connections before DNS and pins localhost even with a custom resolver", async () => {

@@ -16,7 +16,7 @@ export function allowPortableRequest(raw: string, resourceType: string, preview 
     case "https:":
     case "ws:":
     case "wss:":
-      return isLoopback(url.hostname) || url.hostname === "[::1]";
+      return preview || isLoopback(url.hostname) || url.hostname === "[::1]";
     case "blob:":
     case "data:":
       return true;

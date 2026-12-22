@@ -41,9 +41,9 @@ m4code removes T3 Connect sign-in, the hosted relay and the `t3 connect` command
 
 The Windows x64 ZIP keeps settings, chats, logs, caches and the Electron profile in `data` beside `m4code.exe`. It doesn't install the `t3` command on your `PATH`.
 
-- **Networking is limited to loopback.** Remote connections, sharing and linked environments are disabled. Git processes started by m4code can use only the `file` protocol.
+- **The app and its server use loopback for their own connections.** Remote clients, sharing and linked environments are disabled. Git processes started by m4code can use only the `file` protocol.
 - **All built-in providers are allowed by default** unless [managed policy](./docs/user/managed-policy.md#providers) restricts them. Install and sign in to your provider CLI separately. OpenCode uses its local CLI.
-- **The embedded browser previews local pages only.** It needs no separate Chromium download and disables cookie imports and remote tunnels. You can enable agent access in **Settings → Browser**. Ctrl-click an HTTP or HTTPS link to open it in your default Windows browser.
+- **The embedded browser opens websites and local pages.** It uses your network to load pages and their resources. Cookie imports and remote preview tunnels stay disabled. You can enable agent access in **Settings → Browser**. Ctrl-click an HTTP or HTTPS link to open it in your default Windows browser.
 - **Telemetry and automatic updates are disabled.** This includes product analytics, diagnostic exports, agent feedback and provider update checks.
 - Other disabled features include hosted source control integrations, voice transcription, device control, custom frontends, the MCP gateway, webhook triggers and custom worktree layout commands.
 

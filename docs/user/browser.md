@@ -2,7 +2,7 @@
 
 m4code includes a built-in preview browser beside your conversation so you and your agents can inspect local dev servers, annotate UI issues, record flows, and test web apps without leaving the thread.
 
-The [Windows portable edition](./portable-windows.md#browser-access) limits previews to loopback pages. Agent access defaults to off. Cookie imports, remote browsing and headless browser downloads are disabled.
+The [Windows portable edition](./portable-windows.md#browser-access) opens both websites and local development servers. Agent access defaults to off. Cookie imports, remote preview tunnels and headless browser downloads are disabled.
 
 ## Open and navigate
 

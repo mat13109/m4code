@@ -47,14 +47,10 @@ for (const flag of [
   "disable-component-update",
   "disable-domain-reliability",
   "disable-quic",
-  "no-proxy-server",
 ])
   app.commandLine.appendSwitch(flag);
 app.commandLine.appendSwitch("force-webrtc-ip-handling-policy", "disable_non_proxied_udp");
-app.commandLine.appendSwitch(
-  "host-resolver-rules",
-  "MAP localhost 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE [::1]",
-);
+app.commandLine.appendSwitch("host-resolver-rules", "MAP localhost 127.0.0.1");
 app.on("session-created", (session) => {
   session.setSpellCheckerEnabled(false);
   session.webRequest.onBeforeRequest(({ url, resourceType }, callback) => {

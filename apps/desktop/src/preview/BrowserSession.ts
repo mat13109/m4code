@@ -727,7 +727,7 @@ ${{ url: truncateForPrompt(url) }}`),
           }
           const browserSession = session.fromPartition(partition);
           if (portable) {
-            // Only preview partitions may navigate to local HTTP pages. Keep the application session isolated.
+            // Electron keeps one listener per session. Replace the loopback guard only for browser tabs.
             browserSession.webRequest.onBeforeRequest(({ url, resourceType }, callback) => {
               callback({ cancel: !allowPortableRequest(url, resourceType, true) });
             });
