@@ -14,7 +14,7 @@ Build this fork from source with `vp run build:desktop:bundle`. The bundled serv
 
 ## Providers
 
-Open **Settings → Providers** (web or desktop), select the environment, and enable the providers you use. Installation and sign-in always happen on the **environment's machine**.
+Open **Settings → Providers** (web or desktop), select the environment, and enable the providers you use. OpenCode and Monolith appear first. If Codex or Claude is missing from the list, choose **Show more**. Use **Add provider** for other providers and additional accounts. Installation and sign-in always happen on the **environment's machine**.
 
 | Provider         | Install and authenticate                                                                                                                | Guide                                     |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |

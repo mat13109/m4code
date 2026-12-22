@@ -4,6 +4,8 @@ import {
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
+  type ProviderInstanceConfig,
+  resolveProviderInstanceEnabled,
 } from "@t3tools/contracts";
 import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
 import { makeProviderClientRegistry, type ProviderIcon } from "@t3tools/provider-core/client";
@@ -85,6 +87,22 @@ export const providerClients = makeProviderClientRegistry([
 
 export function getProviderClient(driver: string | null | undefined) {
   return isProviderDriverKind(driver) ? providerClients.get(driver) : undefined;
+}
+
+export type ProviderSettingsGroup = "pinned" | "configured" | "more";
+
+export function defaultProviderSettingsGroup(
+  driver: ProviderDriverKind,
+  instance: ProviderInstanceConfig | undefined,
+  targeted: boolean,
+): ProviderSettingsGroup | null {
+  if (driver === "opencode" || driver === "monolith") return "pinned";
+  if (targeted) return "configured";
+  // The server can run these without a saved instance. Keep the original account accessible.
+  if (driver === "codex" || driver === "claudeAgent") {
+    return instance && resolveProviderInstanceEnabled(instance) ? "configured" : "more";
+  }
+  return instance ? "configured" : null;
 }
 
 export function resolveModelShortName(

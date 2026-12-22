@@ -14,6 +14,11 @@ import {
   thrownErrorMessage,
 } from "@t3tools/client-runtime/errors";
 import {
+  defaultProviderSettingsGroup,
+  providerClients,
+  type ProviderSettingsGroup,
+} from "@t3tools/client-runtime/provider-clients";
+import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
@@ -40,7 +45,7 @@ import {
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";
-import { PlusIcon } from "lucide-react";
+import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { useContext, useRef, useState, type ReactNode } from "react";
 import { getMessages, msg, plural, T, useGT, useMessages, Var } from "gt-react";
 import { type MessageResolver } from "../../i18n/messages";
@@ -112,7 +117,6 @@ import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { CodexSetupSection, CodexManagedRuntimeFields } from "./CodexSetupSection";
 import { readCodexSetupMode } from "./CodexSetupSection.logic";
 import { getProviderReinstallCommand } from "./providerStatus";
-import { providerClients } from "./providerDriverMeta";
 import { useSearchableSetting } from "./settingsSearch";
 import { CompactIdleThreadsRow } from "./SettingsPanels";
 import {
@@ -614,6 +618,7 @@ export function EnvironmentProviderSettings({
   });
   const [isRefreshingProviders, setIsRefreshingProviders] = useState(false);
   const [isAddInstanceDialogOpen, setIsAddInstanceDialogOpen] = useState(false);
+  const [showMoreProviders, setShowMoreProviders] = useState(false);
   const [selectedInstanceId, setSelectedInstanceId] = useState<ProviderInstanceId | null>(
     targetInstanceId ?? null,
   );
@@ -767,7 +772,11 @@ export function EnvironmentProviderSettings({
     instancesByDriver.set(driver, list);
   }
 
-  const rows: InstanceRow[] = [];
+  const groups: Record<ProviderSettingsGroup, InstanceRow[]> = {
+    pinned: [],
+    configured: [],
+    more: [],
+  };
   const visibleDriverKinds = new Set<ProviderDriverKind>(
     visibleProviderSettings.map((providerSettings) => providerSettings.provider),
   );
@@ -779,28 +788,24 @@ export function EnvironmentProviderSettings({
     // An instance of another driver can own this id; it is listed under its own driver.
     const slotTakenByOtherDriver =
       explicitInstance !== undefined && explicitInstance.driver !== driver;
-    const isDirty = explicitInstance !== undefined;
     const hasDefaultSlot = providerSettings.hasDefaultInstance || explicitInstance !== undefined;
-    if (
-      hasDefaultSlot &&
-      !slotTakenByOtherDriver &&
-      (driver === "codex" ||
-        driver === "claudeAgent" ||
-        isDirty ||
-        resolveProviderInstanceEnabled(explicitInstance ?? { driver }) ||
-        defaultInstanceId === targetInstanceId)
-    ) {
-      rows.push({
+    const group = defaultProviderSettingsGroup(
+      driver,
+      explicitInstance,
+      defaultInstanceId === targetInstanceId,
+    );
+    if (hasDefaultSlot && !slotTakenByOtherDriver && group !== null) {
+      groups[group].push({
         instanceId: defaultInstanceId,
         explicitInstance,
         driver,
         isDefault: true,
-        isDirty,
+        isDirty: explicitInstance !== undefined,
       });
     }
     for (const [id, instance] of instancesByDriver.get(providerSettings.provider) ?? []) {
       if (id === defaultInstanceId) continue;
-      rows.push({
+      groups.configured.push({
         instanceId: id,
         explicitInstance: instance,
         driver: instance.driver,
@@ -811,7 +816,7 @@ export function EnvironmentProviderSettings({
   for (const [driver, list] of instancesByDriver) {
     if (visibleDriverKinds.has(driver)) continue;
     for (const [id, instance] of list) {
-      rows.push({
+      groups.configured.push({
         instanceId: id,
         explicitInstance: instance,
         driver: instance.driver,
@@ -820,13 +825,12 @@ export function EnvironmentProviderSettings({
     }
   }
 
+  const rows = [...groups.pinned, ...groups.configured];
+  const visibleRows = showMoreProviders ? rows.concat(groups.more) : rows;
+  const selectedInstance = visibleRows.find((row) => row.instanceId === selectedInstanceId);
   const targetInstanceMissing =
-    targetInstanceId !== undefined &&
-    selectedInstanceId === targetInstanceId &&
-    !rows.some((row) => row.instanceId === targetInstanceId);
-  const selectedRow =
-    rows.find((row) => row.instanceId === selectedInstanceId) ??
-    (targetInstanceMissing ? null : (rows[0] ?? null));
+    targetInstanceId !== undefined && selectedInstanceId === targetInstanceId && !selectedInstance;
+  const selectedRow = selectedInstance ?? (targetInstanceMissing ? null : (visibleRows[0] ?? null));
 
   const persistInstance = async (
     instanceId: ProviderInstanceId,
@@ -1128,6 +1132,25 @@ export function EnvironmentProviderSettings({
             >
               <div className="divide-y divide-border/50">
                 {rows.map((row) => renderProviderInstance(row, "list"))}
+                {groups.more.length > 0 ? (
+                  <div className="px-2 py-1 sm:px-3">
+                    <Button
+                      variant="ghost-muted"
+                      size="xs"
+                      aria-expanded={showMoreProviders}
+                      onClick={() => setShowMoreProviders(!showMoreProviders)}
+                    >
+                      {showMoreProviders ? gt`Show less` : gt`Show more`}
+                      <ChevronDownIcon
+                        aria-hidden
+                        className={cn("size-3.5", showMoreProviders && "rotate-180")}
+                      />
+                    </Button>
+                  </div>
+                ) : null}
+                {showMoreProviders
+                  ? groups.more.map((row) => renderProviderInstance(row, "list"))
+                  : null}
                 {canAddProvider ? (
                   <button
                     type="button"
