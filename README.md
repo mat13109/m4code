@@ -21,6 +21,7 @@
 
 | Setting                                                   | T3 Code                   | m4code                                         |
 | --------------------------------------------------------- | ------------------------- | ---------------------------------------------- |
+| Providers shown by default on web and desktop             | Codex and Claude          | OpenCode and Monolith                          |
 | Interface and monospace fonts on web, desktop and mobile  | Vary by platform          | JetBrains Mono for both                        |
 | [Agent feedback](./docs/user/telemetry.md#agent-feedback) | When I ask                | Off                                            |
 | Agent browser access                                      | On                        | On in standard builds, off in Windows portable |

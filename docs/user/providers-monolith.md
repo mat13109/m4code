@@ -6,8 +6,8 @@ m4code runs the [Monolith CLI](https://github.com/loicdelaunay/Monolith) on the 
 
 1. Install Node.js 24 on that machine and download the CLI `.mjs` file from [Monolith releases](https://github.com/loicdelaunay/Monolith/releases/latest). Make sure the server can find `node` on its `PATH`.
 2. In Monolith, open **Settings → Providers**, configure a connection and choose a default model. Test the connection.
-3. In m4code, open **Settings → Providers**, choose the environment and select **Add provider → Monolith**. Set **Binary path** to the full path of the `.mjs` file, without a `node` prefix. If you already have a `monolith` command on the server's `PATH`, leave the default.
-4. If the CLI uses a different profile, set **MONOLITH_DATA_DIR** to the folder containing your configured `monolith.sqlite`. Save the instance.
+3. In m4code, open **Settings → Providers**, choose the environment and select **Monolith**. Set **Binary path** to the full path of the `.mjs` file, without a `node` prefix. If you already have a `monolith` command on the server's `PATH`, leave the default.
+4. If the CLI uses a different profile, set **MONOLITH_DATA_DIR** to the folder containing your configured `monolith.sqlite`. Turn on **Monolith**.
 5. In chat, select **Monolith** and **Default** to use Monolith's chosen model. To switch models from m4code, add custom model IDs in the provider settings. Use `connection/model`, for example `Local/qwen3`, with the connection name and model ID from Monolith.
 
 Update the CLI manually when a new release is available. If the filename changes, update **Binary path** too.
