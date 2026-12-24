@@ -15,7 +15,6 @@ import {
   DEFAULT_TIMEOUT_MS,
   isCommandMissingCause,
   type ProviderProbeResult,
-  providerModelsFromSettings,
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
   spawnAndCollect,
@@ -31,14 +30,17 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { makeAdapter } from "./adapter.ts";
 import { type MonolithCli, command } from "./cli.ts";
+import { monolithModels } from "./models.ts";
 import { MONOLITH_DRIVER_KIND as driver, MonolithSettings } from "./settings.ts";
 
 const displayName = "Monolith";
 const decode = Schema.decodeSync(MonolithSettings);
 
+type MonolithProbe = ProviderProbeResult & { readonly metadata?: string };
+
 const probe = Effect.fn("Monolith.probe")(function* (
   cli: MonolithCli,
-): Effect.fn.Return<ProviderProbeResult, never, ChildProcessSpawner.ChildProcessSpawner> {
+): Effect.fn.Return<MonolithProbe, never, ChildProcessSpawner.ChildProcessSpawner> {
   const launch = yield* command({ ...cli, env: providerProbeEnvironment(cli.env) });
   const result = yield* spawnAndCollect(cli.binaryPath, launch).pipe(
     Effect.timeout(resolveProviderProbeTimeoutMs(driver, DEFAULT_TIMEOUT_MS, cli.env)),
@@ -55,7 +57,8 @@ const probe = Effect.fn("Monolith.probe")(function* (
     };
   }
   const { stdout, code } = result.success;
-  const version = stdout.trim().match(/^v?(\d+\.\d+\.\d+(?:-[\w.-]+)?)$/u)?.[1];
+  const [, metadata, version] =
+    stdout.trim().match(/^(?:m4-models (.+)\r?\n)?v?(\d+\.\d+\.\d+(?:-[\w.-]+)?)$/u) ?? [];
   if (code !== 0 || !version) {
     return {
       installed: false,
@@ -65,7 +68,7 @@ const probe = Effect.fn("Monolith.probe")(function* (
       message: "Set Binary path to the Monolith CLI .mjs file or the monolith command.",
     };
   }
-  return { installed: true, version, status: "ready", auth };
+  return { installed: true, version, status: "ready", auth, ...(metadata && { metadata }) };
 });
 
 export type MonolithDriverEnv =
@@ -116,18 +119,13 @@ export const MonolithDriver: ProviderDriver<MonolithSettings, MonolithDriverEnv>
       accentColor,
       continuationGroupKey: continuationIdentity.continuationKey,
     });
-    const models = providerModelsFromSettings(
-      [{ slug: "default", name: "Default", isCustom: false, isDefault: true, capabilities: null }],
-      config.customModels,
-      null,
-    );
-    const status = (result: ProviderProbeResult) =>
+    const status = (result: MonolithProbe) =>
       Effect.map(DateTime.now, (now) =>
         stamp({
           ...buildServerProvider({
             driver,
             enabled,
-            models,
+            models: monolithModels(config.customModels, result.metadata),
             checkedAt: DateTime.formatIso(now),
             probe: result,
             presentation: {

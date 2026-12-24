@@ -14,7 +14,7 @@
 
 ### Additions
 
-- [DeepSeek Harness](./docs/user/providers-acp.md#deepseek-harness) and [Monolith](./docs/user/providers-monolith.md) are built-in providers. Both start disabled. Enable either in **Settings → Providers**. Monolith requires **Full access**.
+- [DeepSeek Harness](./docs/user/providers-acp.md#deepseek-harness) and [Monolith](./docs/user/providers-monolith.md) are built-in providers. Both start disabled. Enable either in **Settings → Providers**. Monolith requires **Full access** and offers the selected model's [reasoning levels](./docs/user/providers-monolith.md#reasoning-effort) in the model picker.
 - Connect [self-hosted Plane](./docs/user/source-control.md#issues) in **Settings → Source control & issues → Plane** to browse and edit issues or link them to threads.
 - On web and desktop, use **Settings → Appearance** to put the [thread list](./docs/user/thread-sidebar.md#sidebar-layout-and-organization) on the left (default) or right and start with [thread details](./docs/user/thread-sidebar.md#usage-limits-subagents-and-thread-details) open (default) or closed. Each thread remembers when you show or hide its details.
 - m4code has its own branding, icon, app ID and [release page](https://github.com/mat13109/m4code/releases). The [Windows portable edition](#windows-portable-edition) runs from an extracted ZIP.

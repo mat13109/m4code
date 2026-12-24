@@ -11,6 +11,7 @@ import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
 import { collectStreamAsString } from "@t3tools/provider-core/server/snapshotProbe";
+import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -270,6 +271,7 @@ export const makeAdapter = Effect.fn("Monolith.makeAdapter")(function* (
           : yield* command(cli, {
               cwd: runtimePolicy.cwd ?? session.cwd,
               model,
+              effort: getModelSelectionStringOptionValue(turn.modelSelection, "reasoningEffort"),
               text: message.text,
             });
         if (launch) yield* turn.onPromptOffer ?? Effect.void;
