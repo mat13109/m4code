@@ -1,4 +1,4 @@
-import { IssueTrackerKind } from "@t3tools/contracts";
+import { IssueTrackerKind } from "@t3tools/contracts/issue";
 
 export const PLANE_KIND = IssueTrackerKind.make("plane");
 export const WORKSPACE_SLUG = /^[a-z0-9_-]+$/i;

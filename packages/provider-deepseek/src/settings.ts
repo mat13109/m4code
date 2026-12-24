@@ -1,11 +1,11 @@
+import { CustomModelSetting } from "@t3tools/contracts/model";
 import {
-  CustomModelSetting,
   makeBinaryPathSetting,
   makeProviderSettingsSchema,
-  ProviderDriverKind,
   secretSetting,
-  SettingsSecretValue,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/settings";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

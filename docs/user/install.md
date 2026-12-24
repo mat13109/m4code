@@ -14,7 +14,7 @@ Build this fork from source with `vp run build:desktop:bundle`. The bundled serv
 
 ## Providers
 
-Open **Settings → Providers** (web or desktop), select the environment, and enable the providers you use. OpenCode and Monolith appear first. If Codex or Claude is missing from the list, choose **Show more**. Use **Add provider** for other providers and additional accounts. Installation and sign-in always happen on the **environment's machine**.
+Open **Settings → Providers**, select the environment, and enable the providers you use. Installation and sign-in always happen on the **environment's machine**. The mobile app lists each account once for all your environments: tap one, then an environment, to turn it on, sign in, or change its settings and environment variables. **Add provider** adds another account or provider to the environments you choose. If Codex, Claude or Antigravity is missing on an environment, you can install it there as you sign in. The same page updates a provider that is behind, or shows the command to run when m4code can't update that installation.
 
 | Provider         | Install and authenticate                                                                                                                | Guide                                     |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |

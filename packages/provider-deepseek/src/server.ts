@@ -1,4 +1,5 @@
-import { defaultInstanceIdForDriver, settingsSecretLiteral } from "@t3tools/contracts";
+import { defaultInstanceIdForDriver } from "@t3tools/contracts/providerInstance";
+import { settingsSecretLiteral } from "@t3tools/contracts/settingsSecretValue";
 import { AcpRegistrySettings } from "@t3tools/provider-acp-registry/settings";
 import {
   createAcpProviderInstance,

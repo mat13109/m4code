@@ -1,4 +1,5 @@
-import { EnvironmentId, type ExecutionEnvironmentDescriptor } from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { type ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
 import * as Schema from "effect/Schema";
 
 import { MarkedText } from "../errors/translatable.ts";
@@ -72,6 +73,7 @@ export const ConnectionFailureCause = Schema.Literals([
   "timeout",
   "invalid_response",
   "unknown",
+  "server_error",
   "clock_skew",
   "session_expired",
   "session_revoked",

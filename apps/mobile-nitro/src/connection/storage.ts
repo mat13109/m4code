@@ -19,7 +19,7 @@ import {
   setLastConnectedRouteInCatalog,
   setRoutesInCatalog,
 } from "@t3tools/client-runtime/platform";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

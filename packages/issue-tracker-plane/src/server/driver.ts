@@ -1,7 +1,7 @@
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import type { IssueActor, IssueState } from "@t3tools/contracts";
+import type { IssueActor, IssueState } from "@t3tools/contracts/issue";
 import {
   IssueTrackerError,
   type IssueTarget,

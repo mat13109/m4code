@@ -10,7 +10,7 @@ import {
   type ChatCanvasStore,
 } from "./canvasStore";
 import { observeResize } from "../../lib/observeResize";
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 
 function panelWidthTransitions(element: HTMLElement) {
   const panels = element

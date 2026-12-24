@@ -34,12 +34,17 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.google.android.gms.tasks.Task
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.install.model.UpdateAvailability
+import com.google.android.play.core.review.ReviewManagerFactory
 import com.margelo.nitro.core.ArrayBuffer
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.callAndForget
 import com.margelo.nitro.renderer.AndroidHost
 import java.io.File
+import java.io.IOException
 import java.math.BigInteger
 import java.net.URI
 import java.nio.ByteBuffer
@@ -62,6 +67,8 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.zip.GZIPInputStream
+import java.util.zip.GZIPOutputStream
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -161,11 +168,16 @@ class HybridT3Platform : HybridT3PlatformSpec() {
   override fun readCacheFile(path: String): Promise<String?> =
     Promise.async {
       val file = cacheFile(path)
-      if (!file.isFile) null else file.readText(Charsets.UTF_8)
+      if (!file.isFile) null else readText(file)
     }
 
   override fun writeCacheFile(path: String, contents: String): Promise<Unit> =
     writeCacheData(path) { it.writeText(contents, Charsets.UTF_8) }
+
+  override fun writeCompressedCacheFile(path: String, contents: String): Promise<Unit> =
+    writeCacheData(path) { file ->
+      GZIPOutputStream(file.outputStream()).use { it.write(contents.toByteArray()) }
+    }
 
   override fun writeCacheFileBytes(path: String, contents: ArrayBuffer): Promise<Unit> {
     val bytes = contents.toByteArray()
@@ -306,6 +318,28 @@ class HybridT3Platform : HybridT3PlatformSpec() {
       } catch (_: Throwable) {}
     }
   }
+
+  override fun requestReview(): Promise<Unit> =
+    Promise.async {
+      val activity = runCatching { AndroidHost.activity }.getOrNull() ?: return@async
+      val manager = ReviewManagerFactory.create(activity)
+      val review = manager.requestReviewFlow().await()
+      manager.launchReviewFlow(activity, review).await()
+      Unit
+    }
+
+  override fun readPlayStoreUpdate(): Promise<Double?> =
+    Promise.async {
+      val info = AppUpdateManagerFactory.create(AndroidHost.context).appUpdateInfo.await()
+      if (info.updateAvailability() != UpdateAvailability.UPDATE_AVAILABLE) return@async null
+      info.availableVersionCode().toDouble()
+    }
+
+  private suspend fun <T> Task<T>.await(): T =
+    suspendCancellableCoroutine { cont ->
+      addOnSuccessListener { if (cont.isActive) cont.resume(it) }
+      addOnFailureListener { if (cont.isActive) cont.resumeWithException(it) }
+    }
 
   override fun copyText(text: String) {
     mainHandler.post {
@@ -534,6 +568,18 @@ class HybridT3Platform : HybridT3PlatformSpec() {
       }
       val base = File(AndroidHost.context.cacheDir, "t3code")
       return parts.fold(base) { acc, segment -> File(acc, segment) }
+    }
+
+    private fun readText(file: File): String? {
+      val bytes = file.readBytes()
+      // Gzip data starts with 1f 8b, which is not valid UTF-8. A damaged copy counts as missing.
+      val packed = bytes.size > 1 && bytes[0] == 0x1f.toByte() && bytes[1] == 0x8b.toByte()
+      if (!packed) return bytes.toString(Charsets.UTF_8)
+      return try {
+        GZIPInputStream(bytes.inputStream()).bufferedReader().use { it.readText() }
+      } catch (_: IOException) {
+        null
+      }
     }
 
     private fun totalSize(file: File): Long {

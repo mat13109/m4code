@@ -30,7 +30,7 @@
 | `t3 up --yes` on a new machine                            | T3 Connect when available | Local access only                              |
 | [Standard desktop profile](#to-a-standard-desktop-build)  | `t3code-v2`               | `m4code-v2`                                    |
 
-Standard builds still send [product usage data](./docs/user/telemetry.md#disable-telemetry) by default. Agent feedback is a separate setting.
+Standard builds send [product usage data](./docs/user/telemetry.md#turning-telemetry-off) at the Minimal level by default. Agent feedback is a separate setting.
 
 ### Remote access and sharing
 

@@ -1,21 +1,22 @@
+import { restrictPortablePolicy } from "@t3tools/shared/managedPolicyFile";
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
 import {
-  DEFAULT_SERVER_SETTINGS,
   ManagedPolicyLimits,
   ManagedProviderInstance,
   ManagedProviderLimits,
   ManagedUpdatesPolicy,
-  ProviderDriverKind,
-  ProviderInstanceId,
-  ServerSettings,
-} from "@t3tools/contracts";
-import { restrictPortablePolicy } from "@t3tools/shared/managedPolicyFile";
+} from "@t3tools/contracts/managedPolicy";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { DEFAULT_SERVER_SETTINGS, ServerSettings } from "@t3tools/contracts/settings";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { ManagedPolicyFileError } from "@t3tools/shared/managedPolicyFile";
 
@@ -24,7 +25,9 @@ import * as ManagedPolicy from "./ManagedPolicy.ts";
 import { disallowedDriverReason, providerHostEnvironment } from "./managedProviders.ts";
 import { listManageableSettings } from "./managedSettings.ts";
 
-it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
+const layerPolicy = Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, FetchHttpClient.layer);
+
+it.layer(layerPolicy)("ManagedPolicy.load", (it) => {
   const loadFrom = (contents: string | undefined) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -67,6 +70,7 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         assert.isTrue(policy.providers.isDriverAllowed(driverKind), driverKind);
       }
       assert.equal(policy.summary?.limits?.telemetry, false);
+      assert.isFalse(policy.summary?.limits?.mcpGateway);
       assert.equal(policy.summary?.limits?.updates?.mode, "off");
       assert.isFalse(policy.settings.defaults.enableAgentBrowserAccess);
       assert.isTrue(settings.enableAgentBrowserAccess);
@@ -95,6 +99,12 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
         document: { ...restricted.document, limits: { clients: ["remote"] } },
       }).pipe(Effect.flip);
       assert.include(conflict.reason, "requires the desktop client");
+      const remote = { url: "https://example.com/policy", publicKeys: ["key"] } as const;
+      const required = yield* restrictPortablePolicy({
+        source: restricted.source,
+        document: { schemaVersion: 1, organization: "Example Corp", remote },
+      }).pipe(Effect.flip);
+      assert.include(required.reason, "required remote policy");
     }),
   );
 
@@ -108,16 +118,19 @@ it.layer(NodeServices.layer)("ManagedPolicy.load", (it) => {
           settings: {
             "storageCleanup.logsAfterDays": { value: 30, locked: true },
             defaultRuntimeMode: { value: "approval-required", locked: false },
-            // Removed since; locked off, it carries over as the limit.
+            // Removed since; locked off, they carry over as limits.
             linkedEnvironmentsEnabled: { value: false, locked: true },
+            mcpGatewayEnabled: { value: false, locked: true },
+            // Removed since; locked off, it carries over as a locked empty list.
+            simlockDeviceHostsEnabled: { value: false, locked: true },
           },
         }),
       );
       assert.deepEqual(policy.summary, {
         organization: "Example Corp",
         supportUrl: "https://it.example/t3",
-        lockedSettings: ["storageCleanup.logsAfterDays"],
-        limits: { linkedEnvironments: false },
+        lockedSettings: ["storageCleanup.logsAfterDays", "simlockDeviceHosts"],
+        limits: { linkedEnvironments: false, mcpGateway: false },
       });
     }),
   );

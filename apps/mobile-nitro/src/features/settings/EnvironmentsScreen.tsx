@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { Fragment } from "react";
 import { useNavigation } from "nitro-ui-navigation";
 import type { StackNavigationProp } from "nitro-ui-navigation";
@@ -71,9 +71,7 @@ export function EnvironmentsScreen() {
               color={theme.secondary}
               layout={{ paddingLeft: 4 }}
             >
-              {m(
-                msg({ context: "section heading for pinned environments" })`Pinned`,
-              ).toLocaleUpperCase()}
+              {m(msg({ context: "section heading for pinned environments" })`Pinned`).toUpperCase()}
             </Text>
             {renderCard("pinned-card", pinned)}
           </View>
@@ -119,7 +117,7 @@ export function EnvironmentsScreen() {
               >
                 {m(
                   msg({ context: "section heading for unpinned environments" })`Other environments`,
-                ).toLocaleUpperCase()}
+                ).toUpperCase()}
               </Text>
               {renderCard("local-card", local)}
             </View>
