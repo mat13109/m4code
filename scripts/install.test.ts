@@ -101,9 +101,11 @@ async function installOver(input: {
   const binary = input.script === "install.sh" ? "t3" : "t3.exe";
   await NodeFSP.writeFile(NodePath.join(target, binary), "", { mode: 0o755 });
   const installer = NodePath.resolve(import.meta.dirname, input.script);
+  // Bash sets SHELL on startup even as /bin/sh, so unset it inside the shell for this case.
+  const withoutShell = input.env && "SHELL" in input.env && input.env.SHELL === undefined;
   const [command, args] =
     input.script === "install.sh"
-      ? ["sh", [installer]]
+      ? ["sh", withoutShell ? ["-c", 'unset SHELL; . "$0"', installer] : [installer]]
       : ["powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", installer]];
   const result = NodeChildProcess.spawnSync(command, args, {
     encoding: "utf8",
