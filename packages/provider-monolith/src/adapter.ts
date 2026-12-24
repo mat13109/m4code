@@ -115,6 +115,26 @@ const capabilities = {
   runtimePolicy: { enforcement: "client-boundary" },
 } satisfies OrchestrationV2ProviderCapabilities;
 
+function validateTurn({ message, runtimePolicy }: ProviderAdapter.ProviderAdapterTurnInput) {
+  if (message.attachments.length > 0) {
+    return makeProviderFailure({
+      class: "validation_error",
+      message: "Monolith CLI accepts text only. Remove attachments and paste the relevant text.",
+    });
+  }
+  if (
+    runtimePolicy.runtimeMode !== "full-access" ||
+    (runtimePolicy.maxRuntimeMode && runtimePolicy.maxRuntimeMode !== "full-access")
+  ) {
+    return makeProviderFailure({
+      class: "permission_error",
+      message:
+        "Monolith requires Full access because the CLI uses its own permission rules. Choose another provider for supervised work.",
+    });
+  }
+  return null;
+}
+
 function exitFailure(code: number, stderr: string): OrchestrationV2ProviderFailure {
   if (/\b429\b|rate limit|quota exceeded|limite de débit/iu.test(stderr)) {
     return makeProviderFailure({
@@ -244,29 +264,18 @@ export const makeAdapter = Effect.fn("Monolith.makeAdapter")(function* (
           ]);
         };
 
+        const failureBeforeLaunch = validateTurn(turn);
+        const launch = failureBeforeLaunch
+          ? null
+          : yield* command(cli, {
+              cwd: runtimePolicy.cwd ?? session.cwd,
+              model,
+              text: message.text,
+            });
+        if (launch) yield* turn.onPromptOffer ?? Effect.void;
+
         const run = Effect.gen(function* () {
-          if (message.attachments.length > 0) {
-            return makeProviderFailure({
-              class: "validation_error",
-              message:
-                "Monolith CLI accepts text only. Remove attachments and paste the relevant text.",
-            });
-          }
-          if (
-            runtimePolicy.runtimeMode !== "full-access" ||
-            (runtimePolicy.maxRuntimeMode && runtimePolicy.maxRuntimeMode !== "full-access")
-          ) {
-            return makeProviderFailure({
-              class: "permission_error",
-              message:
-                "Monolith requires Full access because the CLI uses its own permission rules. Choose another provider for supervised work.",
-            });
-          }
-          const launch = yield* command(cli, {
-            cwd: runtimePolicy.cwd ?? session.cwd,
-            model,
-            text: message.text,
-          });
+          if (!launch) return failureBeforeLaunch;
           const child = yield* spawner.spawn(launch);
           const [, stderr, code] = yield* Effect.all(
             [
