@@ -1,3 +1,4 @@
+import * as NodeSqlite from "node:sqlite";
 import { assert, it } from "@effect/vitest";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as AdapterContract from "@t3tools/provider-testing/adapterContract";
@@ -8,6 +9,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
 import { makeAdapter } from "./adapter.ts";
+import { MonolithDriver } from "./server.ts";
 import { MONOLITH_DRIVER_KIND } from "./settings.ts";
 
 const fixture = Effect.fn("MonolithContract.fixture")(function* (
@@ -106,5 +108,106 @@ it.effect("refuses supervised turns and attachments before launching the CLI", (
       ],
     });
     assert.equal(image.terminal.failure?.class, "validation_error");
+  }).pipe(Effect.scoped, Effect.provide(AdapterHarness.testLayer())),
+);
+
+it.live("offers profile levels and applies the turn's choice before print mode sends", () =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const homePath = yield* fs.makeTempDirectoryScoped();
+    const binaryPath = path.join(homePath, "Monolith CLI.mjs");
+    const db = new NodeSqlite.DatabaseSync(path.join(homePath, "monolith.sqlite"));
+    try {
+      db.exec(`
+        CREATE VIEW providers AS SELECT 1 id, 'Local' name, 1 enabled, 0 sort_order;
+        CREATE VIEW provider_models AS SELECT 1 provider_id, 'model/test' model_id, 1 enabled,
+          0 sort_order, '{"levels":["auto","smart","low","high"]}' capabilities_json;
+        CREATE VIEW settings AS SELECT 'chat' key, '{"defaultReasoningLevel":"auto"}' value_json;
+        CREATE VIEW app_state AS SELECT 'lastModel' key,
+          '{"providerId":1,"model":"model/test","reasoningLevel":"low"}' value_json;
+      `);
+    } finally {
+      db.close();
+    }
+
+    // Reduced alpha.53 entry points. Smart auto reports an intermediate
+    // message.updated before the final answer.
+    yield* fs.writeFileString(
+      binaryPath,
+      `
+      // Monolith Harness CLI 3.0.0-alpha.53
+      import { join } from "node:path";
+      import { readFileSync } from "node:fs";
+      const values = { version: process.argv[2] === "--version" };
+      const resolveDataDir = () => ({ dir: process.env.MONOLITH_DATA_DIR });
+      const dataLayout = dir => ({ database: join(dir, "monolith.sqlite") });
+      const json = JSON.parse, cleanCapabilities = caps => caps, selectableLevels = caps => caps.levels;
+      async function printMode(harness, client, text) {
+        const conv = { id: 1 };
+        const assistantId = 2;
+        function updated(message) {
+          if (message.id !== assistantId) return;
+          if (message.status !== "complete") process.exitCode = 1;
+        }
+        const sent = await client.call("chat.send", { conversationId: conv.id, input: { text } });
+        if (sent.startsWith("smart ")) updated({ id: 2, status: "streaming" });
+        updated({ id: 2, status: "complete" });
+        console.log(sent);
+      }
+      if (values.version) {
+        console.log("3.0.0-alpha.53");
+      } else {
+        const conversation = { providerId: 1, model: "model/test", reasoningLevel: "low" };
+        await printMode({ providers: { modelCapabilities: () => ({ levels: ["auto", "smart", "low", "high"] }) } }, {
+          call(method, params) {
+            if (method === "conversations.get") return conversation;
+            if (method === "conversations.update") Object.assign(conversation, params.patch);
+            if (method === "chat.send") return conversation.reasoningLevel + " " + params.input.text;
+          }
+        }, readFileSync(0, "utf8"));
+      }
+    `,
+    );
+    const instanceId = ProviderInstanceId.make("monolith-profile");
+    const provider = yield* MonolithDriver.create({
+      instanceId,
+      displayName: undefined,
+      environment: [],
+      enabled: true,
+      config: {
+        enabled: true,
+        binaryPath,
+        homePath,
+        customModels: ["local/model/test", "Local/plain"],
+      },
+    });
+    const snapshot = yield* provider.snapshot.refresh;
+    assert.equal(snapshot.version, "3.0.0-alpha.53");
+    const [defaultModel, custom, unknown] = snapshot.models;
+    const effort = defaultModel?.capabilities?.optionDescriptors?.[0];
+    if (effort?.type !== "select") return assert.fail("Missing reasoning selector");
+    assert.deepEqual(
+      effort.options.map((option) => option.id),
+      ["auto", "smart", "low", "high"],
+    );
+    assert.equal(effort.currentValue, "low");
+    assert.deepEqual(custom?.capabilities, defaultModel?.capabilities);
+    assert.isNull(unknown?.capabilities);
+    const harness = yield* AdapterHarness.open(provider.orchestrationAdapter, {
+      model: "default",
+      runtimeMode: "full-access",
+    });
+    const thread = yield* harness.ensureThread();
+    const first = yield* thread.turn("first", {
+      modelSelection: {
+        instanceId,
+        model: "local/model/test",
+        options: [{ id: effort.id, value: "smart" }],
+      },
+    });
+    assert.equal(first.terminal.status, "completed");
+    yield* thread.turn("second");
+    assert.equal(harness.assistantText(), "smart first\nlow second");
   }).pipe(Effect.scoped, Effect.provide(AdapterHarness.testLayer())),
 );

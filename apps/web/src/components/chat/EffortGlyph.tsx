@@ -18,6 +18,7 @@ const NAMED_LEVELS = new Set([
   "max",
   "default",
   "auto",
+  "smart",
   DEFAULT_VARIANT_CHOICE_ID,
   "ultra",
   "persistent",
