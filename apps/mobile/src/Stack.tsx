@@ -83,6 +83,7 @@ import {
 import { McpAppFullscreenScreen } from "./features/threads/McpAppFullscreenScreen";
 import { ConnectionsRouteScreen } from "./features/connection/ConnectionsRouteScreen";
 import { WelcomeRouteScreen } from "./features/connection/WelcomeRouteScreen";
+import { WrappedRouteScreen } from "./features/wrapped/WrappedRouteScreen";
 import { ConnectionsNewRouteScreen } from "./features/connection/ConnectionsNewRouteScreen";
 import { AddProjectDestinationRoute } from "./features/projects/AddProjectDestinationRoute";
 import {
@@ -113,9 +114,10 @@ import { SettingsProviderEnvironmentsRouteScreen } from "./features/settings/Set
 import { SettingsProviderAccountsRouteScreen } from "./features/settings/SettingsProviderAccountsRouteScreen";
 import { SettingsProviderModelsRouteScreen } from "./features/settings/SettingsProviderModelsRouteScreen";
 import { SettingsProviderRouteScreen } from "./features/settings/SettingsProviderRouteScreen";
+import { SettingsProviderSessionsRouteScreen } from "./features/settings/SettingsProviderSessionsRouteScreen";
 import { SettingsAccessClientRouteScreen } from "./features/settings/access/SettingsAccessClientRouteScreen";
 import {
-  SettingsAccessEnvironmentRouteScreen,
+  SettingsAccessPermissionsRouteScreen,
   SettingsAccessRouteScreen,
 } from "./features/settings/access/SettingsAccessRouteScreen";
 import { SettingsPairingLinkRouteScreen } from "./features/settings/access/SettingsPairingLinkRouteScreen";
@@ -138,6 +140,9 @@ import {
   SettingsScheduledTaskNewRouteScreen,
   SettingsScheduledTaskEditRouteScreen,
 } from "./features/settings/SettingsScheduledTasksRouteScreen";
+import { SettingsTextGeneratorModelsRouteScreen } from "./features/settings/SettingsTextGeneratorModelsRouteScreen";
+import { SettingsTextGeneratorRouteScreen } from "./features/settings/SettingsTextGeneratorRouteScreen";
+import { SettingsUsageSourceRouteScreen } from "./features/settings/SettingsUsageSourceRouteScreen";
 import { SettingsToolsServerRouteScreen } from "./features/settings/SettingsToolsServerRouteScreen";
 import { SettingsToolsRouteScreen } from "./features/settings/SettingsToolsRouteScreen";
 import {
@@ -191,7 +196,7 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   SettingsEnvironmentDetail: msg("Environment"),
   SettingsAccess: msg("Sharing & access"),
   SettingsAccessClient: msg("Client"),
-  SettingsAccessEnvironment: msg("Sharing & access"),
+  SettingsAccessPermissions: msg("Your permissions"),
   SettingsPairingLink: msg("New pairing link"),
   SettingsEnvironmentNewThreads: msg("Threads"),
   SettingsEnvironmentSourceControl: msg("Source control & issues"),
@@ -204,7 +209,10 @@ const ROUTE_TITLES: Readonly<Record<string, string | Msg>> = {
   SettingsLabs: msg("Labs"),
   SettingsProviderAccounts: msg("Providers"),
   SettingsProviderEnvironments: msg("Account"),
+  SettingsUsageSource: msg("Usage source"),
+  SettingsTextGenerator: msg("Text generator"),
   SettingsProviderModels: msg("Models"),
+  SettingsProviderSessions: msg("Native sessions"),
   SettingsProvider: msg({ context: "settings page of one coding agent provider" })`Provider`,
   SettingsEnvironmentMaintenance: msg("Maintenance"),
   SettingsThreads: msg("Threads"),
@@ -293,8 +301,8 @@ const SETTINGS_SCREENS = {
     screen: SettingsAccessClientRouteScreen,
     options: settingsPage(),
   }),
-  SettingsAccessEnvironment: createNativeStackScreen({
-    screen: SettingsAccessEnvironmentRouteScreen,
+  SettingsAccessPermissions: createNativeStackScreen({
+    screen: SettingsAccessPermissionsRouteScreen,
     options: settingsPage(),
   }),
   SettingsPairingLink: createNativeStackScreen({
@@ -342,6 +350,18 @@ const SETTINGS_SCREENS = {
   }),
   SettingsProviderEnvironments: createNativeStackScreen({
     screen: SettingsProviderEnvironmentsRouteScreen,
+    options: settingsPage(),
+  }),
+  SettingsTextGenerator: createNativeStackScreen({
+    screen: SettingsTextGeneratorRouteScreen,
+    options: settingsPage(),
+  }),
+  SettingsUsageSource: createNativeStackScreen({
+    screen: SettingsUsageSourceRouteScreen,
+    options: settingsPage(),
+  }),
+  SettingsProviderSessions: createNativeStackScreen({
+    screen: SettingsProviderSessionsRouteScreen,
     options: settingsPage(),
   }),
   SettingsProvider: createNativeStackScreen({
@@ -426,6 +446,10 @@ const SETTINGS_SCREENS = {
     screen: SettingsVoiceAdvancedRouteScreen,
     linking: "settings/voice/advanced",
     options: settingsPage(),
+  }),
+  SettingsTextGeneratorModels: createNativeStackScreen({
+    screen: SettingsTextGeneratorModelsRouteScreen,
+    options: SEARCH_SHEET_ROUTE,
   }),
   SettingsVoiceModels: createNativeStackScreen({
     screen: SettingsVoiceModelsRouteScreen,
@@ -925,6 +949,11 @@ const RootStackConfig = createWorkspaceStackNavigator({
       screen: SettingsLegalRouteScreen,
       linking: "settings/legal",
       options: modalRoute({ header: "solid" }),
+    }),
+    Wrapped: createNativeStackScreen({
+      screen: WrappedRouteScreen,
+      linking: "wrapped",
+      options: modalRoute({ header: "none" }),
     }),
     Welcome: createNativeStackScreen({
       screen: WelcomeRouteScreen,

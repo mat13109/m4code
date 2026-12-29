@@ -31,6 +31,7 @@ export interface ConnectionDiagnosisInput {
   readonly hostLabel: string;
   readonly state: SupervisorConnectionState;
   readonly clientVersion?: string | undefined;
+  /** From the last connection; the host may have been updated since. */
   readonly serverVersion?: string | null | undefined;
 }
 
@@ -234,7 +235,7 @@ export function presentConnectionDiagnosis(
     resolve(msg({ context: "connection route" })`Direct`),
   );
   add(resolve(msg("App version")), input.clientVersion);
-  add(resolve(msg("Host version")), input.serverVersion);
+  add(resolve(msg("Last known host version")), input.serverVersion);
   add(resolve(msg({ context: "diagnostics field label" })`Error`), failure?.detail);
   add(resolve(msg("Trace ID")), failure?.traceId);
 

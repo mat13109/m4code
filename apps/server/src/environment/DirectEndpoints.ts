@@ -11,6 +11,8 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import type * as Scope from "effect/Scope";
+import * as Stream from "effect/Stream";
 import * as Ref from "effect/Ref";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
@@ -43,6 +45,8 @@ export class DirectEndpoints extends Context.Service<
   {
     readonly resolveAvailable: () => Effect.Effect<ReadonlyArray<ServerDirectEndpoint>>;
     readonly resolve: () => Effect.Effect<ReadonlyArray<ServerDirectEndpoint>>;
+    /** Emits when the advertised addresses change. */
+    readonly subscribeChanges: Effect.Effect<Stream.Stream<void>, never, Scope.Scope>;
   }
 >()("t3/environment/DirectEndpoints") {}
 
@@ -193,7 +197,11 @@ export const make = Effect.gen(function* () {
     : Effect.succeed(false);
   yield* Effect.forkDetach(onCloudVm);
 
-  const servedEndpoint = yield* Ref.make<Option.Option<string>>(Option.none());
+  const serveState = yield* Ref.make<{
+    readonly servedUrl: Option.Option<string>;
+    readonly httpsOwnsPort: boolean;
+    readonly tailnetIpv4Addresses: ReadonlyArray<string>;
+  }>({ servedUrl: Option.none(), httpsOwnsPort: false, tailnetIpv4Addresses: [] });
   let boundCaptureSeq = 0;
   let latestBoundCapture: {
     readonly seq: number;
@@ -217,39 +225,58 @@ export const make = Effect.gen(function* () {
       onCloudVm: isCloudVm,
       ...(isolatedBridges === undefined ? {} : { isolatedBridges }),
     });
-    const servedUrl = yield* Ref.get(servedEndpoint);
     // Order by interface capture time so a slower bridge check cannot regress a newer sample.
     const endpoints =
       latestBoundCapture !== null && captureSeq < latestBoundCapture.seq
         ? latestBoundCapture.endpoints
         : (latestBoundCapture = { seq: captureSeq, endpoints: bound }).endpoints;
-    return Option.isSome(servedUrl)
-      ? [...endpoints, { kind: "tailnet" as const, httpBaseUrl: servedUrl.value }]
+    const { servedUrl, httpsOwnsPort, tailnetIpv4Addresses } = yield* Ref.get(serveState);
+    // Serve answers plain HTTP on its HTTPS port with a 400, so those addresses cannot connect.
+    const usable = httpsOwnsPort
+      ? endpoints.filter(
+          (endpoint) =>
+            endpoint.kind !== "tailnet" &&
+            !tailnetIpv4Addresses.includes(new URL(endpoint.httpBaseUrl).hostname),
+        )
       : endpoints;
+    return Option.isSome(servedUrl)
+      ? [...usable, { kind: "tailnet" as const, httpBaseUrl: servedUrl.value }]
+      : usable;
   });
 
   const resolve = Effect.gen(function* () {
     // Serve setup can fail without stopping startup; advertise only after it answers as this server.
     if (config.tailscaleServeEnabled) {
-      const servedUrl = yield* readTailscaleStatus.pipe(
-        Effect.map((status) => status.magicDnsName),
-        Effect.flatMap((magicDnsName) => {
-          if (magicDnsName === null) return Effect.succeed(null);
+      const discovered = yield* readTailscaleStatus.pipe(
+        Effect.flatMap(({ magicDnsName, tailnetIpv4Addresses }) => {
+          if (magicDnsName === null) {
+            return Effect.succeed({
+              servedUrl: Option.none<string>(),
+              httpsOwnsPort: false,
+              tailnetIpv4Addresses,
+            });
+          }
           const httpBaseUrl = buildTailscaleHttpsBaseUrl({
             magicDnsName,
             servePort: config.tailscaleServePort,
           });
           return probeTailscaleHttpsEndpoint({ baseUrl: httpBaseUrl, environmentId }).pipe(
-            Effect.map((reachable) => (reachable ? httpBaseUrl : null)),
+            Effect.map((result) => ({
+              servedUrl: result === "matched" ? Option.some(httpBaseUrl) : Option.none<string>(),
+              httpsOwnsPort: result !== "unreachable" && config.tailscaleServePort === config.port,
+              tailnetIpv4Addresses,
+            })),
           );
         }),
         Effect.timeoutOption(TAILSCALE_ENDPOINT_TIMEOUT),
-        Effect.map(Option.flatMap(Option.fromNullishOr)),
-        Effect.orElseSucceed(() => Option.none<string>()),
+        Effect.orElseSucceed(() => Option.none()),
         Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
         Effect.provideService(HttpClient.HttpClient, httpClient),
       );
-      yield* Ref.set(servedEndpoint, servedUrl);
+      // No answer does not show that Serve released the port, so only the unverified URL goes.
+      yield* Ref.update(serveState, (current) =>
+        Option.getOrElse(discovered, () => ({ ...current, servedUrl: Option.none<string>() })),
+      );
     }
     return yield* resolveAvailable();
   });
@@ -259,6 +286,7 @@ export const make = Effect.gen(function* () {
     resolve: Effect.fn("DirectEndpoints.resolve")(function () {
       return resolve;
     }),
+    subscribeChanges: Effect.succeed(Stream.empty),
   });
 });
 
@@ -267,11 +295,13 @@ export const layer = Layer.effect(DirectEndpoints, make);
 /**
  * Starts one full discovery in the caller's scope for a config subscription.
  * `initial` feeds the first snapshot: the settled result, else whichever of it
- * and a fresh bound scan ends first. `settled` delivers the full result later.
+ * and a fresh bound scan ends first. `updates` delivers the full result later,
+ * then a new list each time the addresses change.
  */
 export const startDiscovery = Effect.fn("DirectEndpoints.startDiscovery")(function* (
   service: DirectEndpoints["Service"],
 ) {
+  const changes = yield* service.subscribeChanges;
   const discovery = yield* Effect.forkScoped(
     service.resolve().pipe(Effect.catchCause(() => service.resolveAvailable())),
     { startImmediately: true },
@@ -282,6 +312,9 @@ export const startDiscovery = Effect.fn("DirectEndpoints.startDiscovery")(functi
       if (settled?._tag === "Success") return Effect.succeed(settled.value);
       return Effect.race(Fiber.join(discovery), service.resolveAvailable());
     }),
-    settled: Fiber.join(discovery),
+    updates: Stream.concat(
+      Stream.fromEffect(Fiber.join(discovery)),
+      changes.pipe(Stream.mapEffect(() => service.resolveAvailable())),
+    ),
   };
 });

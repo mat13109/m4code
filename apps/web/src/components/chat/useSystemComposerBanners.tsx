@@ -27,6 +27,7 @@ import type { ComposerBannerStackItem } from "./ComposerBannerStack";
 import { ENVIRONMENT_RECONNECT_WARNING_GRACE_MS } from "../ChatView.logic";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Button } from "../ui/button";
+import { refusedUpdateReason } from "@t3tools/client-runtime/state/server";
 import { ServerUpdateAction, serverUpdateStageLabel } from "../ServerUpdateAction";
 import { useAutoBalanceUpdateBanner } from "./useAutoBalanceUpdateBanner";
 import { ComposerServerUpdateIcon } from "./ComposerServerUpdateStatus";
@@ -262,6 +263,7 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
         actions: !updateFailed ? (
           disconnectAction
         ) : !versionMismatch ||
+          refusedUpdateReason(serverConfig, versionMismatch.clientVersion) !== null ||
           (versionMismatchSelfUpdate === "desktop-managed" &&
             !versionMismatchDesktopAppUpdate) ? undefined : (
           <ServerUpdateAction

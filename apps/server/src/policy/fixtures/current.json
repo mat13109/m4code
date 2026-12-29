@@ -169,6 +169,7 @@
         "monolith",
         "pi",
         "muse",
+        "githubCopilot",
         "acpRegistry"
       ],
       "instances": {
