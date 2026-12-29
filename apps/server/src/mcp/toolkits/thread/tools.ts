@@ -94,7 +94,7 @@ const commandTool = {
 const ThreadGroupTool = Tool.make("t3_thread_group", {
   ...commandTool,
   description:
-    'Put a thread in a group, or take it out. Omit `threadId` for this thread. `group` needs `group` {id, name, icon?}: threads that share an id form one group across projects and machines. Reuse a group by passing its id, name and icon exactly as `t3_thread_list` shows them, or use a new UUID and a short topic name. For a new group, set `icon` {kind: "lucide", name, color}: the Lucide name that best fits the work (any name on lucide.dev, such as credit-card, flask-conical or rocket) and a color other groups do not use. Changing a group\'s name or icon updates one thread: apply it to every member. To organize loose threads, list with `allProjects` and group only threads that have no group. A thread in another group needs `ungroup` first.',
+    'Group or ungroup a thread. Omit `threadId` for this thread. For `group`, copy {id, name, icon?} exactly from `t3_thread_list`. For a new group, use a UUID, a short topic name and `icon` {kind: "lucide", name, color}. Pick a fitting name from lucide.dev (e.g. credit-card, flask-conical or rocket) and an unused color. The same id groups threads across projects and machines. Apply name or icon changes to every member. For loose threads, list with `allProjects` and group only ungrouped threads. To move a thread between groups, `ungroup` first.',
   parameters: Schema.Struct({
     environmentId: OrchestratorMcpEnvironmentTarget,
     threadId: Schema.optional(ThreadId),
