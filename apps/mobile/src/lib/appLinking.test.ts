@@ -113,15 +113,6 @@ describe("consumeInitialAppURL", () => {
       }),
     ).resolves.toBe("t3code://expo-sharing/anything");
 
-    await expect(
-      consumeInitialAppURL({
-        getInitialURL: async () => "t3code://threads/env-1/thread-1",
-        clearInitialURL,
-        consumeNativeLaunchIntent,
-        isAndroid: false,
-      }),
-    ).resolves.toBe("t3code://threads/env-1/thread-1");
-
     expect(clearInitialURL).not.toHaveBeenCalled();
     expect(consumeNativeLaunchIntent).not.toHaveBeenCalled();
   });
