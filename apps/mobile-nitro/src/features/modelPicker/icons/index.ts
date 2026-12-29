@@ -13,6 +13,8 @@ import deepseekLight from "./deepseek-light.svg";
 import deepseekDark from "./deepseek-dark.svg";
 import fxLight from "./fx-light.svg";
 import fxDark from "./fx-dark.svg";
+import githubCopilotLight from "./githubCopilot-light.svg";
+import githubCopilotDark from "./githubCopilot-dark.svg";
 import grokLight from "./grok-light.svg";
 import grokDark from "./grok-dark.svg";
 import kiroLight from "./kiro-light.svg";
@@ -36,6 +38,7 @@ export const providerIcons: Record<string, { light: ImageLoader; dark: ImageLoad
   cursor: { light: cursorLight, dark: cursorDark },
   deepseek: { light: deepseekLight, dark: deepseekDark },
   fx: { light: fxLight, dark: fxDark },
+  githubCopilot: { light: githubCopilotLight, dark: githubCopilotDark },
   grok: { light: grokLight, dark: grokDark },
   kiro: { light: kiroLight, dark: kiroDark },
   monolith: { light: monolithLight, dark: monolithDark },

@@ -184,9 +184,21 @@ class HybridT3Platform : HybridT3PlatformSpec() {
     return writeCacheData(path) { it.writeBytes(bytes) }
   }
 
-  private fun writeCacheData(path: String, write: (File) -> Unit): Promise<Unit> =
+  override fun readDocumentFile(name: String): Promise<String?> =
     Promise.async {
-      val file = cacheFile(path)
+      val file = documentFile(name)
+      if (!file.isFile) null else file.readText(Charsets.UTF_8)
+    }
+
+  override fun writeDocumentFile(name: String, contents: String): Promise<Unit> =
+    writeFileAtomically({ documentFile(name) }) { it.writeText(contents, Charsets.UTF_8) }
+
+  private fun writeCacheData(path: String, write: (File) -> Unit): Promise<Unit> =
+    writeFileAtomically({ cacheFile(path) }, write)
+
+  private fun writeFileAtomically(target: () -> File, write: (File) -> Unit): Promise<Unit> =
+    Promise.async {
+      val file = target()
       file.parentFile?.mkdirs()
       val temp = File(file.parentFile, "${file.name}.tmp.${System.nanoTime()}")
       try {

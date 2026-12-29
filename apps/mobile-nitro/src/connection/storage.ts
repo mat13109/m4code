@@ -18,6 +18,7 @@ import {
   setConnectionPinnedInCatalog,
   setLastConnectedRouteInCatalog,
   setRoutesInCatalog,
+  ThreadTriageOutboxStore,
 } from "@t3tools/client-runtime/platform";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Context from "effect/Context";
@@ -32,6 +33,7 @@ import { msg } from "gt-i18n";
 import { m as mNow } from "../i18n/messages.ts";
 import { randomUUID, t3Platform } from "../platform/native.ts";
 import { markStartupPhase } from "../platform/startupTrace.ts";
+import { nitroThreadTriageOutboxStore } from "../state/threadTriageOutboxStore.ts";
 
 const CONNECTION_CATALOG_KEY = "t3code.connection-catalog.v1";
 
@@ -259,6 +261,7 @@ export const layer = Layer.effectContext(
     );
     return Context.make(Persistence.ConnectionTargetStore, targetStore).pipe(
       Context.add(OutboxPairings, pairings),
+      Context.add(ThreadTriageOutboxStore, nitroThreadTriageOutboxStore),
       Context.add(Persistence.ConnectionRegistrationStore, registrationStore),
       Context.add(PullRequestRoutingPermissions, routingPermissions),
       Context.add(ProfileStore.ConnectionProfileStore, profileStore),

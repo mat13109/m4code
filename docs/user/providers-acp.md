@@ -1,6 +1,6 @@
 # ACP providers
 
-m4code can run any coding agent from the official [ACP Registry](https://agentclientprotocol.com/get-started/registry) or any local ACP-compatible command. Enable built-in providers such as Codex, Claude, Grok Build, DeepSeek Harness, OpenCode, Pi, and Antigravity directly in **Settings → Providers**.
+m4code can run any coding agent from the official [ACP Registry](https://agentclientprotocol.com/get-started/registry) or any local ACP-compatible command. Enable built-in providers such as Codex, Claude, Grok Build, OpenCode, Pi, GitHub Copilot, and Antigravity directly in **Settings → Providers**.
 
 m4code negotiates ACP v2 preview when supported and falls back to ACP v1 automatically. For `claude-agent-acp`, set `CLAUDE_AGENT_ACP_EXPERIMENTAL_V2=0` in the instance's environment overrides if you need ACP v1.
 
@@ -27,7 +27,7 @@ Open the agent's account section in **Settings → Providers** and click **Sign 
 
 - **Browser sign-in**: Opens the auth URL on your device while the agent runs on the server.
 - **Terminal sign-in**: Runs in an in-app terminal on the server (or uses a response field on mobile).
-- **API keys**: Add required variables in the instance's **Environment** settings.
+- **API keys**: Add required variables in the instance's **Environment variables**.
 
 Credentials stay in the agent's own store; changing a shared login stops running threads for that agent on the server while keeping history.
 
@@ -35,7 +35,7 @@ Credentials stay in the agent's own store; changing a shared login stops running
 
 - **Models & options**: Reported automatically by the agent in the model picker. Add unlisted model IDs under **Custom models**.
 - **Commands & skills**: Agent slash commands appear under **Provider** in `/`; `$`-prefixed commands appear in the `$` skill menu.
-- **Native sessions**: When supported by the agent, expand its provider card, choose a project, and select **List sessions** to import existing sessions into m4code threads.
+- **Native sessions**: When supported by the agent, select it in **Settings → Providers**, choose a project, and select **List sessions** to import existing sessions into m4code threads. On mobile, open the agent in **Settings → Providers** and tap **Native sessions**.
 - **Text generation**: Select an ACP model in **Settings → Threads → Text generation model** to generate titles, commit messages, and PR descriptions.
 
 ## Permissions and terminals

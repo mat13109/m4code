@@ -1,3 +1,4 @@
+import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
 import { useAtomValue } from "@effect/atom-react";
 import {
   connectionCatalogDisplayUrl,
@@ -11,7 +12,6 @@ import {
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { msg } from "gt-i18n";
 import { useState } from "react";
@@ -27,25 +27,15 @@ import {
 import { appAtomRegistry } from "../../state/registry.ts";
 import { Icon } from "../../ui/Icon.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
+import { Switch } from "../../ui/Switch.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { showAlert } from "../../ui/uikit.ts";
-import { Switch } from "./controls.tsx";
 import {
   connectionDiagnosis,
   connectionState,
   environmentStatusText,
   phaseColor,
 } from "./environmentStatus.ts";
-
-export const MACHINE_SYMBOLS: Record<EnvironmentMachineKind, string> = {
-  server: "server.rack",
-  cloud: "cloud",
-  linux: "terminal",
-  desktop: "desktopcomputer",
-  laptop: "laptopcomputer",
-  "mac-mini": "macmini",
-  "mac-studio": "macstudio",
-};
 
 export function StatusDot(props: {
   readonly phase: EnvironmentConnectionPhase;
@@ -403,6 +393,7 @@ export function ConnectionEnvironmentRow(props: {
         <Switch
           value={status.enabled}
           disabled={status.unsupported && !status.canRetry}
+          accessibilityTitle={label}
           onChange={(next) => setEnvironmentEnabled(environmentId, next)}
         />
         {!props.opensDetails ? (

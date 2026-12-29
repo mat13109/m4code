@@ -1,6 +1,11 @@
+import { providerUpdateCheckFailed } from "@t3tools/client-runtime/provider-update";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import { serverUpdateFailureText, splitMoreInfoLink } from "@t3tools/client-runtime/state/server";
+import {
+  refusedUpdateReason,
+  serverUpdateFailureText,
+  splitMoreInfoLink,
+} from "@t3tools/client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtom, useAtomValue } from "@effect/atom-react";
@@ -112,10 +117,15 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
   // The server refuses checks and installs; say so instead of offering them.
   const updatesDenial = managedUpdatesDenial(managedPolicy, messages);
   const parsedError = error ? splitMoreInfoLink(error) : null;
+  const refusal = checkedRelease?.targetVersion
+    ? refusedUpdateReason(config, checkedRelease.targetVersion)
+    : null;
   const updateFailure =
     updateState.status === "failed"
       ? splitMoreInfoLink(serverUpdateFailureText(updateState, messages))
-      : null;
+      : refusal !== null
+        ? splitMoreInfoLink(refusal)
+        : null;
 
   async function run(label: string, action: () => Promise<void>) {
     if (pendingRef.current) return;
@@ -256,8 +266,8 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
               <ListRow
                 icon="person.2"
                 label={gt`Sharing & access`}
-                description={gt`Pairing links and the clients that can connect.`}
-                onPress={() => navigation.navigate("SettingsAccessEnvironment", { environmentId })}
+                description={gt`Clients and pairing links`}
+                onPress={() => navigation.navigate("SettingsAccess", { scope: environmentId })}
               />
             </SettingsSection>
             {outdated ? (
@@ -307,9 +317,13 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                 <SettingsSection title="m4code">
                   <View className="gap-1 p-4">
                     <Text className="text-base text-foreground">
-                      <T>
-                        Version <Var>{version}</Var>
-                      </T>
+                      {connected ? (
+                        <T>
+                          Version <Var>{version}</Var>
+                        </T>
+                      ) : (
+                        gt`Last known host version ${{ version: config.environment.serverVersion }}`
+                      )}
                     </Text>
                     {managedPolicy ? (
                       <Text className="text-sm text-foreground-muted">
@@ -382,6 +396,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                   )}
                   {checkedRelease?.targetVersion &&
                   !updatesDenial &&
+                  refusal === null &&
                   supportsEnvironmentUpdate(config.environment.capabilities) ? (
                     <SettingsActionRow
                       icon="arrow.up.circle"
@@ -428,7 +443,11 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                             </Text>
                           </View>
                           <Text className="text-sm text-foreground-muted">
-                            {provider.versionAdvisory?.latestVersion
+                            {provider.versionAdvisory?.latestVersion &&
+                            !providerUpdateCheckFailed(
+                              provider.versionAdvisory,
+                              provider.compatibilityAdvisory,
+                            )
                               ? gt`${{
                                   version: provider.installed
                                     ? (provider.version ?? gt`Version unknown`)
@@ -461,6 +480,14 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                                   failed: gt`Update failed`,
                                   unchanged: gt`Update unchanged`,
                                 }[provider.updateState.status]}
+                            </Text>
+                          ) : null}
+                          {providerUpdateCheckFailed(
+                            provider.versionAdvisory,
+                            provider.compatibilityAdvisory,
+                          ) ? (
+                            <Text className="text-sm text-foreground-muted">
+                              {gt`Could not check for updates`}
                             </Text>
                           ) : null}
                           {provider.compatibilityAdvisory?.message ? (

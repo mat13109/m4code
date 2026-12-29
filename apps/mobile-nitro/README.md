@@ -1,7 +1,8 @@
 # m4code on Nitro UI (trial)
 
-A trial port of the mobile client to [Nitro UI](https://github.com/margelo/nitro-ui) `0.6.1`, Margelo's
-Hermes renderer with UIKit/AndroidX hosts. React Native is not involved. The app reuses
+The mobile client on [Nitro UI](https://github.com/margelo/nitro-ui) `0.6.1`, Margelo's Hermes renderer
+with UIKit/AndroidX hosts. It will supersede `apps/mobile`, so every mobile change lands here too; see
+[Client parity](../../docs/internals/18_client-parity.md). React Native is not involved. The app reuses
 `@t3tools/client-runtime` unchanged. Only the host layers in `src/platform`, `src/connection` and
 `src/cloud` are Nitro-specific.
 
@@ -50,7 +51,8 @@ Native modules in `Modules/`:
   for syntax highlighting with the fork's `vendor-grammars.mjs`; run it before `nitro-ui
   prepare`. `native/` replaces the Fabric component with a plain `UIView` and shims the few React
   Native helpers the renderer calls. Highlighting compiles the fork's default languages, the set
-  `apps/mobile` uses. Math, video, block slots, menus and press events are off.
+  `apps/mobile` uses. Both platforms typeset math with RaTeX. iOS uses the fork's math parser and Android
+  gets formula ranges from the shared Markdown parser before laying out text and scrollable equations.
 - `T3ReviewDiff`: `apps/mobile`'s review diff surface (`modules/t3-review-diff/ios`), its
   drawing code copied unchanged behind a HybridView. It scrolls itself, so screens give it
   `flex: 1` rather than nesting it in a `List`; rows go through `setRowsJson`, not a prop. The
